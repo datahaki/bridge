@@ -132,6 +132,7 @@ public enum Showcases implements ShowProvider {
       show.add(PolygonPlot.of(points, PlotOption.FILL)).setAlpha(64);
       show.showOptions.axisOptionsY.axisMap = new AxisMercator(new TilePixel(new Tile(6, 5, 7), 256, 0, 0));
       // units of Y Axis no good
+      show.showOptions.axisOptionsY.set(AxisOption.INCR, false);
       return show;
     }
   },

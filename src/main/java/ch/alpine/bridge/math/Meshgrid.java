@@ -42,6 +42,7 @@ public record Meshgrid(CoordinateBoundingBox cbb, int width, int height) impleme
   public Tensor image(TensorUnaryOperator tuo) {
     Tensor px = px_incr();
     Tensor py = py_decr();
+    // TODO Option not to use parallel()
     return Tensor.of(py.stream() //
         .parallel() //
         .map(y -> Slash.of(px, x -> tuo.apply(Unprotect.using(List.of(x, y))))), py.length());
@@ -50,6 +51,7 @@ public record Meshgrid(CoordinateBoundingBox cbb, int width, int height) impleme
   public Tensor image(ScalarBinaryOperator sbo) {
     Tensor px = px_incr();
     Tensor py = py_decr();
+    // TODO Option not to use parallel()
     return Tensor.of(py.stream() //
         .map(Scalar.class::cast) //
         .parallel() //

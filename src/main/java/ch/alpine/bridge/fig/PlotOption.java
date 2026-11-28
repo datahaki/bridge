@@ -11,4 +11,6 @@ public enum PlotOption {
   CLOSE,
   /** do not show {@link BarLegend} */
   HIDE_BAR,
+  // TODO relevant for density plot
+  PARALLEL,
 }

@@ -51,6 +51,7 @@ public interface Showable {
   }
 
   /** @return */
+  @Deprecated
   default Show asShow() {
     Show show = new Show();
     show.add(this);
