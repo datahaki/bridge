@@ -14,6 +14,9 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
+import ch.alpine.bridge.fig.grd.AxisMercator;
+import ch.alpine.bridge.fig.plt.GeoPlot;
+import ch.alpine.bridge.geo.GeoFit;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -62,7 +65,6 @@ public final class Show implements Serializable {
 
   /** @param showable
    * @return given showable */
-  // TODO rename to "include" or something
   public Showable add(Showable showable) {
     int index = (int) showables.stream().filter(s -> !(s instanceof BackgroundPlotMarker)).count();
     showable.setColor(colorDataIndexed.getColor(index));
@@ -176,6 +178,14 @@ public final class Show implements Serializable {
     if (Objects.isNull(cbb))
       return ShowableConfig.empty(rectangle);
     // TODO what if cbb.vol == 0 !?
+    if (showables.stream().anyMatch(GeoPlot.class::isInstance)) {
+      Optional<GeoFit> optional = GeoFit.fitBoundingBox(rectangle, cbb);
+      if (optional.isPresent()) {
+        GeoFit geoFit = optional.orElseThrow();
+        cbb = geoFit.cbb();
+        showOptions.axisOptionsY.axisMap = new AxisMercator(geoFit.tilePixel());
+      }
+    }
     ShowableConfig showableConfig = showOptions.config(rectangle, cbb);
     showRender(_g, showableConfig);
     return showableConfig;

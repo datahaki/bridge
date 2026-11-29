@@ -9,6 +9,6 @@ public enum ShowOption {
   UNIT_MAPPING,
   /** hide legend */
   LEGEND,
-// TODO
+  // TODO
   PARALLEL,
 }

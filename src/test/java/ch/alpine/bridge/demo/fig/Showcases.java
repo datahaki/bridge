@@ -68,7 +68,6 @@ import ch.alpine.tensor.ext.ResourceData;
 import ch.alpine.tensor.fft.SpectrogramArrays;
 import ch.alpine.tensor.img.ImageResize;
 import ch.alpine.tensor.io.Import;
-import ch.alpine.tensor.io.MatrixForm;
 import ch.alpine.tensor.itp.Interpolation;
 import ch.alpine.tensor.itp.LanczosInterpolation;
 import ch.alpine.tensor.lie.rot.CirclePoints;
@@ -127,8 +126,33 @@ public enum Showcases implements ShowProvider {
     public Show getShow() {
       Show show = new Show("some map");
       show.add(GeoPlot.of(TileServers.OpenStreetMap));
-      Tensor points = Tensors.matrixDouble(Helper.array).maps(SI.DEGREES.unitConvert());
-      IO.println(MatrixForm.of(points));
+      Tensor points = Tensors.matrixDouble(StaticHelper.JAPAN_PART).maps(SI.DEGREES.unitConvert());
+      show.add(PolygonPlot.of(points, PlotOption.FILL)).setAlpha(64);
+      show.showOptions.axisOptionsY.axisMap = new AxisMercator(new TilePixel(new Tile(6, 5, 7), 256, 0, 0));
+      // units of Y Axis no good
+      show.showOptions.axisOptionsY.set(AxisOption.INCR, false);
+      return show;
+    }
+  },
+  GeoGraphicsLat {
+    @Override
+    public Show getShow() {
+      Show show = new Show("some map");
+      show.add(GeoPlot.of(TileServers.OpenStreetMap));
+      Tensor points = Tensors.matrixDouble(StaticHelper.OCMPOE).maps(SI.DEGREES.unitConvert());
+      show.add(PolygonPlot.of(points, PlotOption.FILL)).setAlpha(64);
+      show.showOptions.axisOptionsY.axisMap = new AxisMercator(new TilePixel(new Tile(6, 5, 7), 256, 0, 0));
+      // units of Y Axis no good
+      show.showOptions.axisOptionsY.set(AxisOption.INCR, false);
+      return show;
+    }
+  },
+  GeoGraphics19 {
+    @Override
+    public Show getShow() {
+      Show show = new Show("some map");
+      show.add(GeoPlot.of(TileServers.OpenStreetMap));
+      Tensor points = Tensors.matrixDouble(StaticHelper.RUBEN_DARIO).maps(SI.DEGREES.unitConvert());
       show.add(PolygonPlot.of(points, PlotOption.FILL)).setAlpha(64);
       show.showOptions.axisOptionsY.axisMap = new AxisMercator(new TilePixel(new Tile(6, 5, 7), 256, 0, 0));
       // units of Y Axis no good

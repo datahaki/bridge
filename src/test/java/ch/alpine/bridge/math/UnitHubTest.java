@@ -37,6 +37,8 @@ class UnitHubTest {
   @Test
   void testFullRotation() {
     assertEquals(SI.DEGREES.equipWithUnitNormalize(360), Pi.TWO);
+    assertEquals(SI.PERCENT.equipWithUnitNormalize(50), Rational.HALF);
+    assertEquals(SI.PERMILLE.equipWithUnitNormalize(500), Rational.HALF);
   }
 
   @Test

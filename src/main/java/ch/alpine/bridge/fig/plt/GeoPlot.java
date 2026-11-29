@@ -11,7 +11,8 @@ import ch.alpine.bridge.fig.BackgroundPlotMarker;
 import ch.alpine.bridge.fig.BaseShowable;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.ShowableConfig;
-import ch.alpine.bridge.geo.GeoFit;
+import ch.alpine.bridge.fig.grd.AxisMap;
+import ch.alpine.bridge.fig.grd.AxisMercator;
 import ch.alpine.bridge.geo.Tile;
 import ch.alpine.bridge.geo.TileImage;
 import ch.alpine.bridge.geo.TilePixel;
@@ -35,26 +36,17 @@ public class GeoPlot extends BaseShowable implements BackgroundPlotMarker {
     Rectangle rectangle = showableConfig.rectangle();
     Dimension dimension = rectangle.getSize();
     CoordinateBoundingBox cbb = showableConfig.cbb();
-    IO.println(cbb);
-    Optional<TilePixel> optional = GeoFit.fitBoundingBox(showableConfig.rectangle(), cbb);
-    if (optional.isPresent()) {
-      TilePixel origin = optional.orElseThrow();
-int wid = origin.wid();
-      //      TileImage tileImage = tileServer.cache().getTile(tilePixel.tile());
-//      graphics.drawImage(tileImage.bufferedImage(), rectangle.x, rectangle.y, null);
-//    
+    AxisMap axisMap = showableConfig.axisConfigY().axisMap();
+    if (axisMap instanceof AxisMercator axisMercator) {
+      TilePixel origin = axisMercator.origin();
+      int wid = origin.wid();
       for (int pix = -origin.pix(); pix < dimension.width; pix += wid)
         for (int piy = -origin.piy(); piy < dimension.height; piy += wid) {
           Tile tile = origin.shift(pix, piy).tile();
           TileImage tileImage = tileServer.cache().getTile(tile);
-          if (Objects.nonNull(tileImage)) {
+          if (Objects.nonNull(tileImage))
             graphics.drawImage(tileImage.bufferedImage(), pix, piy, wid, wid, null);
-            // if (pngSize)
-            // textContour.draw(tile + " " + tileImage.length(), pix, piy);
-          }
         }
-
-    
     }
   }
 

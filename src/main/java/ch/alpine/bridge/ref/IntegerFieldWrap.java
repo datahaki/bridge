@@ -37,7 +37,7 @@ final class IntegerFieldWrap extends SelectableFieldWrap {
   public Object toValue(String string) {
     Objects.requireNonNull(string);
     try {
-      return Integer.parseInt(string);
+      return Scalars.intValueExact(Scalars.fromString(string));
     } catch (Exception exception) {
       // ---
     }

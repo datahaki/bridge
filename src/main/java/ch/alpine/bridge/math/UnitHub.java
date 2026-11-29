@@ -68,7 +68,19 @@ public class UnitHub implements Serializable {
     return Quantity.of(number, unit);
   }
 
-  /** Example: 180 is interpreted as 180[deg] and mapped to pi
+  /** Examples:
+   * SI.DEGREES.equipWithUnitNormalize(180) is interpreted as 180[deg] and mapped to pi
+   * SI.PERCENT.equipWithUnitNormalize(50) == 1/2
+   * 
+   * @param scalar with interpretation with given unit
+   * @return */
+  public Scalar equipWithUnitNormalize(Scalar scalar) {
+    return unitSystem.apply(equipWithUnit(scalar));
+  }
+
+  /** Examples:
+   * SI.DEGREES.equipWithUnitNormalize(180) is interpreted as 180[deg] and mapped to pi
+   * SI.PERCENT.equipWithUnitNormalize(50) == 1/2
    * 
    * @param number with interpretation with given unit
    * @return corresponding unitless scalar */
@@ -76,15 +88,8 @@ public class UnitHub implements Serializable {
     return unitSystem.apply(equipWithUnit(number));
   }
 
-  /** this is equipWithUnit followed by unitSystem apply
-   * 
-   * @param scalar
-   * @return */
-  public Scalar equipWithUnitNormalize(Scalar scalar) {
-    return unitSystem.apply(equipWithUnit(scalar));
-  }
-
-  /** Example: PERCENT.unitConvert(0.5) == 50 %
+  /** Example:
+   * SI.PERCENT.unitConvert(0.5) == 50 %
    * 
    * @param scalar with a compatible unit
    * @return quantity with this unit */
@@ -92,7 +97,8 @@ public class UnitHub implements Serializable {
     return unitConvert.apply(scalar);
   }
 
-  /** Example: PERCENT.unitConvert(0.5) == 50 %
+  /** Example:
+   * SI.PERCENT.unitConvert(0.5) == 50 %
    * 
    * @return op that maps unitless scalars to quantity with given unit */
   public ScalarUnaryOperator unitConvert() {
