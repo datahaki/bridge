@@ -52,7 +52,7 @@ public class GuiExtensionDemo implements WindowProvider {
       {
         JButton jButton = new JButton("reset fuse");
         jButton.addActionListener(_ -> {
-          guiExtension.fuse = false;
+          guiExtension.fuse.getAndClear();
           objectPropertiesArea.update();
         });
         jToolBar.add(jButton);

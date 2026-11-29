@@ -52,11 +52,6 @@ class InvalidFieldDetectionTest {
   }
 
   @Test
-  void testBadFuse() {
-    assertFalse(InvalidFieldDetection.isEmpty(new ExampleBadFuse()));
-  }
-
-  @Test
   void testFileAndDirectory() {
     assertFalse(InvalidFieldDetection.isEmpty(new ExampleBadFile()));
     assertFalse(InvalidFieldDetection.isEmpty(new ExampleBadDirectory()));

@@ -2,7 +2,6 @@
 package ch.alpine.bridge.ref.util;
 
 import java.lang.reflect.Field;
-import java.util.Objects;
 
 import javax.swing.JComponent;
 import javax.swing.JLabel;
@@ -10,7 +9,7 @@ import javax.swing.JLabel;
 import ch.alpine.bridge.ref.FieldPanel;
 import ch.alpine.bridge.ref.FieldWrap;
 import ch.alpine.bridge.ref.FieldsEditorParam;
-import ch.alpine.bridge.ref.ann.FieldFuse;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.FieldLabels;
 
 public class ToolbarFieldsEditor extends FieldsEditor {
@@ -35,8 +34,8 @@ public class ToolbarFieldsEditor extends FieldsEditor {
       Field field = fieldWrap.getField();
       String text = FieldLabels.of(key, field, null);
       boolean isBoolean = field.getType().equals(Boolean.class);
-      boolean isFuse = Objects.nonNull(field.getAnnotation(FieldFuse.class));
-      FieldPanel fieldPanel = isBoolean && !isFuse //
+      boolean isFuse = field.getType().equals(Fuse.class);
+      FieldPanel fieldPanel = isBoolean && !isFuse // TODO NONO
           ? new TogglePanel(fieldWrap, text, (Boolean) value)
           : fieldWrap.createFieldPanel(object, value);
       register(fieldPanel, object);

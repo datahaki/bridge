@@ -6,8 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.Test;
 
 import ch.alpine.bridge.ref.FieldWrap;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.FieldClip;
-import ch.alpine.bridge.ref.ann.FieldFuse;
 import ch.alpine.bridge.ref.ann.FieldPreferredWidth;
 import ch.alpine.bridge.ref.ann.FieldSlider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
@@ -23,8 +23,7 @@ class ObjectFieldAllTest {
     public Scalar alpha = RealScalar.of(2);
     @FieldPreferredWidth(150)
     public Integer length = 300;
-    @FieldFuse("generate")
-    public transient Boolean generate = true;
+    public transient Fuse generate = new Fuse(true);
   }
 
   private final Param param = new Param();

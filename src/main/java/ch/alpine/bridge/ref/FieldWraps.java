@@ -26,6 +26,7 @@ public enum FieldWraps {
   FieldWraps() {
     map.put(String.class, StringFieldWrap::new);
     map.put(Boolean.class, BooleanFieldWrap::new);
+    map.put(Fuse.class, FuseFieldWrap::new);
     map.put(Integer.class, IntegerFieldWrap::new);
     map.put(File.class, FileFieldWrap::new);
     map.put(Color.class, ColorFieldWrap::new);

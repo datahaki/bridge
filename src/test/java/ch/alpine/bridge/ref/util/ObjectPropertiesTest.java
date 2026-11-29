@@ -24,6 +24,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import ch.alpine.bridge.ref.Cacheables;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.data.ClipParam;
 import ch.alpine.bridge.ref.data.GuiExtension;
 import ch.alpine.bridge.ref.data.ParamContainer;
@@ -45,7 +46,7 @@ class ObjectPropertiesTest {
   @Test
   void testSimple() throws IOException {
     SimpleParam simpleParam = new SimpleParam();
-    simpleParam.nestedParams[1].some = false;
+    simpleParam.nestedParams[1].some = Fuse.init();
     simpleParam.nestedParams[1].text = "here!";
     simpleParam.nestedParams[1].anotherParam.color = Color.BLUE;
     simpleParam.nestedParams[1].basic = false;
@@ -67,7 +68,7 @@ class ObjectPropertiesTest {
   @Test
   void testTrySaveAndLoad() throws IOException {
     SimpleParam simpleParam = new SimpleParam();
-    simpleParam.nestedParams[0].some = false;
+    simpleParam.nestedParams[0].some = Fuse.init();
     simpleParam.nestedParams[1].text = "here!";
     simpleParam.nestedParams[0].anotherParam.color = Color.PINK;
     simpleParam.nestedParams[1].basic = false;
@@ -90,7 +91,7 @@ class ObjectPropertiesTest {
   void testLaram() throws IOException {
     SimpleLaram simpleLaram = new SimpleLaram();
     String string0 = ObjectProperties.join(simpleLaram);
-    simpleLaram.nestedParams.get(0).some = false;
+    simpleLaram.nestedParams.get(0).some = Fuse.init();
     simpleLaram.nestedParams.get(1).text = "new text";
     simpleLaram.nestedParams.get(1).scalar = Rational.HALF;
     String string1 = ObjectProperties.join(simpleLaram);

@@ -58,7 +58,7 @@ class PartialDemo implements WindowProvider {
     {
       JButton jButton = new JButton("reset fuse");
       jButton.addActionListener(_ -> {
-        guiExtension.fuse = false;
+        guiExtension.fuse.getAndClear();
         objectPropertiesArea.update();
       });
       jPanel.add(jButton, BorderLayout.SOUTH);

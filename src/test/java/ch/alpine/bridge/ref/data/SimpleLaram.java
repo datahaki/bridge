@@ -4,7 +4,7 @@ package ch.alpine.bridge.ref.data;
 import java.util.Arrays;
 import java.util.List;
 
-import ch.alpine.bridge.ref.ann.FieldFuse;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.FieldLabel;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.Scalar;
@@ -19,8 +19,7 @@ public class SimpleLaram {
 
   @ReflectionMarker
   public static class NestedParam extends BaseParam {
-    @FieldFuse("fuse")
-    public Boolean some = true;
+    public Fuse some = new Fuse(true);
     public Scalar scalar = Pi.VALUE;
     public String text = "grolley";
   }

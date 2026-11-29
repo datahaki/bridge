@@ -29,7 +29,6 @@ class ClassFieldCheckTest {
     assertTrue(set.contains(ExampleBadScalar.class.getSimpleName()));
     assertTrue(set.contains(ExampleBadFile.class.getSimpleName()));
     assertTrue(set.contains(ExampleBadReturn.class.getSimpleName()));
-    assertTrue(set.contains(ExampleBadFuse.class.getSimpleName()));
     assertTrue(set.contains(ExampleBadMethod.class.getSimpleName()));
     assertTrue(set.contains(ExampleBadFieldClip.class.getSimpleName()));
     assertTrue(set.contains(ExampleBadDirectory.class.getSimpleName()));

@@ -16,7 +16,6 @@ import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.bridge.ref.ann.FieldExistingDirectory;
 import ch.alpine.bridge.ref.ann.FieldExistingFile;
 import ch.alpine.bridge.ref.ann.FieldFileExtension;
-import ch.alpine.bridge.ref.ann.FieldFuse;
 import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.FieldSelectionCallback;
 import ch.alpine.bridge.ref.ann.FieldSlider;
@@ -61,7 +60,6 @@ public class InvalidFieldDetection extends ObjectFieldIo {
     {
       valid &= require(field, FieldClip.class, Scalar.class, Clip.class, Integer.class);
       valid &= require(field, FieldSlider.class, Scalar.class, Clip.class, Integer.class);
-      valid &= require(field, FieldFuse.class, Boolean.class);
       valid &= require(field, FieldExistingDirectory.class, File.class);
       valid &= require(field, FieldExistingFile.class, File.class);
       valid &= require(field, FieldFileExtension.class, File.class);

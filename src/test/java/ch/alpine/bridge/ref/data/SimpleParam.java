@@ -4,7 +4,7 @@ package ch.alpine.bridge.ref.data;
 import java.awt.Color;
 import java.io.File;
 
-import ch.alpine.bridge.ref.ann.FieldFuse;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.FieldLabel;
 import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
@@ -44,8 +44,7 @@ public class SimpleParam extends BaseParam {
 
   @ReflectionMarker
   public static class NestedParam extends BaseParam {
-    @FieldFuse("fuse")
-    public Boolean some = true;
+    public Fuse some = new Fuse(true);
     public String text = "grolley";
     @FieldLabel("Again Another")
     public final AnotherParam anotherParam = new AnotherParam();

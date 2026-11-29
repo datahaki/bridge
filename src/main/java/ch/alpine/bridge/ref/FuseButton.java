@@ -8,10 +8,10 @@ import javax.swing.JButton;
 import javax.swing.JComponent;
 import javax.swing.JPanel;
 
-final class BooleanButton extends FieldPanel {
+final class FuseButton extends FieldPanel {
   private final JPanel jPanel = new JPanel(new BorderLayout());
 
-  public BooleanButton(FieldWrap fieldWrap, String text) {
+  public FuseButton(FieldWrap fieldWrap, String text) {
     super(fieldWrap);
     JButton jButton = new JButton(text);
     jButton.addActionListener(_ -> notifyListeners(BooleanParser.TRUE));

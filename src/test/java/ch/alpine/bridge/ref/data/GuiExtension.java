@@ -16,11 +16,11 @@ import java.util.concurrent.ThreadLocalRandom;
 import javax.swing.JLabel;
 
 import ch.alpine.bridge.ref.FieldsEditorParam;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.bridge.ref.ann.FieldExistingDirectory;
 import ch.alpine.bridge.ref.ann.FieldExistingFile;
 import ch.alpine.bridge.ref.ann.FieldFileExtension;
-import ch.alpine.bridge.ref.ann.FieldFuse;
 import ch.alpine.bridge.ref.ann.FieldLabel;
 import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.FieldSelectionCallback;
@@ -65,8 +65,7 @@ public class GuiExtension {
   public final NestA nestA = new NestA();
   protected Boolean status = true;
   @FieldLabel("Big Fuse")
-  @FieldFuse("press to restart")
-  public Boolean fuse = false;
+  public Fuse fuse = Fuse.init();
   public Font font = new JLabel().getFont();
   public Rectangle rectangle = new Rectangle(2, 3, 4, 5);
   @FieldSelectionArray({ "{0, 3}", "{10, 11}" })
@@ -96,8 +95,7 @@ public class GuiExtension {
   @FieldSlider(showRange = true, showValue = true)
   @FieldClip(min = "-2", max = "5", integer = true)
   public Clip clipInteger = Clips.positive(3);
-  @FieldFuse
-  public Boolean defaultFuse = false;
+  public Fuse defaultFuse = Fuse.init();
   public Pivots pivots = Pivots.ARGMAX_ABS;
   public Boolean status2 = true;
   @FieldSelectionCallback("cdgSelection")
