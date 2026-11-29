@@ -12,6 +12,7 @@ import ch.alpine.bridge.awt.ScalableImage;
 import ch.alpine.bridge.fig.BackgroundPlotMarker;
 import ch.alpine.bridge.fig.BarLegend;
 import ch.alpine.bridge.fig.BarLegendPlot;
+import ch.alpine.bridge.fig.PlotOption;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.ShowableConfig;
 import ch.alpine.bridge.math.Meshgrid;
@@ -36,7 +37,7 @@ import ch.alpine.tensor.sca.Clip;
  * <a href="https://reference.wolfram.com/language/ref/DensityPlot.html">DensityPlot</a> */
 // TODO option to constrain area by initial Clip
 public class DensityPlot extends BarLegendPlot implements BackgroundPlotMarker {
-  private static final Scalar RENDER_TIME_TARGET = Quantity.of(0.1, "s");
+  private static final Scalar RENDER_TIME_TARGET = Quantity.of(0.05, "s");
   private static final int RESOLUTION_DEFAULT = 80;
   private static final int RESOLUTION_MIN = 10;
 
@@ -122,12 +123,13 @@ public class DensityPlot extends BarLegendPlot implements BackgroundPlotMarker {
 
   private Inner compute(Meshgrid meshgrid) {
     // TODO control whether to rescale differently, but how?
+    boolean parallel = !set.contains(PlotOption.SEQUENTIAL);
     if (colorDataGradient instanceof ColorDataIndexed) {
-      Tensor tensor = meshgrid.image(sbo);
+      Tensor tensor = meshgrid.image(parallel, sbo);
       BufferedImage bufferedImage = ImageFormat.of(tensor.maps(colorDataGradient));
       return new Inner(new ScalableImage(bufferedImage), null);
     }
-    Rescale rescale = new Rescale(meshgrid.image(sbo));
+    Rescale rescale = new Rescale(meshgrid.image(parallel, sbo));
     BufferedImage bufferedImage = ImageFormat.of(rescale.result().maps(colorDataGradient));
     return new Inner(new ScalableImage(bufferedImage), rescale.clip());
   }

@@ -1,7 +1,7 @@
 // code by jph
 package ch.alpine.bridge.fig;
 
-/** no options is active by default */
+/** every option is deselected by default */
 public enum PlotOption {
   /** fill primitive */
   FILL,
@@ -11,6 +11,7 @@ public enum PlotOption {
   CLOSE,
   /** do not show {@link BarLegend} */
   HIDE_BAR,
-  // TODO relevant for density plot
-  PARALLEL,
+  /** used for offscreen rendering to not disturb more
+   * important processes */
+  SEQUENTIAL,
 }

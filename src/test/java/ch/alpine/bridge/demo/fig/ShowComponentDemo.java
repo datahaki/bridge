@@ -6,6 +6,7 @@ import java.awt.Font;
 
 import javax.swing.JPanel;
 
+import ch.alpine.bridge.fig.PlotOption;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.ShowComponent;
 import ch.alpine.bridge.fig.ShowComponent.Option;
@@ -27,6 +28,7 @@ class ShowComponentDemo implements ManipulateProvider {
   public Boolean xPan = true;
   public Boolean yZoom = true;
   public Boolean yPan = true;
+  public Boolean sequential = false;
   private final ShowComponent showComponent = new ShowComponent();
 
   @Override
@@ -38,6 +40,7 @@ class ShowComponentDemo implements ManipulateProvider {
     show.showOptions.axisOptionsX.set(AxisOption.GRID, grid_x);
     show.showOptions.axisOptionsY.set(AxisOption.TICK, axis_y);
     show.showOptions.axisOptionsY.set(AxisOption.GRID, grid_y);
+    show.showables().forEach(s -> s.set(PlotOption.SEQUENTIAL, sequential));
     showComponent.setShow(show);
     showComponent.setOptionX(Option.PAN, xPan);
     showComponent.setOptionX(Option.ZOOM, xZoom);

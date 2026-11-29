@@ -4,6 +4,7 @@ package ch.alpine.bridge.math;
 import java.awt.Dimension;
 import java.io.Serializable;
 import java.util.List;
+import java.util.stream.Stream;
 
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Slash;
@@ -39,22 +40,24 @@ public record Meshgrid(CoordinateBoundingBox cbb, int width, int height) impleme
    * 
    * @param tuo that maps a vector {x, y} to a tensor
    * @return tensor with {@link Dimensions} height x width */
-  public Tensor image(TensorUnaryOperator tuo) {
+  public Tensor image(boolean parallel, TensorUnaryOperator tuo) {
     Tensor px = px_incr();
     Tensor py = py_decr();
-    // TODO Option not to use parallel()
-    return Tensor.of(py.stream() //
-        .parallel() //
+    Stream<Tensor> stream = py.stream();
+    if (parallel)
+      stream = stream.parallel();
+    return Tensor.of(stream //
         .map(y -> Slash.of(px, x -> tuo.apply(Unprotect.using(List.of(x, y))))), py.length());
   }
 
-  public Tensor image(ScalarBinaryOperator sbo) {
+  public Tensor image(boolean parallel, ScalarBinaryOperator sbo) {
     Tensor px = px_incr();
     Tensor py = py_decr();
-    // TODO Option not to use parallel()
-    return Tensor.of(py.stream() //
+    Stream<Tensor> stream = py.stream();
+    if (parallel)
+      stream = stream.parallel();
+    return Tensor.of(stream //
         .map(Scalar.class::cast) //
-        .parallel() //
         .map(y -> Slash.vector(px, x -> sbo.apply(x, y))), py.length());
   }
 

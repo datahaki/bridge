@@ -10,6 +10,7 @@ import java.awt.Point;
 import java.awt.Rectangle;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -232,5 +233,9 @@ public final class Show implements Serializable {
         rectangle.y + insets.top, //
         rectangle.width - insets.left - insets.right, //
         rectangle.height - insets.top - insets.bottom);
+  }
+
+  public List<Showable>  showables() {
+    return Collections.unmodifiableList(showables);
   }
 }

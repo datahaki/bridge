@@ -212,7 +212,7 @@ public enum Showcases implements ShowProvider {
       Clip clipy = Clips.interval(-4, 2);
       CoordinateBoundingBox cbb = CoordinateBoundingBox.of(clipx, clipy);
       ScalarBinaryOperator sbo = (x, y) -> Sin.FUNCTION.apply(Vector2NormSquared.of(Tensors.of(x, y)));
-      Tensor matrix = new Meshgrid(cbb, resx, resy).image(sbo);
+      Tensor matrix = new Meshgrid(cbb, resx, resy).image(true, sbo);
       Show showR = new Show("ReliefPlot");
       Showable showable = ReliefPlot.of(matrix, cbb, ColorDataGradients.DENSITY);
       showR.add(showable);
