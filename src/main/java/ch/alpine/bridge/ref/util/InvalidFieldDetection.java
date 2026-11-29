@@ -5,6 +5,7 @@ import java.io.File;
 import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
@@ -12,6 +13,7 @@ import java.util.Objects;
 import java.util.Set;
 
 import ch.alpine.bridge.ref.FieldWrap;
+import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.bridge.ref.ann.FieldExistingDirectory;
 import ch.alpine.bridge.ref.ann.FieldExistingFile;
@@ -50,7 +52,8 @@ public class InvalidFieldDetection extends ObjectFieldIo {
   private static <T extends Annotation> boolean require(Field field, Class<T> annotationClass, Class<?>... cls) {
     Class<?> class_field = field.getType();
     T annotation = field.getAnnotation(annotationClass);
-    return Objects.isNull(annotation) || Set.of(cls).contains(class_field);
+    return Objects.isNull(annotation) //
+        || Set.of(cls).contains(class_field);
   }
 
   @Override // from ObjectFieldVisitor
@@ -63,6 +66,10 @@ public class InvalidFieldDetection extends ObjectFieldIo {
       valid &= require(field, FieldExistingDirectory.class, File.class);
       valid &= require(field, FieldExistingFile.class, File.class);
       valid &= require(field, FieldFileExtension.class, File.class);
+    }
+    {
+      if (field.getType().equals(Fuse.class))
+        valid &= Modifier.isTransient(field.getModifiers());
     }
     try {
       fieldWrap.options(object);

@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import ch.alpine.bridge.cgr.ClassDiscovery;
 import ch.alpine.bridge.cgr.ClassPaths;
 import ch.alpine.bridge.ref.data.FieldClipT;
+import ch.alpine.bridge.ref.data.MissingTransient;
 
 class ClassFieldCheckTest {
   @Test
@@ -32,6 +33,7 @@ class ClassFieldCheckTest {
     assertTrue(set.contains(ExampleBadMethod.class.getSimpleName()));
     assertTrue(set.contains(ExampleBadFieldClip.class.getSimpleName()));
     assertTrue(set.contains(ExampleBadDirectory.class.getSimpleName()));
+    assertTrue(set.contains(MissingTransient.class.getSimpleName()));
     // List<String> fields = list.stream().map(FieldValueContainer::field).map(Field::toString).collect(Collectors.toList());
     // assertTrue(fields.contains("public java.lang.String ch.alpine.bridge.ref.ex.GuiTrial.optionsFail"));
     // assertTrue(fields.contains("public java.lang.String ch.alpine.bridge.ref.ex.GuiTrial.optionsMiss"));

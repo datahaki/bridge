@@ -3,7 +3,7 @@ package ch.alpine.bridge.ref;
 
 import java.io.Serializable;
 
-/** best used with the modifier transient */
+/** should always be used with the modifier transient */
 public class Fuse implements Serializable {
   public static Fuse init() {
     return new Fuse(false);
@@ -23,6 +23,17 @@ public class Fuse implements Serializable {
 
   public void trigger() {
     value = true;
+  }
+
+  @Override
+  public boolean equals(Object object) {
+    return object instanceof Fuse fuse //
+        && value == fuse.value;
+  }
+
+  @Override
+  public int hashCode() {
+    return Boolean.hashCode(value);
   }
 
   @Override
