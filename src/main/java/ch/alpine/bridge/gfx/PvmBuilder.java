@@ -50,7 +50,7 @@ public record PvmBuilder(Tensor p, Tensor v, Tensor m) {
   public PvmBuilder setPerPixel(Scalar fx, Scalar fy) {
     Sign.requirePositive(fx);
     Sign.requirePositive(fy);
-    Scalar one = EqualsReduce.one(Tensors.of(fx, fy));
+    Scalar one = EqualsReduce.M1.apply(Tensors.of(fx, fy));
     return new PvmBuilder(p, v, Transpose.of(Times.of(Tensors.of(fx, fy, one), ID3)));
   }
 
