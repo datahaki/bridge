@@ -34,6 +34,10 @@ public record Meshgrid(CoordinateBoundingBox cbb, int width, int height) impleme
     return new Meshgrid(cbb, dimension.width, dimension.height);
   }
 
+  public int pixelCount() {
+    return Math.multiplyExact(width, height);
+  }
+
   /** the function is called "image" because of the ordering of the return values:
    * dim 0 has cbb.clip(1) decreasing
    * dim 1 has cbb.clip(0) increasing

@@ -17,8 +17,9 @@ import ch.alpine.bridge.fig.PlotOption;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.ShowableConfig;
 import ch.alpine.bridge.math.Meshgrid;
+import ch.alpine.bridge.math.SI;
+import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Rescale;
@@ -31,7 +32,6 @@ import ch.alpine.tensor.img.ImageResize;
 import ch.alpine.tensor.io.ImageFormat;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.opt.nd.CoordinateBounds;
-import ch.alpine.tensor.qty.Quantity;
 import ch.alpine.tensor.qty.Timing;
 import ch.alpine.tensor.sca.Clip;
 
@@ -42,9 +42,8 @@ import ch.alpine.tensor.sca.Clip;
  * inspired by
  * <a href="https://reference.wolfram.com/language/ref/DensityPlot.html">DensityPlot</a> */
 public class DensityPlot extends BarLegendPlot implements BackgroundPlotMarker {
-  private static final Scalar RENDER_TIME_TARGET = Quantity.of(0.05, "s");
-  private static final int RESOLUTION_DEFAULT = 80;
-  private static final int RESOLUTION_MIN = 10;
+  /** 25[Hz] refresh rate */
+  private static final Scalar RENDER_TIME_TARGET = SI.SECONDS.equipWithUnit(0.04);
 
   /** @param sbo
    * @param cbb
@@ -80,37 +79,36 @@ public class DensityPlot extends BarLegendPlot implements BackgroundPlotMarker {
   private final ScalarTensorFunction colorDataGradient;
   // ---
   private Clip inner_clip = null;
-  /** the resolution is configurable via {@link #setPlotPoints(int)} */
-  private int resolution = RESOLUTION_DEFAULT;
+  /** pixel per second */
+  private Scalar pps;
 
   private DensityPlot(ScalarBinaryOperator sbo, CoordinateBoundingBox cbb, ScalarTensorFunction colorDataGradient) {
     super(cbb);
     this.sbo = Objects.requireNonNull(sbo);
     this.colorDataGradient = Objects.requireNonNull(colorDataGradient);
+    setPlotPoints(400);
   }
 
   @Override // from Showable
   public void render(ShowableConfig showableConfig, Graphics2D graphics) {
-    CoordinateBoundingBox cnf_cbb = showableConfig.cbb();
-    Optional<CoordinateBoundingBox> optional = Optional.of(cnf_cbb);
-    if (set.contains(PlotOption.STRICT))
-      optional = CoordinateBounds.optionalIntersection(cbb, cnf_cbb);
+    CoordinateBoundingBox view_cbb = showableConfig.cbb();
+    Optional<CoordinateBoundingBox> optional = set.contains(PlotOption.STRICT) //
+        ? CoordinateBounds.optionalIntersection(cbb, view_cbb)
+        : Optional.of(view_cbb);
     if (optional.isPresent()) {
-      CoordinateBoundingBox rel_cbb = optional.orElseThrow();
+      CoordinateBoundingBox comp_cbb = optional.orElseThrow();
       Point2D ul = showableConfig.model2point(Tensors.of( //
-          rel_cbb.clip(0).min(), //
-          rel_cbb.clip(1).max()));
+          comp_cbb.clip(0).min(), //
+          comp_cbb.clip(1).max()));
       Point2D dr = showableConfig.model2point(Tensors.of( //
-          rel_cbb.clip(0).max(), //
-          rel_cbb.clip(1).min()));
-      // cbb.in
+          comp_cbb.clip(0).max(), //
+          comp_cbb.clip(1).min()));
       int width = (int) Math.floor(dr.getX() - ul.getX()) + 1;
       int height = (int) Math.floor(dr.getY() - ul.getY()) + 1;
       if (0 < width && 0 < height) {
-        // it would be nice to not compute more pixels than available for draw
-        // but this messes with the dynamic resolution computation
-        // TODO pixel based timing estimation!
-        Meshgrid meshgrid = Meshgrid.of(rel_cbb, AwtUtil.aspect(resolution, showableConfig.rectangle().getSize()));
+        Meshgrid meshgrid = Meshgrid.of( //
+            comp_cbb, //
+            AwtUtil.aspect(RENDER_TIME_TARGET.multiply(pps), width, height));
         graphics.drawImage( //
             cache.apply(meshgrid).scalableImage.getScaledInstance(ImageResize.DEGREE_3, width, height), //
             (int) ul.getX(), //
@@ -128,10 +126,8 @@ public class DensityPlot extends BarLegendPlot implements BackgroundPlotMarker {
   private Inner recompute(Meshgrid meshgrid) {
     Timing timing = Timing.started();
     Inner inner = compute(meshgrid);
-    resolution += Scalars.lessThan(timing.seconds(), RENDER_TIME_TARGET) //
-        ? +7
-        : -7;
-    resolution = Math.max(RESOLUTION_MIN, resolution);
+    Scalar toctic = timing.seconds();
+    pps = RealScalar.of(meshgrid.pixelCount()).divide(toctic);
     inner_clip = inner.clip;
     return inner;
   }
@@ -157,7 +153,8 @@ public class DensityPlot extends BarLegendPlot implements BackgroundPlotMarker {
   }
 
   public void setPlotPoints(int resolution) {
-    this.resolution = resolution;
+    Scalar r = RealScalar.of(resolution);
+    pps = r.multiply(r).divide(RENDER_TIME_TARGET);
     cache.clear();
   }
 

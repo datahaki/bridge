@@ -18,6 +18,7 @@ import ch.alpine.bridge.ref.FieldsEditorParam;
 import ch.alpine.bridge.ref.ann.FieldLabels;
 
 final class Col1PanelBuilder implements PanelBuilder {
+  private static final int VGAP = 3;
   private final Deque<ColumnPanel> deque = new ArrayDeque<>();
 
   public Col1PanelBuilder() {
@@ -44,14 +45,13 @@ final class Col1PanelBuilder implements PanelBuilder {
   @Override
   public void item(String key, Field field, JComponent jComponent) {
     ColumnPanel columnPanel = deque.peek();
-    // TODO design no good
-    if (!field.getType().equals(Boolean.class)) {
+    if (!StaticHelper.COMPACT.contains(field.getType())) {
       JLabel jLabel = FieldsEditorParam.GLOBAL.createLabel(FieldLabels.of(key, field, null));
       jLabel.setToolTipText(FieldToolTip.of(field));
       columnPanel.add(jLabel);
     }
     columnPanel.add(jComponent);
-    columnPanel.add(Box.createRigidArea(new Dimension(0, 3)));
+    columnPanel.add(Box.createRigidArea(new Dimension(0, VGAP)));
   }
 
   @Override

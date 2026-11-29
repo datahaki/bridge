@@ -9,7 +9,6 @@ import javax.swing.JLabel;
 import ch.alpine.bridge.ref.FieldPanel;
 import ch.alpine.bridge.ref.FieldWrap;
 import ch.alpine.bridge.ref.FieldsEditorParam;
-import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.FieldLabels;
 
 public class ToolbarFieldsEditor extends FieldsEditor {
@@ -32,18 +31,15 @@ public class ToolbarFieldsEditor extends FieldsEditor {
     @Override // from ObjectFieldVisitor
     public void accept(String key, FieldWrap fieldWrap, Object object, Object value) {
       Field field = fieldWrap.getField();
+      Class<?> cls = field.getType();
       String text = FieldLabels.of(key, field, null);
-      boolean isBoolean = field.getType().equals(Boolean.class);
-      boolean isFuse = field.getType().equals(Fuse.class);
-      FieldPanel fieldPanel = isBoolean && !isFuse // TODO NONO
-          ? new TogglePanel(fieldWrap, text, (Boolean) value)
-          : fieldWrap.createFieldPanel(object, value);
+      FieldPanel fieldPanel = fieldWrap.createFieldPanelToolbar(object, value, text);
       register(fieldPanel, object);
       JComponent component = fieldPanel.getJComponent();
-      if (field.getType().isEnum()) {
+      if (cls.isEnum()) {
         component.setToolTipText(text);
       } else //
-      if (!isBoolean) {
+      if (!StaticHelper.COMPACT.contains(cls)) {
         JLabel jLabel = FieldsEditorParam.GLOBAL.createLabel(text + " ");
         jLabel.setToolTipText(FieldToolTip.of(field));
         jComponent.add(jLabel);

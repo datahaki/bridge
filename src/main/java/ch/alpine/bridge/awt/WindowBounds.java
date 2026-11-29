@@ -55,7 +55,10 @@ public class WindowBounds {
 
   private void private_attach(Window window, Path path) {
     // IO.println("ALL VIS "+getBoundsAllVisible());
-    window.setBounds(getBoundsAllVisible());
+    // IO.println("LOAD "+rectangle);
+    Rectangle boundsAllVisible = getBoundsAllVisible();
+    // IO.println("ALLV "+boundsAllVisible);
+    window.setBounds(boundsAllVisible);
     // IO.println("BNDS="+window.getBounds());
     // TODO for JFrame to extendedState
     WindowBounds windowBounds = this;

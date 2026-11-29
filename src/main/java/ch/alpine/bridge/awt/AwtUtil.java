@@ -20,6 +20,7 @@ import javax.swing.KeyStroke;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.sca.Round;
 import ch.alpine.tensor.sca.pow.Sqrt;
 
@@ -66,16 +67,23 @@ public enum AwtUtil {
   /** @param resolution
    * @param dimension
    * @return */
-  public static Dimension aspect(int resolution, Dimension dimension) {
+  public static Dimension aspect(int resolution, int width, int height) {
     Scalar factor = Sqrt.FUNCTION.apply(Rational.of( //
-        resolution * resolution, // target
-        Math.multiplyExact(dimension.width, dimension.height)));
-    // if (Scalars.lessThan(RealScalar.ONE, factor)) {
-    // IO.println("shrink "+factor);
-    // factor = RealScalar.ONE;
-    // }
+        resolution, width).multiply(Rational.of(resolution, height)));
+    if (Scalars.lessThan(RealScalar.ONE, factor))
+      factor = RealScalar.ONE;
     return new Dimension( //
-        Round.intValueExact(factor.multiply(RealScalar.of(dimension.width))), //
-        Round.intValueExact(factor.multiply(RealScalar.of(dimension.height))));
+        Round.intValueExact(factor.multiply(RealScalar.of(width))), //
+        Round.intValueExact(factor.multiply(RealScalar.of(height))));
+  }
+
+  public static Dimension aspect(Scalar dur_tpp, int width, int height) {
+    Scalar factor = Sqrt.FUNCTION.apply( //
+        dur_tpp.divide(RealScalar.of(Math.multiplyExact(width, height))));
+    if (Scalars.lessThan(RealScalar.ONE, factor))
+      factor = RealScalar.ONE;
+    return new Dimension( //
+        Round.intValueExact(factor.multiply(RealScalar.of(width))), //
+        Round.intValueExact(factor.multiply(RealScalar.of(height))));
   }
 }

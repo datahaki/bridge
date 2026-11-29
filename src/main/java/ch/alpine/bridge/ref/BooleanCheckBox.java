@@ -23,6 +23,7 @@ class BooleanCheckBox extends FieldPanel {
       jCheckBox.setSelected(value);
     jCheckBox.addActionListener(_ -> notifyListeners(fieldWrap.toString(jCheckBox.isSelected())));
     // TODO the following ignores fieldName
+    // TODO not in all editors
     jCheckBox.setText(fieldWrap.getField().getName());
     jPanel.add(jCheckBox);
   }

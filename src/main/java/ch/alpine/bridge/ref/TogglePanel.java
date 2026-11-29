@@ -1,13 +1,12 @@
 // code by jph, gjoel
-package ch.alpine.bridge.ref.util;
+package ch.alpine.bridge.ref;
 
 import java.util.Objects;
 
 import javax.swing.JComponent;
 import javax.swing.JToggleButton;
 
-import ch.alpine.bridge.ref.FieldPanel;
-import ch.alpine.bridge.ref.FieldWrap;
+import ch.alpine.bridge.ref.util.ToolbarFieldsEditor;
 
 /** toggle button substitution as substitution for checkbox for boolean fields
  * as using in {@link ToolbarFieldsEditor} */

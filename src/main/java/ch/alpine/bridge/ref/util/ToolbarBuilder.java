@@ -28,8 +28,7 @@ class ToolbarBuilder implements PanelBuilder {
 
   @Override
   public void item(String key, Field field, JComponent jComponent) {
-    // TODO design no good
-    if (!field.getType().equals(Boolean.class)) {
+    if (!StaticHelper.COMPACT.contains(field.getType())) {
       JLabel jLabel = FieldsEditorParam.GLOBAL.createLabel(FieldLabels.of(key, field, null));
       jLabel.setToolTipText(FieldToolTip.of(field));
       append(jLabel);

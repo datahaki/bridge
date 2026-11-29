@@ -170,14 +170,15 @@ public class GeoComponent extends JComponent {
       // Rectangle rectangle = showableConfig.rectangle();
       // graphics.setClip(rectangle.x, rectangle.y, rectangle.width, rectangle.height);
       // check if all available
-      Set<Tile> missing = new HashSet<>();
-      if (0 < origin.tile().z())
+      Set<Tile> background = new HashSet<>();
+      if (0 < origin.tile().z()) // queue missing parents of tiles
         for (int pix = -origin.pix(); pix < dimension.width; pix += wid)
           for (int piy = -origin.piy(); piy < dimension.height; piy += wid) {
             TilePixel shift = origin.shift(pix, piy);
+            // getTile(...) buffers the image in cache for fast retrieval
             TileImage tileImage = mapImagesCache.getTile(shift.tile());
             if (Objects.isNull(tileImage))
-              missing.add(shift.tile().parent());
+              background.add(shift.tile().parent());
           }
       {
         Optional<TilePixel> optional = origin.widIncr(-256, tileServer.z_max());
@@ -188,7 +189,7 @@ public class GeoComponent extends JComponent {
             for (int iy = -coarse.piy(); iy < dimension.height / 2; iy += wid) {
               TilePixel shift = coarse.shift(ix, iy);
               Tile tile = shift.tile();
-              if (missing.contains(tile)) {
+              if (background.contains(tile)) {
                 TileImage tileImage = mapImagesCache.getTile(tile);
                 if (Objects.nonNull(tileImage))
                   graphics.drawImage(tileImage.bufferedImage(), ix * 2, iy * 2, wid * 2, wid * 2, null);
@@ -198,6 +199,7 @@ public class GeoComponent extends JComponent {
       }
       // graphics.setFont(new Font(Font.DIALOG, Font.PLAIN, 10));
       // TextContour textContour = TextContour.of(graphics);
+      // draw tiles of resolution
       for (int pix = -origin.pix(); pix < dimension.width; pix += wid)
         for (int piy = -origin.piy(); piy < dimension.height; piy += wid) {
           Tile tile = origin.shift(pix, piy).tile();
@@ -208,7 +210,7 @@ public class GeoComponent extends JComponent {
             // textContour.draw(tile + " " + tileImage.length(), pix, piy);
           }
         }
-      if (!missing.isEmpty()) {
+      if (!background.isEmpty()) {
         graphics.setColor(new Color(255, 0, 0, 128 + 64));
         graphics.drawRect(1, 1, dimension.width - 3, dimension.height - 3);
       }

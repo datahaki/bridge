@@ -25,4 +25,9 @@ class BooleanFieldWrap extends BaseFieldWrap {
   public FieldPanel createFieldPanel(Object object, Object value) {
     return new BooleanCheckBox(this, (Boolean) value);
   }
+
+  @Override
+  public FieldPanel createFieldPanelToolbar(Object object, Object value, String text) {
+    return new TogglePanel(this, text, (Boolean) value);
+  }
 }
