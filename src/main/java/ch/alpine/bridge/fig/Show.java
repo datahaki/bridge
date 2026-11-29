@@ -235,7 +235,7 @@ public final class Show implements Serializable {
         rectangle.height - insets.top - insets.bottom);
   }
 
-  public List<Showable>  showables() {
+  public List<Showable> showables() {
     return Collections.unmodifiableList(showables);
   }
 }

@@ -70,6 +70,10 @@ public enum AwtUtil {
     Scalar factor = Sqrt.FUNCTION.apply(Rational.of( //
         resolution * resolution, // target
         Math.multiplyExact(dimension.width, dimension.height)));
+    // if (Scalars.lessThan(RealScalar.ONE, factor)) {
+    // IO.println("shrink "+factor);
+    // factor = RealScalar.ONE;
+    // }
     return new Dimension( //
         Round.intValueExact(factor.multiply(RealScalar.of(dimension.width))), //
         Round.intValueExact(factor.multiply(RealScalar.of(dimension.height))));

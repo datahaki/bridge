@@ -6,6 +6,7 @@ import java.awt.Graphics2D;
 import java.awt.geom.Point2D;
 import java.awt.image.BufferedImage;
 import java.util.Objects;
+import java.util.Optional;
 
 import ch.alpine.bridge.awt.AwtUtil;
 import ch.alpine.bridge.awt.ScalableImage;
@@ -29,13 +30,17 @@ import ch.alpine.tensor.ext.Cache;
 import ch.alpine.tensor.img.ImageResize;
 import ch.alpine.tensor.io.ImageFormat;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
+import ch.alpine.tensor.opt.nd.CoordinateBounds;
 import ch.alpine.tensor.qty.Quantity;
 import ch.alpine.tensor.qty.Timing;
 import ch.alpine.tensor.sca.Clip;
 
-/** inspired by
+/** respects
+ * {@link PlotOption#STRICT}
+ * {@link PlotOption#SEQUENTIAL}
+ * 
+ * inspired by
  * <a href="https://reference.wolfram.com/language/ref/DensityPlot.html">DensityPlot</a> */
-// TODO option to constrain area by initial Clip
 public class DensityPlot extends BarLegendPlot implements BackgroundPlotMarker {
   private static final Scalar RENDER_TIME_TARGET = Quantity.of(0.05, "s");
   private static final int RESOLUTION_DEFAULT = 80;
@@ -86,27 +91,37 @@ public class DensityPlot extends BarLegendPlot implements BackgroundPlotMarker {
 
   @Override // from Showable
   public void render(ShowableConfig showableConfig, Graphics2D graphics) {
-    CoordinateBoundingBox cbb = showableConfig.cbb();
-    Point2D ul = showableConfig.model2point(Tensors.of( //
-        cbb.clip(0).min(), //
-        cbb.clip(1).max()));
-    Point2D dr = showableConfig.model2point(Tensors.of( //
-        cbb.clip(0).max(), //
-        cbb.clip(1).min()));
-    int width = (int) Math.floor(dr.getX() - ul.getX()) + 1;
-    int height = (int) Math.floor(dr.getY() - ul.getY()) + 1;
-    if (0 < width && 0 < height) {
-      Meshgrid meshgrid = Meshgrid.of(cbb, AwtUtil.aspect(resolution, showableConfig.rectangle().getSize()));
-      graphics.drawImage( //
-          cache.apply(meshgrid).scalableImage.getScaledInstance(ImageResize.DEGREE_3, width, height), //
-          (int) ul.getX(), //
-          (int) ul.getY(), //
-          null);
-      // debug info
-      graphics.setColor(new Color(128, 128, 128, 128));
-      graphics.drawString("" + meshgrid.width() + " " + meshgrid.height(), //
-          (int) ul.getX(), //
-          (int) ul.getY() + 12); // magic const dep on fontsize
+    CoordinateBoundingBox cnf_cbb = showableConfig.cbb();
+    Optional<CoordinateBoundingBox> optional = Optional.of(cnf_cbb);
+    if (set.contains(PlotOption.STRICT))
+      optional = CoordinateBounds.optionalIntersection(cbb, cnf_cbb);
+    if (optional.isPresent()) {
+      CoordinateBoundingBox rel_cbb = optional.orElseThrow();
+      Point2D ul = showableConfig.model2point(Tensors.of( //
+          rel_cbb.clip(0).min(), //
+          rel_cbb.clip(1).max()));
+      Point2D dr = showableConfig.model2point(Tensors.of( //
+          rel_cbb.clip(0).max(), //
+          rel_cbb.clip(1).min()));
+      // cbb.in
+      int width = (int) Math.floor(dr.getX() - ul.getX()) + 1;
+      int height = (int) Math.floor(dr.getY() - ul.getY()) + 1;
+      if (0 < width && 0 < height) {
+        // it would be nice to not compute more pixels than available for draw
+        // but this messes with the dynamic resolution computation
+        // TODO pixel based timing estimation!
+        Meshgrid meshgrid = Meshgrid.of(rel_cbb, AwtUtil.aspect(resolution, showableConfig.rectangle().getSize()));
+        graphics.drawImage( //
+            cache.apply(meshgrid).scalableImage.getScaledInstance(ImageResize.DEGREE_3, width, height), //
+            (int) ul.getX(), //
+            (int) ul.getY(), //
+            null);
+        // debug info
+        graphics.setColor(new Color(128, 128, 128, 128));
+        graphics.drawString("" + meshgrid.width() + " " + meshgrid.height(), //
+            (int) ul.getX(), //
+            (int) ul.getY() + 12); // magic const dep on fontsize
+      }
     }
   }
 

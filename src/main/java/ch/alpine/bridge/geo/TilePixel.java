@@ -7,13 +7,16 @@ import java.io.Serializable;
 import java.util.Optional;
 
 import ch.alpine.bridge.math.IntQuotientRemainder;
+import ch.alpine.bridge.math.SI;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.num.Pi;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
+import ch.alpine.tensor.opt.nd.CoordinateBounds;
 import ch.alpine.tensor.qty.UnitSystem;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
@@ -159,5 +162,17 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
 
   public Scalar fractionalResolution() {
     return RealScalar.of(tile.z()).add(Rational.of(wid - 256, 256));
+  }
+
+  private static final ScalarUnaryOperator TO_DEGREE = SI.DEGREES.unitConvert();
+
+  public CoordinateBoundingBox cbb(Rectangle rectangle) {
+    Point p00 = rectangle.getLocation();
+    Point p11 = new Point(rectangle.x + rectangle.width, rectangle.y + rectangle.height);
+    TilePixel tp00 = shift(p00.x, p00.y);
+    TilePixel tp11 = shift(p11.x, p11.y);
+    Tensor lon_lat0 = tp00.lon_lat();
+    Tensor lon_lat1 = tp11.lon_lat();
+    return CoordinateBounds.of(Tensors.of(lon_lat0, lon_lat1).maps(TO_DEGREE));
   }
 }
