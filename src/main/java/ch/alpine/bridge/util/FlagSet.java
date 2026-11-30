@@ -5,6 +5,7 @@ import java.io.Serializable;
 import java.util.EnumSet;
 import java.util.Set;
 
+/** used to manage a set of boolean options */
 public class FlagSet<E extends Enum<E>> implements Serializable {
   public static <E extends Enum<E>> FlagSet<E> allOf(Class<E> enumType) {
     return new FlagSet<>(EnumSet.allOf(enumType));
@@ -14,25 +15,30 @@ public class FlagSet<E extends Enum<E>> implements Serializable {
     return new FlagSet<>(EnumSet.noneOf(enumType));
   }
 
+  // ---
   private final Set<E> set;
 
   private FlagSet(EnumSet<E> set) {
     this.set = set;
   }
 
-  public void set(E option, boolean enabled) {
+  public void set(E element, boolean enabled) {
     if (enabled)
-      set.add(option);
+      set.add(element);
     else
-      set.remove(option);
+      set.remove(element);
   }
 
-  public boolean add(E option) {
-    return set.add(option);
+  public boolean add(E element) {
+    return set.add(element);
   }
 
-  public boolean contains(E option) {
-    return set.contains(option);
+  public boolean contains(E element) {
+    return set.contains(element);
+  }
+
+  public void clear() {
+    set.clear();
   }
 
   @Override

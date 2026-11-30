@@ -34,13 +34,6 @@ import ch.alpine.tensor.sca.Round;
  * <a href="https://reference.wolfram.com/language/ref/Show.html">Show</a> */
 // TODO zoom does not work indefinitely yet!
 public final class Show implements Serializable {
-  public static Show plain() {
-    Show show = new Show();
-    for (ShowOption showOption : ShowOption.values())
-      show.showOptions.flags.set(showOption, false);
-    return show;
-  }
-
   private final List<Showable> showables = new ArrayList<>();
   public final ShowOptions showOptions = new ShowOptions();
   private final ColorDataIndexed colorDataIndexed;
