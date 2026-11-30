@@ -1,30 +1,46 @@
 // code by jph
 package ch.alpine.bridge.fig.tic;
 
-import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.sca.Ceiling;
-import ch.alpine.tensor.sca.Ramp;
-import ch.alpine.tensor.sca.exp.Log10;
-import ch.alpine.tensor.sca.pow.Power;
+import java.util.List;
+import java.util.stream.IntStream;
 
-/** inspired by
+import ch.alpine.tensor.Rational;
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Scalars;
+import ch.alpine.tensor.sca.Ceiling;
+
+/** Mathematica also produces ticks with offset 1, i.e.
+ * -3,-1,+1,+3, ...
+ * 
+ * inspired by
  * <a href="https://reference.wolfram.com/language/ref/Ticks.html">Ticks</a> */
 public class TicksLog extends AbstractTicks {
-  public static final AbstractTicks INSTANCE = new TicksLog();
+  public static final AbstractTicks INSTANCE = new TicksLog(5, 2);
+  // ---
+  private final List<Scalar> ratios;
 
-  @Override
-  Scalar enhancedStep(Scalar lowerBound) {
-    return bumpPreserveUnit(lowerBound);
+  /** @param denoms in decreasing order */
+  private TicksLog(int... denoms) {
+    ratios = IntStream.of(denoms) //
+        .mapToObj(k -> Rational.of(1, k)) //
+        .toList();
   }
 
   @Override
-  Scalar bump(Scalar withoutUnit) {
-    // here Ramp makes the difference
-    return Power.of(10, Ramp.FUNCTION.apply(Ceiling.FUNCTION.apply(Log10.FUNCTION.apply(withoutUnit))));
+  Scalar enhancedStep(Scalar lowerBound) {
+    Scalar decStep = bumpPreserveUnit(lowerBound);
+    Scalar result = ratios.stream() //
+        .map(decStep::multiply) //
+        .filter(Scalars.greaterEquals(lowerBound)) //
+        .findFirst() //
+        .orElse(decStep);
+    Scalar mapped = Ceiling.FUNCTION.apply(result);
+    // IO.println("decStep=" + decStep + " -> " + result + " -> " + mapped);
+    return mapped;
   }
 
   @Override
   public Ticks subTicks() {
-    return TicksLogSub.INSTANCE;
+    return this; // TODO
   }
 }

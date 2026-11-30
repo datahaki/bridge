@@ -16,7 +16,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 import ch.alpine.bridge.fig.grd.AxisMercator;
-import ch.alpine.bridge.fig.plt.GeoPlot;
+import ch.alpine.bridge.fig.plt.TileBackgroundPlot;
 import ch.alpine.bridge.geo.GeoFit;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -181,7 +181,7 @@ public final class Show implements Serializable {
     if (Objects.isNull(cbb))
       return ShowableConfig.empty(rectangle);
     // TODO what if cbb.vol == 0 !?
-    if (showables.stream().anyMatch(GeoPlot.class::isInstance)) {
+    if (showables.stream().anyMatch(TileBackgroundPlot.class::isInstance)) {
       Optional<GeoFit> optional = GeoFit.fitBoundingBox(rectangle, cbb);
       if (optional.isPresent()) {
         GeoFit geoFit = optional.orElseThrow();

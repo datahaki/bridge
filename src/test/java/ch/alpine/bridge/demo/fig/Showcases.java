@@ -19,7 +19,6 @@ import ch.alpine.bridge.fig.plt.ArrowPlot;
 import ch.alpine.bridge.fig.plt.CandlestickChart;
 import ch.alpine.bridge.fig.plt.DensityPlot;
 import ch.alpine.bridge.fig.plt.DiscretePlot;
-import ch.alpine.bridge.fig.plt.GeoPlot;
 import ch.alpine.bridge.fig.plt.ImagePlot;
 import ch.alpine.bridge.fig.plt.ListDiscretePlot;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
@@ -35,6 +34,7 @@ import ch.alpine.bridge.fig.plt.ReliefPlot;
 import ch.alpine.bridge.fig.plt.Spectrogram;
 import ch.alpine.bridge.fig.plt.StringPlot;
 import ch.alpine.bridge.fig.plt.StringPlot.StringItem;
+import ch.alpine.bridge.fig.plt.TileBackgroundPlot;
 import ch.alpine.bridge.fig.plt.TsPlot;
 import ch.alpine.bridge.fig.plt.VectorPlot;
 import ch.alpine.bridge.geo.Tile;
@@ -112,6 +112,7 @@ import ch.alpine.tensor.sca.gam.Gamma;
 import ch.alpine.tensor.sca.ply.Chebyshev;
 import ch.alpine.tensor.sca.ply.ChebyshevNodes;
 import ch.alpine.tensor.sca.ply.ClenshawChebyshev;
+import ch.alpine.tensor.sca.pow.Power;
 import ch.alpine.tensor.sca.tri.ArcCos;
 import ch.alpine.tensor.sca.tri.ArcSin;
 import ch.alpine.tensor.sca.tri.Cos;
@@ -125,7 +126,7 @@ public enum Showcases implements ShowProvider {
     @Override
     public Show getShow() {
       Show show = new Show("some map");
-      show.add(GeoPlot.of(TileServers.OpenStreetMap));
+      show.add(TileBackgroundPlot.of(TileServers.OpenStreetMap));
       Tensor points = Tensors.matrixDouble(StaticHelper.JAPAN_PART).maps(SI.DEGREES.unitConvert());
       show.add(PolygonPlot.of(points, PlotOption.FILL)).setAlpha(64);
       show.showOptions.axisOptionsY.axisMap = new AxisMercator(new TilePixel(new Tile(6, 5, 7), 256, 0, 0));
@@ -138,7 +139,7 @@ public enum Showcases implements ShowProvider {
     @Override
     public Show getShow() {
       Show show = new Show("some map");
-      show.add(GeoPlot.of(TileServers.OpenStreetMap));
+      show.add(TileBackgroundPlot.of(TileServers.OpenStreetMap));
       Tensor points = Tensors.matrixDouble(StaticHelper.OCMPOE).maps(SI.DEGREES.unitConvert());
       show.add(PolygonPlot.of(points, PlotOption.FILL)).setAlpha(64);
       show.showOptions.axisOptionsY.axisMap = new AxisMercator(new TilePixel(new Tile(6, 5, 7), 256, 0, 0));
@@ -151,7 +152,7 @@ public enum Showcases implements ShowProvider {
     @Override
     public Show getShow() {
       Show show = new Show("some map");
-      show.add(GeoPlot.of(TileServers.OpenStreetMap));
+      show.add(TileBackgroundPlot.of(TileServers.OpenStreetMap));
       Tensor points = Tensors.matrixDouble(StaticHelper.RUBEN_DARIO).maps(SI.DEGREES.unitConvert());
       show.add(PolygonPlot.of(points, PlotOption.FILL)).setAlpha(64);
       show.showOptions.axisOptionsY.axisMap = new AxisMercator(new TilePixel(new Tile(6, 5, 7), 256, 0, 0));
@@ -169,7 +170,7 @@ public enum Showcases implements ShowProvider {
       return show;
     }
   },
-  Log10Axis {
+  Log10Axis1 {
     @Override
     public Show getShow() {
       Tensor matrix = HilbertMatrix.of(40);
@@ -178,6 +179,15 @@ public enum Showcases implements ShowProvider {
       show.add(ListPlot.of(Range.of(0, values.length()), values)).setLabel("singular values");
       Clip clip = Clips.absolute(5);
       show.add(Plot.of(Erfc.FUNCTION, clip)).setLabel("Erfc");
+      show.showOptions.axisOptionsY.axisMap = AxisMaps.LOG10;
+      return show;
+    }
+  },
+  Log10Axis2 {
+    @Override
+    public Show getShow() {
+      Show show = new Show("Plot, ListPlot, y-Log10");
+      show.add(Plot.of(s -> SI.SECONDS.equipWithUnit(Power.withBase(10).apply(s)), Clips.interval(-10, 3)));
       show.showOptions.axisOptionsY.axisMap = AxisMaps.LOG10;
       return show;
     }

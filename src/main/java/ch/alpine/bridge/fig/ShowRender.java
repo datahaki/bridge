@@ -94,6 +94,10 @@ record ShowRender(List<Showable> showables, ShowOptions showOptions, ShowableCon
         }
       }
     }
+    {
+      graphics.setColor(Color.BLACK);
+      graphics.drawString("" + showableConfig.cbb(), rectangle.x, rectangle.y + 16);
+    }
     graphics.dispose();
   }
 }

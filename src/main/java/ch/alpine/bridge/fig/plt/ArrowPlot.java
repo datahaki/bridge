@@ -13,8 +13,9 @@ import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.opt.nd.CoordinateBounds;
 
 public class ArrowPlot extends BaseShowable {
-  // private static final double RADIUS = 2.5;
+  // preallocated
   private final Line2D.Double line = new Line2D.Double();
+  // private static final double RADIUS = 2.5;
   private final Tensor src;
   private final Tensor dst;
 

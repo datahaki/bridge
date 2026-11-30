@@ -6,6 +6,7 @@ import ch.alpine.bridge.fig.tic.TicksDec;
 import ch.alpine.bridge.fig.tic.TicksLog;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.sca.exp.Exp;
 import ch.alpine.tensor.sca.exp.Log;
 import ch.alpine.tensor.sca.exp.Log10;
@@ -67,7 +68,7 @@ public enum AxisMaps implements AxisMap {
   LOG10 {
     @Override
     public Scalar model2range(Scalar model) {
-      return Log10.FUNCTION.apply(model);
+      return Log10.FUNCTION.apply(Unprotect.withoutUnit(model));
     }
 
     @Override

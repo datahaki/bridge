@@ -15,15 +15,15 @@ import ch.alpine.bridge.geo.GeoGraphics;
 import ch.alpine.bridge.geo.TileServer;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 
-public class GeoPlot extends BaseShowable implements BackgroundPlotMarker {
+public class TileBackgroundPlot extends BaseShowable implements BackgroundPlotMarker {
   public static Showable of(TileServer tileServer) {
-    return new GeoPlot(tileServer);
+    return new TileBackgroundPlot(tileServer);
   }
 
   // ---
   private final TileServer tileServer;
 
-  private GeoPlot(TileServer tileServer) {
+  private TileBackgroundPlot(TileServer tileServer) {
     this.tileServer = tileServer;
   }
 
