@@ -34,4 +34,9 @@ public class FlagSet<E extends Enum<E>> implements Serializable {
   public boolean contains(E option) {
     return set.contains(option);
   }
+
+  @Override
+  public String toString() {
+    return set.toString();
+  }
 }

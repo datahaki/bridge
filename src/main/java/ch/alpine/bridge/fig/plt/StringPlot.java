@@ -3,13 +3,13 @@ package ch.alpine.bridge.fig.plt;
 
 import java.awt.Color;
 import java.awt.Font;
-import java.awt.FontMetrics;
 import java.awt.Graphics2D;
 import java.awt.geom.Point2D;
 import java.io.Serializable;
 import java.util.List;
 import java.util.Optional;
 
+import ch.alpine.bridge.awt.AwtUtil;
 import ch.alpine.bridge.col.ColorPair;
 import ch.alpine.bridge.fig.BaseShowable;
 import ch.alpine.bridge.fig.ShowableConfig;
@@ -42,17 +42,15 @@ public class StringPlot extends BaseShowable {
   public void render(ShowableConfig showableConfig, Graphics2D graphics) {
     for (StringItem stringItem : list) {
       graphics.setFont(stringItem.font);
-      FontMetrics fontMetrics = graphics.getFontMetrics();
-      double delta_y = (fontMetrics.getAscent() - fontMetrics.getDescent()) * 0.5;
       String string = stringItem.string;
-      double width_half = fontMetrics.stringWidth(string) * 0.5;
       Point2D point2d = showableConfig.model2point(stringItem.pos);
+      Point2D center = AwtUtil.center(graphics, string, point2d);
       TextContour textContour = TextContour.of(graphics);
       textContour.draw( //
           new ColorPair(stringItem.color, new Color(255, 255, 255, 192)), //
           string, //
-          (float) (point2d.getX() - width_half), //
-          (float) (point2d.getY() + delta_y));
+          center.getX(), //
+          center.getY());
     }
   }
 

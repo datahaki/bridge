@@ -13,9 +13,9 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JToolBar;
 
+import ch.alpine.bridge.demo.fig.ShowComponentDemo.OptUser;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.ShowComponent;
-import ch.alpine.bridge.fig.ShowComponent.Option;
 import ch.alpine.bridge.fig.plt.TsPlot;
 import ch.alpine.bridge.pro.WindowProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
@@ -36,10 +36,8 @@ class ShowLiveDemo implements WindowProvider {
   private final Show show = new Show();
   private final ShowComponent showComponent = new ShowComponent();
   // ---
-  public Boolean xZoom = true;
-  public Boolean xPan = true;
-  public Boolean yZoom = true;
-  public Boolean yPan = true;
+  public final OptUser optUserX = new OptUser();
+  public final OptUser optUserY = new OptUser();
 
   public ShowLiveDemo() {
     show.add(TsPlot.of(timeSeries)).setLabel("time series");
@@ -79,10 +77,8 @@ class ShowLiveDemo implements WindowProvider {
   }
 
   private void update() {
-    showComponent.setOptionX(Option.PAN, xPan);
-    showComponent.setOptionX(Option.ZOOM, xZoom);
-    showComponent.setOptionY(Option.PAN, yPan);
-    showComponent.setOptionY(Option.ZOOM, yZoom);
+    optUserX.decorate(showComponent.flags_x);
+    optUserY.decorate(showComponent.flags_y);
     showComponent.repaint();
   }
 

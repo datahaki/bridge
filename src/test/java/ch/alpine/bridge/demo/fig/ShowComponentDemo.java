@@ -3,7 +3,6 @@ package ch.alpine.bridge.demo.fig;
 
 import java.awt.Container;
 import java.awt.Font;
-import java.util.Set;
 
 import javax.swing.JPanel;
 
@@ -17,6 +16,7 @@ import ch.alpine.bridge.fig.grd.AxisOption;
 import ch.alpine.bridge.fig.grd.AxisOptions;
 import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.bridge.util.FlagSet;
 
 @ReflectionMarker
 class ShowComponentDemo implements ManipulateProvider {
@@ -24,26 +24,27 @@ class ShowComponentDemo implements ManipulateProvider {
   public Font font = new JPanel().getFont();
 
   @ReflectionMarker
+  static class OptUser {
+    public Boolean zoom = true;
+    public Boolean pan = true;
+
+    void decorate(FlagSet<Option> set) {
+      set.set(Option.PAN, pan);
+      set.set(Option.ZOOM, zoom);
+    }
+  }
+
+  public final OptUser optUserX = new OptUser();
+  public final OptUser optUserY = new OptUser();
+
+  @ReflectionMarker
   static class OptAxis {
     public Boolean axis = true;
     public Boolean grid = true;
-    public Boolean zoom = true;
-    public Boolean pan = true;
 
     void decorate(AxisOptions axisOptions) {
       axisOptions.flags.set(AxisOption.TICK, axis);
       axisOptions.flags.set(AxisOption.GRID, grid);
-    }
-
-    void decorate(Set<Option> set) {
-      if (pan)
-        set.add(Option.PAN);
-      else
-        set.remove(Option.PAN);
-      if (zoom)
-        set.add(Option.ZOOM);
-      else
-        set.remove(Option.ZOOM);
     }
   }
 
@@ -85,8 +86,8 @@ class ShowComponentDemo implements ManipulateProvider {
     optAxisY.decorate(show.showOptions.axisOptionsY);
     show.showables().forEach(optPlot::decorate);
     showComponent.setShow(show);
-    optAxisX.decorate(showComponent.set_x);
-    optAxisY.decorate(showComponent.set_y);
+    optUserX.decorate(showComponent.flags_x);
+    optUserY.decorate(showComponent.flags_y);
     return showComponent;
   }
 

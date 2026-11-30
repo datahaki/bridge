@@ -31,8 +31,6 @@ public record GridDrawer(ShowOptions showOptions) {
           new Point(rectangle.x - ShowOptions.GAP, rectangle.y), //
           graphics);
     // ---
-    {
-    }
     if (showOptions.flags.contains(ShowOption.UNIT_MAPPING)) {
       String unit0 = UnicodeString.of(QuantityUnit.of(xRange));
       String unit1 = UnicodeString.of(QuantityUnit.of(yRange));

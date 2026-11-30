@@ -278,7 +278,6 @@ public enum Showcases implements ShowProvider {
       CoordinateBoundingBox cbb = CoordinateBoundingBox.of(Clips.interval(-2.5, +4.5), Clips.interval(-2.3, +2.3));
       Show show = new Show("Density Plot Julia Set");
       DensityPlot densityPlot = DensityPlot.of(sbo, cbb, ColorDataGradients.HUE);
-      densityPlot.setPlotPoints(200);
       show.add(densityPlot);
       return show;
     }

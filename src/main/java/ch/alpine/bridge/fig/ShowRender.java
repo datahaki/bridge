@@ -7,14 +7,17 @@ import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
+import java.awt.geom.Point2D;
 import java.util.List;
 
+import ch.alpine.bridge.awt.AwtUtil;
 import ch.alpine.bridge.awt.RenderQuality;
 import ch.alpine.bridge.fig.grd.GridDrawer;
 
 record ShowRender(List<Showable> showables, ShowOptions showOptions, ShowableConfig showableConfig) {
   private static final Color COLOR_FRAME = new Color(160, 160, 160);
   private static final Color LEGEND_BACK = new Color(255, 255, 255, 192);
+  private static final String EMPTY = "no data";
 
   /** @param graphics
    * @return null if input rectangle is unsuitable for drawing */
@@ -30,25 +33,19 @@ record ShowRender(List<Showable> showables, ShowOptions showOptions, ShowableCon
       graphics.drawRect(rectangle.x - 1, rectangle.y - 1, rectangle.width + 1, rectangle.height + 1);
       RenderQuality.smoothLine(graphics, true);
     }
-    {
-      if (!showOptions.showLabel.isEmpty()) {
-        /** draw title/show label on top */
-        graphics.setFont(graphics.getFont().deriveFont(Font.BOLD));
-        FontMetrics fontMetrics = graphics.getFontMetrics();
-        graphics.setColor(ShowOptions.COLOR_FONT);
-        graphics.drawString(showOptions.showLabel, rectangle.x, rectangle.y - fontMetrics.getDescent() - 1);
-        graphics.setFont(graphics.getFont().deriveFont(Font.PLAIN));
-      }
+    if (!showOptions.showLabel.isEmpty()) {
+      /** draw title/show label on top */
+      graphics.setFont(graphics.getFont().deriveFont(Font.BOLD));
+      FontMetrics fontMetrics = graphics.getFontMetrics();
+      graphics.setColor(ShowOptions.COLOR_FONT);
+      graphics.drawString(showOptions.showLabel, rectangle.x, rectangle.y - fontMetrics.getDescent() - 1);
+      graphics.setFont(graphics.getFont().deriveFont(Font.PLAIN));
     }
     if (showableConfig.isEmpty()) {
+      String string = EMPTY;
+      Point2D align = AwtUtil.center(graphics, string, AwtUtil.center(rectangle));
       graphics.setColor(Color.DARK_GRAY);
-      FontMetrics fontMetrics = graphics.getFontMetrics();
-      String string = "no data";
-      double delta_y = (fontMetrics.getAscent() - fontMetrics.getDescent()) * 0.5;
-      // TODO extract functionality
-      graphics.drawString(string, //
-          rectangle.x + (rectangle.width - fontMetrics.stringWidth(string)) / 2, //
-          rectangle.y + (int) (rectangle.height * 0.5 + delta_y));
+      graphics.drawString(string, (float) align.getX(), (float) align.getY());
     } else {
       ShowableConfig showablePruned = showableConfig.pruned();
       Graphics2D g_pruned = (Graphics2D) graphics.create(rectangle.x, rectangle.y, rectangle.width, rectangle.height);
@@ -57,8 +54,8 @@ record ShowRender(List<Showable> showables, ShowOptions showOptions, ShowableCon
           showable.render(showablePruned, g_pruned);
           showable.tender(showableConfig, graphics);
         }
-      new GridDrawer(showOptions) // requires drawing outside of rectangle
-          .render(showableConfig, graphics);
+      // grid drawer requires drawing outside of rectangle
+      new GridDrawer(showOptions).render(showableConfig, graphics);
       for (Showable showable : showables)
         if (!(showable instanceof BackgroundPlotMarker)) {
           showable.render(showablePruned, g_pruned);

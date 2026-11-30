@@ -11,13 +11,12 @@ import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionListener;
 import java.awt.event.MouseWheelEvent;
 import java.awt.event.MouseWheelListener;
-import java.util.EnumSet;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.Set;
 
 import javax.swing.JComponent;
 
+import ch.alpine.bridge.util.FlagSet;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
@@ -31,8 +30,8 @@ public class ShowComponent extends JComponent implements MouseMotionListener, Mo
     ZOOM
   }
 
-  public final Set<Option> set_x = EnumSet.allOf(Option.class);
-  public final Set<Option> set_y = EnumSet.allOf(Option.class);
+  public final FlagSet<Option> flags_x = FlagSet.allOf(Option.class);
+  public final FlagSet<Option> flags_y = FlagSet.allOf(Option.class);
   private Show show;
   private ShowableConfig showableConfig;
   private Point pressed = null;
@@ -94,7 +93,7 @@ public class ShowComponent extends JComponent implements MouseMotionListener, Mo
         CoordinateBoundingBox cbb = showableConfig.cbb();
         // TODO for ArrayShowable the zoom should be limited
         Scalar factor = Power.of(1.3, mouseWheelEvent.getWheelRotation());
-        if (set_x.contains(Option.ZOOM)) {
+        if (flags_x.contains(Option.ZOOM)) {
           Clip xclip = cbb.clip(0);
           Scalar xofs = xy.Get(0);
           Scalar lo = xclip.min().subtract(xofs).multiply(factor);
@@ -103,7 +102,7 @@ public class ShowComponent extends JComponent implements MouseMotionListener, Mo
               Clips.interval(xofs.add(lo), xofs.add(hi)), //
               cbb.clip(1));
         }
-        if (set_y.contains(Option.ZOOM)) {
+        if (flags_y.contains(Option.ZOOM)) {
           Clip yclip = cbb.clip(1);
           Scalar yofs = xy.Get(1);
           Scalar lo = yclip.min().subtract(yofs).multiply(factor);
@@ -131,14 +130,14 @@ public class ShowComponent extends JComponent implements MouseMotionListener, Mo
         if (Objects.nonNull(cbb)) {
           Point point = mouseEvent.getPoint();
           // ---
-          if (set_x.contains(Option.PAN)) {
+          if (flags_x.contains(Option.PAN)) {
             Scalar shift = showableConfig.axisConfigX().shift(pressed.x, point.x);
             Clip xRange = cbb.clip(0);
             cbb = CoordinateBoundingBox.of( //
                 Clips.operator(shift::add).apply(xRange), //
                 cbb.clip(1));
           }
-          if (set_y.contains(Option.PAN)) {
+          if (flags_y.contains(Option.PAN)) {
             Scalar shift = showableConfig.axisConfigY().shift(pressed.y, point.y);
             Clip yRange = cbb.clip(1);
             cbb = CoordinateBoundingBox.of( //
@@ -153,19 +152,5 @@ public class ShowComponent extends JComponent implements MouseMotionListener, Mo
       }
     } else
       System.err.println("should not happen");
-  }
-
-  public void setOptionX(Option option, boolean status) {
-    if (status)
-      set_x.add(option);
-    else
-      set_x.remove(option);
-  }
-
-  public void setOptionY(Option option, boolean status) {
-    if (status)
-      set_y.add(option);
-    else
-      set_y.remove(option);
   }
 }

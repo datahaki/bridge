@@ -50,15 +50,6 @@ public interface Showable {
     return Optional.empty();
   }
 
-  /** @return */
-  @Deprecated
-  default Show asShow() {
-    Show show = new Show();
-    show.add(this);
-    show.setShowLabel(getClass().getSimpleName());
-    return show;
-  }
-
   default void modifyOptions(ShowOptions showOptions) {
   }
 }

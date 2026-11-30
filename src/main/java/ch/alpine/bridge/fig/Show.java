@@ -44,6 +44,7 @@ public final class Show implements Serializable {
   private final List<Showable> showables = new ArrayList<>();
   public final ShowOptions showOptions = new ShowOptions();
   private final ColorDataIndexed colorDataIndexed;
+  private int nonBackgroundIndex = 0;
   // ---
   private CoordinateBoundingBox cbb = null;
   private AspectRatio aspectRatio = AspectRatio.self();
@@ -67,8 +68,9 @@ public final class Show implements Serializable {
   /** @param showable
    * @return given showable */
   public Showable add(Showable showable) {
-    int index = (int) showables.stream().filter(s -> !(s instanceof BackgroundPlotMarker)).count();
-    showable.setColor(colorDataIndexed.getColor(index));
+    showable.setColor(showable instanceof BackgroundPlotMarker //
+        ? BackgroundPlotMarker.LEGEND_COLOR
+        : colorDataIndexed.getColor(nonBackgroundIndex++));
     if (showable instanceof BarLegendPlot barLegendPlot && //
         barLegendPlot.getAspectRatioOneHint())
       setAspectRatioOne();

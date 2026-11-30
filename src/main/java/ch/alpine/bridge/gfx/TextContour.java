@@ -23,9 +23,9 @@ public record TextContour(Graphics2D graphics, FontRenderContext frc, Font font)
     return new TextContour(graphics, graphics.getFontRenderContext(), graphics.getFont());
   }
 
-  public void draw(ColorPair colorPair, String string, float x, float y) {
+  public void draw(ColorPair colorPair, String string, double x, double y) {
     GlyphVector glyphVector = font.createGlyphVector(frc, string);
-    Shape shape = glyphVector.getOutline(x, y);
+    Shape shape = glyphVector.getOutline((float) x, (float) y);
     graphics.setStroke(STROKE); // thickness of outline
     // Shape outlineShape = STROKE.createStrokedShape(shape);
     // {
@@ -48,10 +48,6 @@ public record TextContour(Graphics2D graphics, FontRenderContext frc, Font font)
     graphics.setStroke(new BasicStroke());
     graphics.setColor(colorPair.fill());
     graphics.fill(shape);
-  }
-
-  public void draw(ColorPair colorPair, String string, int x, int y) {
-    draw(colorPair, string, (float) x, (float) y);
   }
 
   public void draw(String string, float x, float y) {

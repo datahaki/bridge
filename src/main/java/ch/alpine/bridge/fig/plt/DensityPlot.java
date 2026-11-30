@@ -80,7 +80,7 @@ public class DensityPlot extends BarLegendPlot implements BackgroundPlotMarker {
   // ---
   private Clip inner_clip = null;
   /** pixel per second */
-  private Scalar pps;
+  private Scalar pixel_per_s;
 
   private DensityPlot(ScalarBinaryOperator sbo, CoordinateBoundingBox cbb, ScalarTensorFunction colorDataGradient) {
     super(cbb);
@@ -108,7 +108,7 @@ public class DensityPlot extends BarLegendPlot implements BackgroundPlotMarker {
       if (0 < width && 0 < height) {
         Meshgrid meshgrid = Meshgrid.of( //
             comp_cbb, //
-            AwtUtil.aspect(RENDER_TIME_TARGET.multiply(pps), width, height));
+            AwtUtil.aspect(RENDER_TIME_TARGET.multiply(pixel_per_s), width, height));
         graphics.drawImage( //
             cache.apply(meshgrid).scalableImage.getScaledInstance(ImageResize.DEGREE_3, width, height), //
             (int) ul.getX(), //
@@ -127,7 +127,7 @@ public class DensityPlot extends BarLegendPlot implements BackgroundPlotMarker {
     Timing timing = Timing.started();
     Inner inner = compute(meshgrid);
     Scalar toctic = timing.seconds();
-    pps = RealScalar.of(meshgrid.pixelCount()).divide(toctic);
+    pixel_per_s = RealScalar.of(meshgrid.pixelCount()).divide(toctic);
     inner_clip = inner.clip;
     return inner;
   }
@@ -154,11 +154,7 @@ public class DensityPlot extends BarLegendPlot implements BackgroundPlotMarker {
 
   public void setPlotPoints(int resolution) {
     Scalar r = RealScalar.of(resolution);
-    pps = r.multiply(r).divide(RENDER_TIME_TARGET);
+    pixel_per_s = r.multiply(r).divide(RENDER_TIME_TARGET);
     cache.clear();
-  }
-
-  public ScalableImage getScalableImage(int res) {
-    return cache.apply(Meshgrid.of(cbb, res)).scalableImage;
   }
 }

@@ -2,10 +2,14 @@
 package ch.alpine.bridge.awt;
 
 import java.awt.Dimension;
+import java.awt.FontMetrics;
+import java.awt.Graphics;
 import java.awt.Point;
+import java.awt.Rectangle;
 import java.awt.event.ActionEvent;
 import java.awt.event.InputEvent;
 import java.awt.event.KeyEvent;
+import java.awt.geom.Point2D;
 
 import javax.swing.AbstractAction;
 import javax.swing.Icon;
@@ -85,5 +89,20 @@ public enum AwtUtil {
     return new Dimension( //
         Round.intValueExact(factor.multiply(RealScalar.of(width))), //
         Round.intValueExact(factor.multiply(RealScalar.of(height))));
+  }
+
+  public static Point2D center(Graphics graphics, String string, Point2D point2d) {
+    FontMetrics fontMetrics = graphics.getFontMetrics();
+    double delta_y = (fontMetrics.getAscent() - fontMetrics.getDescent()) * 0.5;
+    double width_half = fontMetrics.stringWidth(string) * 0.5;
+    return new Point2D.Double( //
+        point2d.getX() - width_half, //
+        point2d.getY() + delta_y);
+  }
+
+  public static Point2D center(Rectangle rectangle) {
+    return new Point2D.Double( //
+        rectangle.getCenterX(), //
+        rectangle.getCenterY());
   }
 }
