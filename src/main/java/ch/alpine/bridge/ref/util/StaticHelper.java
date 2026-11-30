@@ -1,3 +1,4 @@
+// code by jph
 package ch.alpine.bridge.ref.util;
 
 import java.util.Set;
