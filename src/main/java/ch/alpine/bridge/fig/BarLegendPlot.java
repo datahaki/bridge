@@ -60,7 +60,7 @@ public abstract class BarLegendPlot extends BaseShowable {
       Clip clip = barLegend.clip();
       if (clip.isNonDegenerate()) {
         AxisOptions axisOptions = new AxisOptions();
-        axisOptions.flags.set(AxisOption.TICK, true);
+        axisOptions.flags.set(AxisOption.GRID, false);
         new AxisYR(axisOptions).render( //
             new ShowableConfig( //
                 rectangle, //
