@@ -37,7 +37,7 @@ public final class Show implements Serializable {
   public static Show plain() {
     Show show = new Show();
     for (ShowOption showOption : ShowOption.values())
-      show.set(showOption, false);
+      show.showOptions.flags.set(showOption, false);
     return show;
   }
 
@@ -91,10 +91,6 @@ public final class Show implements Serializable {
 
   public void setFont(Font font) {
     showOptions.font = font;
-  }
-
-  public void set(ShowOption showOption, boolean status) {
-    showOptions.flags.set(showOption, status);
   }
 
   /** @param cbb null is permitted in which case the function

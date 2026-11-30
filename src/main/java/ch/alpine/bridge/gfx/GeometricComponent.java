@@ -181,8 +181,8 @@ public final class GeometricComponent extends JComponent {
     _g.fillRect(rectangle.x, rectangle.y, rectangle.width, rectangle.height);
     Show show = new Show();
     show.showOptions.axisOptionsX.flags.set(AxisOption.TICK, false);
-    show.set(ShowOption.FRAMED, false);
-    show.set(ShowOption.UNIT_MAPPING, false);
+    show.showOptions.flags.set(ShowOption.FRAMED, false);
+    show.showOptions.flags.set(ShowOption.UNIT_MAPPING, false);
     {
       Int i = new Int();
       Tensor points = Tensor.of(boundedLinkedList.stream().map(row -> Tensors.of(RealScalar.of(i.getAndIncrement()), row.Get(0))));

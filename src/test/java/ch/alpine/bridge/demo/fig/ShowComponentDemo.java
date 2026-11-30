@@ -54,9 +54,13 @@ class ShowComponentDemo implements ManipulateProvider {
   @ReflectionMarker
   static class OptShow {
     public Boolean framed = true;
+    public Boolean units = true;
+    public Boolean legend = true;
 
     void decorate(Show show) {
-      show.set(ShowOption.FRAMED, framed);
+      show.showOptions.flags.set(ShowOption.FRAMED, framed);
+      show.showOptions.flags.set(ShowOption.UNIT_MAPPING, units);
+      show.showOptions.flags.set(ShowOption.LEGEND, legend);
     }
   }
 

@@ -4,8 +4,10 @@ package ch.alpine.bridge.fig.grd;
 import ch.alpine.bridge.fig.tic.Ticks;
 import ch.alpine.bridge.fig.tic.TicksDec;
 import ch.alpine.bridge.fig.tic.TicksLog;
+import ch.alpine.bridge.lang.UnicodeString;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.sca.exp.Exp;
 import ch.alpine.tensor.sca.exp.Log;
@@ -83,7 +85,16 @@ public enum AxisMaps implements AxisMap {
 
     @Override
     public String format(Scalar range) {
-      return TickToString.formatValue(range2model(range));
+      int exponent = Scalars.intValueExact(range);
+      return switch (exponent) {
+      case 0 -> "1";
+      case 1 -> "10";
+      case 2 -> "100";
+      case 3 -> UnicodeString.of(1000);
+      case -1 -> "0.1";
+      case -2 -> "0.01"; // %
+      default -> "1E" + exponent;
+      };
     }
 
     @Override

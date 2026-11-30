@@ -187,7 +187,7 @@ public enum Showcases implements ShowProvider {
     @Override
     public Show getShow() {
       Show show = new Show("Plot, ListPlot, y-Log10");
-      show.add(Plot.of(s -> SI.SECONDS.equipWithUnit(Power.withBase(10).apply(s)), Clips.interval(-10, 3)));
+      show.add(Plot.of(s -> SI.SECONDS.equipWithUnit(Power.withBase(10).apply(s)), Clips.interval(-10, 5)));
       show.showOptions.axisOptionsY.axisMap = AxisMaps.LOG10;
       return show;
     }

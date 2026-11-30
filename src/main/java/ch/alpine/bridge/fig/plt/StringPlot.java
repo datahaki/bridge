@@ -21,9 +21,14 @@ import ch.alpine.tensor.opt.nd.CoordinateBounds;
 public class StringPlot extends BaseShowable {
   private static final Font FONT = new Font(Font.DIALOG, Font.BOLD, 12);
 
-  public record StringItem(Tensor pos, Font font, Color color, String string) implements Serializable {
+  public record StringItem(Tensor pos, Font font, String string) implements Serializable {
+    // deliberate
+    public static StringItem of(Tensor pos, Font font, String string) {
+      return new StringItem(pos, font, string);
+    }
+
     public static StringItem of(Tensor pos, String string) {
-      return new StringItem(pos, FONT, Color.BLACK, string);
+      return new StringItem(pos, FONT, string);
     }
   }
 
@@ -40,6 +45,7 @@ public class StringPlot extends BaseShowable {
 
   @Override
   public void render(ShowableConfig showableConfig, Graphics2D graphics) {
+    ColorPair colorPair = new ColorPair(getColor(), new Color(255, 255, 255, 192));
     for (StringItem stringItem : list) {
       graphics.setFont(stringItem.font);
       String string = stringItem.string;
@@ -47,7 +53,7 @@ public class StringPlot extends BaseShowable {
       Point2D center = TextAlign.CENTER.point(graphics, string, point2d);
       TextContour textContour = TextContour.of(graphics);
       textContour.draw( //
-          new ColorPair(stringItem.color, new Color(255, 255, 255, 192)), //
+          colorPair, //
           string, //
           center.getX(), //
           center.getY());
