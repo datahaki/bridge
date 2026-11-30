@@ -20,12 +20,12 @@ public record GridDrawer(ShowOptions showOptions) {
     Clip yRange = showableConfig.axisConfigY().range_clip();
     // ---
     final int piy = rectangle.y + rectangle.height - 1 + ShowOptions.GAP;
-    if (showOptions.axisOptionsX.contains(AxisOption.TICK) && xRange.isNonDegenerate())
+    if (showOptions.axisOptionsX.flags.contains(AxisOption.TICK) && xRange.isNonDegenerate())
       new AxisX(showOptions.axisOptionsX).render( //
           showableConfig, //
           new Point(rectangle.x, piy), //
           graphics);
-    if (showOptions.axisOptionsY.contains(AxisOption.TICK) && yRange.isNonDegenerate())
+    if (showOptions.axisOptionsY.flags.contains(AxisOption.TICK) && yRange.isNonDegenerate())
       new AxisYL(showOptions.axisOptionsY).render( //
           showableConfig, //
           new Point(rectangle.x - ShowOptions.GAP, rectangle.y), //
@@ -33,7 +33,7 @@ public record GridDrawer(ShowOptions showOptions) {
     // ---
     {
     }
-    if (showOptions.contains(ShowOption.UNIT_MAPPING)) {
+    if (showOptions.flags.contains(ShowOption.UNIT_MAPPING)) {
       String unit0 = UnicodeString.of(QuantityUnit.of(xRange));
       String unit1 = UnicodeString.of(QuantityUnit.of(yRange));
       if (!unit0.isEmpty() || !unit1.isEmpty()) {

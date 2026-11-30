@@ -24,7 +24,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import ch.alpine.bridge.ref.Cacheables;
-import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.data.ClipParam;
 import ch.alpine.bridge.ref.data.GuiExtension;
 import ch.alpine.bridge.ref.data.ParamContainer;
@@ -33,6 +32,7 @@ import ch.alpine.bridge.ref.data.SimpleLaram;
 import ch.alpine.bridge.ref.data.SimpleParam;
 import ch.alpine.bridge.ref.data.TimeParam;
 import ch.alpine.bridge.ref.data.V011Param;
+import ch.alpine.bridge.util.Fuse;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.ext.ResourceData;

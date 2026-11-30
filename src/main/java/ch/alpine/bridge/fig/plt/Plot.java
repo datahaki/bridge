@@ -69,7 +69,7 @@ public class Plot extends UnaryShowable {
       path.lineTo(xc, showableConfig.axisConfigY().model2pixel(suo.apply(interpX.apply(Rational.of(i, size)))));
     }
     graphics.draw(path);
-    if (set.contains(PlotOption.FILL)) {
+    if (flags.contains(PlotOption.FILL)) {
       path.lineTo(x1, showableConfig.axisConfigY().model2pixel(suo.apply(x_clip.max()).zero()));
       path.lineTo(x0, showableConfig.axisConfigY().model2pixel(suo.apply(x_clip.min()).zero()));
       graphics.setColor(Colors.withAlpha(getColor(), FILL_ALPHA));

@@ -35,7 +35,7 @@ public abstract class Axis {
     {
       Map<Integer, String> map = axisConfig.getTicksMap(this instanceof AxisY, font, axisOptions.dateTimeFocus, true);
       RenderQuality.smoothLine(graphics, false);
-      if (axisOptions.contains(AxisOption.GRID)) { // grid lines | or _
+      if (axisOptions.flags.contains(AxisOption.GRID)) { // grid lines | or _
         graphics.setStroke(STROKE_GRIDLINES);
         graphics.setColor(COLOR_GRIDLINES);
         Rectangle rectangle = showableConfig.rectangle();
@@ -43,7 +43,7 @@ public abstract class Axis {
           drawGridLine(graphics, rectangle, pixel);
       }
     }
-    if (axisOptions.contains(AxisOption.TICK)) {
+    if (axisOptions.flags.contains(AxisOption.TICK)) {
       Map<Integer, String> map = axisConfig.getTicksMap(this instanceof AxisY, font, axisOptions.dateTimeFocus, false);
       graphics.setStroke(ShowOptions.STROKE_SOLID);
       graphics.setColor(COLOR_HELPER);

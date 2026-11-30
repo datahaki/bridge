@@ -35,7 +35,6 @@ public class GeoPlot extends BaseShowable implements BackgroundPlotMarker {
   public void render(ShowableConfig showableConfig, Graphics2D graphics) {
     Rectangle rectangle = showableConfig.rectangle();
     Dimension dimension = rectangle.getSize();
-    CoordinateBoundingBox cbb = showableConfig.cbb();
     AxisMap axisMap = showableConfig.axisConfigY().axisMap();
     if (axisMap instanceof AxisMercator axisMercator) {
       TilePixel origin = axisMercator.origin();

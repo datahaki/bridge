@@ -7,6 +7,6 @@ public enum ShowOption {
   FRAMED,
   /** show unit mapping, e.g. "s -> m/s" */
   UNIT_MAPPING,
-  /** hide legend */
+  /** show legend */
   LEGEND,
 }

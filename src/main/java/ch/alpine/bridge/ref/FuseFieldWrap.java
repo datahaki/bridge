@@ -5,6 +5,8 @@ import java.lang.reflect.Field;
 import java.util.List;
 import java.util.Objects;
 
+import ch.alpine.bridge.util.Fuse;
+
 class FuseFieldWrap extends BaseFieldWrap {
   public FuseFieldWrap(Field field) {
     super(field);

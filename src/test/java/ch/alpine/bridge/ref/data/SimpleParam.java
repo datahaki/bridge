@@ -4,11 +4,11 @@ package ch.alpine.bridge.ref.data;
 import java.awt.Color;
 import java.io.File;
 
-import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.FieldLabel;
 import ch.alpine.bridge.ref.ann.FieldSelectionArray;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.swing.LookAndFeels;
+import ch.alpine.bridge.util.Fuse;
 import ch.alpine.tensor.col.ColorDataGradients;
 import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.mat.re.Pivots;

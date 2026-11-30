@@ -31,8 +31,8 @@ public class ShowComponent extends JComponent implements MouseMotionListener, Mo
     ZOOM
   }
 
-  private final Set<Option> set_x = EnumSet.allOf(Option.class);
-  private final Set<Option> set_y = EnumSet.allOf(Option.class);
+  public final Set<Option> set_x = EnumSet.allOf(Option.class);
+  public final Set<Option> set_y = EnumSet.allOf(Option.class);
   private Show show;
   private ShowableConfig showableConfig;
   private Point pressed = null;

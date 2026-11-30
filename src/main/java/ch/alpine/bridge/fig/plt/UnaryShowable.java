@@ -23,12 +23,12 @@ public abstract class UnaryShowable extends BaseShowable {
   protected UnaryShowable(ScalarUnaryOperator suo, Clip domain, PlotOption... plotOptions) {
     this.suo = suo;
     this.domain = Objects.requireNonNull(domain);
-    Arrays.stream(plotOptions).forEach(set::add);
+    Arrays.stream(plotOptions).forEach(flags::add);
   }
 
   protected final Optional<Clip> x_clip(ShowableConfig showableConfig) {
     Clip x_clip = showableConfig.axisConfigX().model_clip();
-    return set.contains(PlotOption.STRICT) //
+    return flags.contains(PlotOption.STRICT) //
         ? Clips.optionalIntersection(x_clip, domain).filter(Clip::isNonDegenerate)
         : Optional.ofNullable(x_clip);
   }

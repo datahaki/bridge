@@ -107,6 +107,6 @@ public class ImagePlot extends BarLegendPlot implements BackgroundPlotMarker {
   @Override
   public void modifyOptions(ShowOptions showOptions) {
     if (flipY)
-      showOptions.axisOptionsY.set(AxisOption.INCR, false);
+      showOptions.axisOptionsY.flags.set(AxisOption.INCR, false);
   }
 }

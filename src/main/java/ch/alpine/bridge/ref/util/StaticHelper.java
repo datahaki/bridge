@@ -2,7 +2,7 @@ package ch.alpine.bridge.ref.util;
 
 import java.util.Set;
 
-import ch.alpine.bridge.ref.Fuse;
+import ch.alpine.bridge.util.Fuse;
 
 enum StaticHelper {
   ;

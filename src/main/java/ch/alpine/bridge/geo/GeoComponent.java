@@ -151,7 +151,7 @@ public class GeoComponent extends JComponent {
       ShowOptions showOptions = new ShowOptions();
       AxisMercator axisMercator = new AxisMercator(origin);
       showOptions.axisOptionsY.axisMap = axisMercator;
-      showOptions.axisOptionsY.set(AxisOption.INCR, false);
+      showOptions.axisOptionsY.flags.set(AxisOption.INCR, false);
       return showOptions.config(rectangle, origin.cbb(rectangle));
     }
     return ShowableConfig.empty(rectangle);

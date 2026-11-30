@@ -6,17 +6,16 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Stroke;
 import java.io.Serializable;
-import java.util.EnumSet;
 import java.util.Objects;
-import java.util.Set;
 
 import ch.alpine.bridge.col.Colors;
+import ch.alpine.bridge.util.FlagSet;
 
 public abstract class BaseShowable implements Showable, Serializable {
   private String string = "";
   private Color color = Color.BLACK;
   private transient Stroke stroke = new BasicStroke(1.5f);
-  protected final Set<PlotOption> set = EnumSet.noneOf(PlotOption.class);
+  protected final FlagSet<PlotOption> flags = FlagSet.noneOf(PlotOption.class);
 
   @Override
   public void tender(ShowableConfig showableConfig, Graphics2D graphics) {
@@ -62,9 +61,6 @@ public abstract class BaseShowable implements Showable, Serializable {
 
   @Override
   public final void set(PlotOption plotOption, boolean status) {
-    if (status)
-      set.add(plotOption);
-    else
-      set.remove(plotOption);
+    flags.set(plotOption, status);
   }
 }

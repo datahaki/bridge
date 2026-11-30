@@ -109,7 +109,7 @@ public class VectorPlot extends BarLegendPlot {
 
   @Override
   public void render(ShowableConfig showableConfig, Graphics2D graphics) {
-    CoordinateBoundingBox cbb = set.contains(PlotOption.STRICT) //
+    CoordinateBoundingBox cbb = flags.contains(PlotOption.STRICT) //
         ? fullPlotRange().orElseThrow()
         : showableConfig.cbb();
     Dimension dimension = showableConfig.rectangle().getSize();

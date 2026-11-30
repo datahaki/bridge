@@ -51,7 +51,7 @@ public abstract class BarLegendPlot extends BaseShowable {
   @Override
   public final void tender(ShowableConfig showableConfig, Graphics2D graphics) {
     BarLegend barLegend = barLegend();
-    if (Objects.nonNull(barLegend) && !set.contains(PlotOption.HIDE_BAR)) {
+    if (Objects.nonNull(barLegend) && !flags.contains(PlotOption.HIDE_BAR)) {
       Rectangle rectangle = showableConfig.rectangle();
       int width = ShowOptions.GAP * 2;
       int pix = rectangle.x + rectangle.width + 1 + ShowOptions.GAP * 2;
@@ -60,7 +60,7 @@ public abstract class BarLegendPlot extends BaseShowable {
       Clip clip = barLegend.clip();
       if (clip.isNonDegenerate()) {
         AxisOptions axisOptions = new AxisOptions();
-        axisOptions.set(AxisOption.TICK, true);
+        axisOptions.flags.set(AxisOption.TICK, true);
         new AxisYR(axisOptions).render( //
             new ShowableConfig( //
                 rectangle, //

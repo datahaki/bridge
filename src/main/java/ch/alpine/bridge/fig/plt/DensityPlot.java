@@ -92,7 +92,7 @@ public class DensityPlot extends BarLegendPlot implements BackgroundPlotMarker {
   @Override // from Showable
   public void render(ShowableConfig showableConfig, Graphics2D graphics) {
     CoordinateBoundingBox view_cbb = showableConfig.cbb();
-    Optional<CoordinateBoundingBox> optional = set.contains(PlotOption.STRICT) //
+    Optional<CoordinateBoundingBox> optional = flags.contains(PlotOption.STRICT) //
         ? CoordinateBounds.optionalIntersection(cbb, view_cbb)
         : Optional.of(view_cbb);
     if (optional.isPresent()) {
@@ -134,7 +134,7 @@ public class DensityPlot extends BarLegendPlot implements BackgroundPlotMarker {
 
   private Inner compute(Meshgrid meshgrid) {
     // TODO control whether to rescale differently, but how?
-    boolean parallel = !set.contains(PlotOption.SEQUENTIAL);
+    boolean parallel = !flags.contains(PlotOption.SEQUENTIAL);
     if (colorDataGradient instanceof ColorDataIndexed) {
       Tensor tensor = meshgrid.image(parallel, sbo);
       BufferedImage bufferedImage = ImageFormat.of(tensor.maps(colorDataGradient));

@@ -16,7 +16,6 @@ import java.util.concurrent.ThreadLocalRandom;
 import javax.swing.JLabel;
 
 import ch.alpine.bridge.ref.FieldsEditorParam;
-import ch.alpine.bridge.ref.Fuse;
 import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.bridge.ref.ann.FieldExistingDirectory;
 import ch.alpine.bridge.ref.ann.FieldExistingFile;
@@ -27,6 +26,7 @@ import ch.alpine.bridge.ref.ann.FieldSelectionCallback;
 import ch.alpine.bridge.ref.ann.FieldSlider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.ref.data.Container.NestedEnum;
+import ch.alpine.bridge.util.Fuse;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;

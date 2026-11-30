@@ -92,7 +92,7 @@ public final class Show implements Serializable {
   }
 
   public void set(ShowOption showOption, boolean status) {
-    showOptions.set(showOption, status);
+    showOptions.flags.set(showOption, status);
   }
 
   /** @param cbb null is permitted in which case the function

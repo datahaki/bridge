@@ -22,7 +22,7 @@ record ShowRender(List<Showable> showables, ShowOptions showOptions, ShowableCon
     Graphics2D graphics = (Graphics2D) _g.create();
     RenderQuality.setQuality(graphics);
     Rectangle rectangle = showableConfig.rectangle();
-    if (showOptions.contains(ShowOption.FRAMED)) {
+    if (showOptions.flags.contains(ShowOption.FRAMED)) {
       /** draw frame/box around plot */
       RenderQuality.smoothLine(graphics, false);
       graphics.setStroke(ShowOptions.STROKE_SOLID);
@@ -66,7 +66,7 @@ record ShowRender(List<Showable> showables, ShowOptions showOptions, ShowableCon
         }
       g_pruned.dispose();
     }
-    if (showOptions.contains(ShowOption.LEGEND)) {
+    if (showOptions.flags.contains(ShowOption.LEGEND)) {
       // TODO treat case: no data but legend !?
       FontMetrics fontMetrics = graphics.getFontMetrics();
       int size = fontMetrics.getHeight();

@@ -130,7 +130,7 @@ public enum Showcases implements ShowProvider {
       show.add(PolygonPlot.of(points, PlotOption.FILL)).setAlpha(64);
       show.showOptions.axisOptionsY.axisMap = new AxisMercator(new TilePixel(new Tile(6, 5, 7), 256, 0, 0));
       // units of Y Axis no good
-      show.showOptions.axisOptionsY.set(AxisOption.INCR, false);
+      show.showOptions.axisOptionsY.flags.set(AxisOption.INCR, false);
       return show;
     }
   },
@@ -143,7 +143,7 @@ public enum Showcases implements ShowProvider {
       show.add(PolygonPlot.of(points, PlotOption.FILL)).setAlpha(64);
       show.showOptions.axisOptionsY.axisMap = new AxisMercator(new TilePixel(new Tile(6, 5, 7), 256, 0, 0));
       // units of Y Axis no good
-      show.showOptions.axisOptionsY.set(AxisOption.INCR, false);
+      show.showOptions.axisOptionsY.flags.set(AxisOption.INCR, false);
       return show;
     }
   },
@@ -156,7 +156,7 @@ public enum Showcases implements ShowProvider {
       show.add(PolygonPlot.of(points, PlotOption.FILL)).setAlpha(64);
       show.showOptions.axisOptionsY.axisMap = new AxisMercator(new TilePixel(new Tile(6, 5, 7), 256, 0, 0));
       // units of Y Axis no good
-      show.showOptions.axisOptionsY.set(AxisOption.INCR, false);
+      show.showOptions.axisOptionsY.flags.set(AxisOption.INCR, false);
       return show;
     }
   },
@@ -681,7 +681,7 @@ public enum Showcases implements ShowProvider {
       Show show = new Show("Image Plot BICUBIC");
       BufferedImage bufferedImage = ResourceData.bufferedImage("ch/alpine/bridge/io/image/album_in.jpg");
       show.add(ImagePlot.of(bufferedImage, ImageResize.DEGREE_3));
-      show.showOptions.axisOptionsX.set(AxisOption.TICK, false);
+      show.showOptions.axisOptionsX.flags.set(AxisOption.TICK, false);
       return show;
     }
   },
@@ -691,7 +691,7 @@ public enum Showcases implements ShowProvider {
       Show show = new Show("Image Plot BILINEAR");
       BufferedImage bufferedImage = ResourceData.bufferedImage("ch/alpine/bridge/io/image/album_in.jpg");
       show.add(ImagePlot.of(bufferedImage, ImageResize.DEGREE_1));
-      show.showOptions.axisOptionsY.set(AxisOption.TICK, false);
+      show.showOptions.axisOptionsY.flags.set(AxisOption.TICK, false);
       return show;
     }
   },
@@ -812,8 +812,8 @@ public enum Showcases implements ShowProvider {
       Tensor tensor = Tensors.fromString("{{1[m],2[s]},{1.6[m],3[s]},{2.3[m],-1.3[s]}}");
       show.add(ListLinePlot.of(tensor));
       show.add(ListPlot.of(tensor));
-      show.showOptions.axisOptionsX.set(AxisOption.GRID, false);
-      show.showOptions.axisOptionsY.set(AxisOption.GRID, false);
+      show.showOptions.axisOptionsX.flags.set(AxisOption.GRID, false);
+      show.showOptions.axisOptionsY.flags.set(AxisOption.GRID, false);
       return show;
     }
   },

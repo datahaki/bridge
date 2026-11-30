@@ -173,6 +173,7 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
     TilePixel tp11 = shift(p11.x, p11.y);
     Tensor lon_lat0 = tp00.lon_lat();
     Tensor lon_lat1 = tp11.lon_lat();
+    // TODO design so that min max are built directly!
     return CoordinateBounds.of(Tensors.of(lon_lat0, lon_lat1).maps(TO_DEGREE));
   }
 }
