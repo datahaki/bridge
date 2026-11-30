@@ -10,17 +10,17 @@ import ch.alpine.bridge.col.Colors;
 import ch.alpine.bridge.fig.PlotOption;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.ShowableConfig;
-import ch.alpine.tensor.Rational;
+import ch.alpine.bridge.fig.grd.AxisConfig;
+import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
-import ch.alpine.tensor.itp.LinearInterpolation;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.sca.Clip;
 
 /** inspired by
  * <a href="https://reference.wolfram.com/language/ref/Plot.html">Plot</a> */
 public class Plot extends UnaryShowable {
-  private static final int RESOLUTION = 40;
+  static final int PROBE_RESOLUTION = 40;
   private static final int FILL_ALPHA = 64;
 
   /** @param suo
@@ -51,27 +51,21 @@ public class Plot extends UnaryShowable {
   }
 
   private void render(ShowableConfig showableConfig, Graphics2D graphics, Clip x_clip) {
-    int segmentsPerPixel = 1;
     graphics.setColor(getColor());
     graphics.setStroke(getStroke());
-    final double x0 = showableConfig.axisConfigX().model2pixel(x_clip.min());
-    final double x1 = showableConfig.axisConfigX().model2pixel(x_clip.max());
-    // TODO there is several interpolations concat here, also: enhance precision?
+    final int x0 = (int) Math.round(showableConfig.axisConfigX().model2pixel(x_clip.min()));
+    final int x1 = (int) Math.round(showableConfig.axisConfigX().model2pixel(x_clip.max()));
     // TODO values NaN, Inf are just skipped right now, see BrokenSUO
+    AxisConfig axisConfigY = showableConfig.axisConfigY();
+    Tensor domain = Subdivide.increasing(x_clip, x1 - x0);
     path.reset();
-    path.moveTo(x0, showableConfig.axisConfigY().model2pixel(suo.apply(x_clip.min())));
-    ScalarUnaryOperator interpX = LinearInterpolation.of(x_clip);
-    final int size = (int) ((x1 - x0) * segmentsPerPixel);
-    final double dx = 1.0 / segmentsPerPixel;
-    double xc = x0;
-    for (int i = 1; i <= size; ++i) {
-      xc += dx;
-      path.lineTo(xc, showableConfig.axisConfigY().model2pixel(suo.apply(interpX.apply(Rational.of(i, size)))));
-    }
+    path.moveTo(x0, axisConfigY.model2pixel(suo.apply(domain.Get(0))));
+    for (int i = 1; i < domain.length(); ++i)
+      path.lineTo(x0 + i, axisConfigY.model2pixel(suo.apply(domain.Get(i))));
     graphics.draw(path);
     if (flags.contains(PlotOption.FILL)) {
-      path.lineTo(x1, showableConfig.axisConfigY().model2pixel(suo.apply(x_clip.max()).zero()));
-      path.lineTo(x0, showableConfig.axisConfigY().model2pixel(suo.apply(x_clip.min()).zero()));
+      path.lineTo(x1, axisConfigY.model2pixel(suo.apply(x_clip.max()).zero()));
+      path.lineTo(x0, axisConfigY.model2pixel(suo.apply(x_clip.min()).zero()));
       graphics.setColor(Colors.withAlpha(getColor(), FILL_ALPHA));
       graphics.fill(path);
     }
@@ -80,7 +74,7 @@ public class Plot extends UnaryShowable {
   @Override // from Showable
   public Optional<CoordinateBoundingBox> fullPlotRange() {
     if (domain.isNonDegenerate()) {
-      Clip clip = StaticHelper.minMax(Subdivide.increasing(domain, RESOLUTION).maps(suo));
+      Clip clip = StaticHelper.minMax(Subdivide.intermediate_increasing(domain, PROBE_RESOLUTION).maps(suo));
       if (Objects.nonNull(clip))
         return Optional.of(CoordinateBoundingBox.of(domain, clip));
     }

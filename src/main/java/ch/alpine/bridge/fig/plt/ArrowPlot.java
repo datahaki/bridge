@@ -21,6 +21,7 @@ import ch.alpine.tensor.sca.N;
 public class ArrowPlot extends BaseShowable {
   private static final GeometricLayer GEOMETRIC_LAYER = new GeometricLayer(IdentityMatrix.of(3).maps(N.DOUBLE));
   // ---
+  private final Path2D.Double path = new Path2D.Double();
   private final Tensor src;
   private final Tensor dst;
 
@@ -41,8 +42,9 @@ public class ArrowPlot extends BaseShowable {
       Tensor dir = t2.subtract(t1).multiply(RealScalar.of(1.0 / distance));
       Tensor ort = Cross.of(dir);
       Tensor polygon = Tensors.of(t2.add(ort), t1, t2.subtract(ort));
-      Path2D path2d = GEOMETRIC_LAYER.toPath2D(polygon, false);
-      graphics.fill(path2d);
+      path.reset();
+      GEOMETRIC_LAYER.toPath2D(path, polygon);
+      graphics.fill(path);
     }
   }
 

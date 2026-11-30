@@ -29,7 +29,6 @@ public class ReImPlot extends UnaryShowable {
       new BasicStroke(1.5f);
   public static final Stroke STROKE_IM = //
       new BasicStroke(1.5f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_BEVEL, 0, new float[] { 2 }, 0);
-  private static final int RESOLUTION = 20;
   private static final int ALPHA = 64;
 
   /** @param suo
@@ -52,6 +51,7 @@ public class ReImPlot extends UnaryShowable {
 
   @Override // from Showable
   public void render(ShowableConfig showableConfig, Graphics2D graphics) {
+    // TODO follow design of Plot
     Optional<Clip> optional = x_clip(showableConfig);
     if (optional.isPresent()) {
       Clip x_clip = optional.orElseThrow();
@@ -101,7 +101,7 @@ public class ReImPlot extends UnaryShowable {
   @Override // from Showable
   public Optional<CoordinateBoundingBox> fullPlotRange() {
     if (domain.isNonDegenerate()) {
-      Clip clip = StaticHelper.minMax(Subdivide.increasing(domain, RESOLUTION) //
+      Clip clip = StaticHelper.minMax(Subdivide.increasing(domain, Plot.PROBE_RESOLUTION) //
           .stream() //
           .map(Scalar.class::cast) //
           .map(suo) //
