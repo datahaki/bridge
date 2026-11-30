@@ -14,6 +14,7 @@ import ch.alpine.tensor.sca.Ceiling;
  * 
  * inspired by
  * <a href="https://reference.wolfram.com/language/ref/Ticks.html">Ticks</a> */
+// TODO when drawing instead of 1.0E-10 it should be 1E-10
 public class TicksLog extends AbstractTicks {
   public static final AbstractTicks INSTANCE = new TicksLog(5, 2);
   // ---

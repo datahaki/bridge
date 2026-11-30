@@ -3,6 +3,7 @@ package ch.alpine.bridge.demo.ref;
 
 import java.awt.BorderLayout;
 import java.awt.Window;
+import java.util.function.Supplier;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -19,19 +20,17 @@ import ch.alpine.bridge.ref.util.ToolbarFieldsEditor;
 import ch.alpine.bridge.swing.CheckBoxIcon;
 
 class PanelFieldsEditorDemo implements WindowProvider {
-  @Override
-  public Window getWindow() {
-    JFrame jFrame = new JFrame();
+  JTabbedPane create(Supplier<Object> supplier) {
     JTabbedPane jTabbedPane = new JTabbedPane();
-    jTabbedPane.addTab("nested", PanelFieldsEditor.nested(new GuiExtension()).createJScrollPane());
-    jTabbedPane.addTab("splits", PanelFieldsEditor.splits(new GuiExtension()).createJScrollPane());
-    jTabbedPane.addTab("single", PanelFieldsEditor.single(new GuiExtension()).createJScrollPane());
-    jTabbedPane.addTab("toolba", PanelFieldsEditor.toolbar(new GuiExtension()).createJScrollPane());
+    jTabbedPane.addTab("nested", PanelFieldsEditor.nested(supplier.get()).createJScrollPane());
+    jTabbedPane.addTab("splits", PanelFieldsEditor.splits(supplier.get()).createJScrollPane());
+    jTabbedPane.addTab("single", PanelFieldsEditor.single(supplier.get()).createJScrollPane());
+    jTabbedPane.addTab("toolba", PanelFieldsEditor.toolbar(supplier.get()).createJScrollPane());
     {
-      GuiExtension guiExtension = new GuiExtension();
+      Object object = supplier.get();
       JToolBar jToolBar = new JToolBar();
       jToolBar.setFloatable(false);
-      ToolbarFieldsEditor.addToComponent(guiExtension, jToolBar);
+      ToolbarFieldsEditor.addToComponent(object, jToolBar);
       // ---
       JPanel jPanel = new JPanel(new BorderLayout());
       jPanel.add(new JScrollPane(jToolBar, //
@@ -39,6 +38,15 @@ class PanelFieldsEditorDemo implements WindowProvider {
           ScrollPaneConstants.HORIZONTAL_SCROLLBAR_ALWAYS), BorderLayout.NORTH);
       jTabbedPane.addTab("toolbar", jPanel);
     }
+    return jTabbedPane;
+  }
+
+  @Override
+  public Window getWindow() {
+    JFrame jFrame = new JFrame();
+    JTabbedPane jTabbedPane = new JTabbedPane();
+    jTabbedPane.addTab("guiDev", create(GuiDevel::new));
+    jTabbedPane.addTab("guiExt", create(GuiExtension::new));
     jFrame.setContentPane(jTabbedPane);
     return jFrame;
   }

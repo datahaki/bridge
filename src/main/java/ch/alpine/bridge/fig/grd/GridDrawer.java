@@ -1,11 +1,12 @@
 // code by legion
 package ch.alpine.bridge.fig.grd;
 
-import java.awt.FontMetrics;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
+import java.awt.geom.Point2D;
 
+import ch.alpine.bridge.awt.TextAlign;
 import ch.alpine.bridge.fig.ShowOption;
 import ch.alpine.bridge.fig.ShowOptions;
 import ch.alpine.bridge.fig.ShowableConfig;
@@ -45,11 +46,10 @@ public record GridDrawer(ShowOptions showOptions) {
           if (unit1.isEmpty())
             unit1 = "[]";
           String xLabel = unit0 + "\u2192" + unit1;
-          FontMetrics fontMetrics = graphics.getFontMetrics();
           graphics.setColor(ShowOptions.COLOR_FONT);
-          graphics.drawString(xLabel, //
-              rectangle.x - fontMetrics.stringWidth(xLabel) - 3 * ShowOptions.GAP, //
-              piy + ShowOptions.TICK + fontMetrics.getAscent());
+          TextAlign.SW.draw(graphics, xLabel, new Point2D.Double( //
+              rectangle.x - 3 * ShowOptions.GAP, //
+              piy + ShowOptions.TICK));
         }
       }
     }

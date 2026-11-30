@@ -4,7 +4,6 @@ package ch.alpine.bridge.swing;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
-import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.GraphicsEnvironment;
@@ -17,6 +16,7 @@ import javax.swing.JToolBar;
 
 import ch.alpine.bridge.awt.AwtUtil;
 import ch.alpine.bridge.awt.RenderQuality;
+import ch.alpine.bridge.awt.TextAlign;
 import ch.alpine.bridge.lang.EnumValue;
 import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.bridge.ref.ann.FieldSelectionArray;
@@ -74,11 +74,8 @@ public abstract class FontDialog extends DialogBase<Font> {
       if (MAX_SIZE < size)
         font = font.deriveFont((float) MAX_SIZE);
       graphics.setFont(font);
-      FontMetrics fontMetrics = graphics.getFontMetrics();
-      double delta_y = (fontMetrics.getAscent() - fontMetrics.getDescent()) * 0.5;
-      int stringWidth = fontMetrics.stringWidth(DEMO);
       graphics.setColor(Color.DARK_GRAY);
-      graphics.drawString(DEMO, point.x - stringWidth / 2, (int) (point.y + delta_y));
+      TextAlign.CENTER.draw(graphics, DEMO, point);
       graphics.dispose();
     }
   };

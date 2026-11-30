@@ -19,10 +19,10 @@ import ch.alpine.bridge.ref.util.ToolbarFieldsEditor;
 class ToolbarFieldsEditorDemo implements WindowProvider {
   @Override
   public Window getWindow() {
-    GuiExtension guiExtension = new GuiExtension();
+    Object object = new GuiExtension();
     JToolBar jToolBar = new JToolBar();
     jToolBar.setFloatable(false);
-    FieldsEditor fieldsEditor = ToolbarFieldsEditor.addToComponent(guiExtension, jToolBar);
+    FieldsEditor fieldsEditor = ToolbarFieldsEditor.addToComponent(object, jToolBar);
     fieldsEditor.addUniversalListener(() -> System.out.println("changed"));
     // ---
     JFrame jFrame = new JFrame();
@@ -30,7 +30,7 @@ class ToolbarFieldsEditorDemo implements WindowProvider {
     jPanel.add(new JScrollPane(jToolBar, //
         ScrollPaneConstants.VERTICAL_SCROLLBAR_ALWAYS, //
         ScrollPaneConstants.HORIZONTAL_SCROLLBAR_ALWAYS), BorderLayout.NORTH);
-    ObjectPropertiesArea objectPropertiesArea = new ObjectPropertiesArea(fieldsEditor, guiExtension);
+    ObjectPropertiesArea objectPropertiesArea = new ObjectPropertiesArea(fieldsEditor, object);
     jPanel.add(objectPropertiesArea.createJComponent(), BorderLayout.CENTER);
     jFrame.setContentPane(jPanel);
     return jFrame;

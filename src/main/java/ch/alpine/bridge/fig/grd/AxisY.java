@@ -1,13 +1,13 @@
 // code by legion
 package ch.alpine.bridge.fig.grd;
 
-import java.awt.FontMetrics;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.util.Map;
 import java.util.Map.Entry;
 
+import ch.alpine.bridge.awt.TextAlign;
 import ch.alpine.bridge.fig.ShowOptions;
 import ch.alpine.bridge.fig.ShowableConfig;
 
@@ -30,17 +30,15 @@ abstract class AxisY extends Axis {
 
   @Override
   protected final void protected_render(Graphics2D graphics, Point point, Map<Integer, String> map) {
-    FontMetrics fontMetrics = graphics.getFontMetrics();
-    double delta_y = (fontMetrics.getAscent() - fontMetrics.getDescent()) * 0.5;
     graphics.setColor(ShowOptions.COLOR_FONT);
     for (Entry<Integer, String> entry : map.entrySet()) {
       String yLabel = entry.getValue();
       // String yLabel = Objects.isNull(dateTimeFormatter) //
       // ? format(value)
       // : ((DateTime) value).format(dateTimeFormatter);
-      graphics.drawString(yLabel, //
-          stringx(point.x, fontMetrics.stringWidth(yLabel)), //
-          (int) (entry.getKey() + delta_y));
+      textAlign().draw(graphics, yLabel, new Point( //
+          stringx(point.x), //
+          entry.getKey()));
     }
   }
 
@@ -49,8 +47,10 @@ abstract class AxisY extends Axis {
     return showableConfig.axisConfigY();
   }
 
+  abstract TextAlign textAlign();
+
   /** @param x
    * @param width
    * @return x-coordinate of where to draw the string */
-  abstract int stringx(int x, int width);
+  abstract int stringx(int x);
 }

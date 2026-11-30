@@ -9,6 +9,7 @@ import java.awt.Shape;
 import java.awt.Stroke;
 import java.awt.font.FontRenderContext;
 import java.awt.font.GlyphVector;
+import java.awt.geom.Point2D;
 
 import ch.alpine.bridge.col.ColorPair;
 
@@ -52,5 +53,9 @@ public record TextContour(Graphics2D graphics, FontRenderContext frc, Font font)
 
   public void draw(String string, float x, float y) {
     draw(TEXT, string, x, y);
+  }
+
+  public void draw(String string, Point2D point2d) {
+    draw(TEXT, string, point2d.getX(), point2d.getY());
   }
 }

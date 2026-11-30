@@ -9,7 +9,7 @@ import java.io.Serializable;
 import java.util.List;
 import java.util.Optional;
 
-import ch.alpine.bridge.awt.AwtUtil;
+import ch.alpine.bridge.awt.TextAlign;
 import ch.alpine.bridge.col.ColorPair;
 import ch.alpine.bridge.fig.BaseShowable;
 import ch.alpine.bridge.fig.ShowableConfig;
@@ -44,7 +44,7 @@ public class StringPlot extends BaseShowable {
       graphics.setFont(stringItem.font);
       String string = stringItem.string;
       Point2D point2d = showableConfig.model2point(stringItem.pos);
-      Point2D center = AwtUtil.center(graphics, string, point2d);
+      Point2D center = TextAlign.CENTER.point(graphics, string, point2d);
       TextContour textContour = TextContour.of(graphics);
       textContour.draw( //
           new ColorPair(stringItem.color, new Color(255, 255, 255, 192)), //

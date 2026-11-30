@@ -1,13 +1,14 @@
 // code by legion
 package ch.alpine.bridge.fig.grd;
 
-import java.awt.FontMetrics;
 import java.awt.Graphics2D;
 import java.awt.Point;
 import java.awt.Rectangle;
+import java.awt.geom.Point2D;
 import java.util.Map;
 import java.util.Map.Entry;
 
+import ch.alpine.bridge.awt.TextAlign;
 import ch.alpine.bridge.fig.ShowOptions;
 import ch.alpine.bridge.fig.ShowableConfig;
 
@@ -33,16 +34,15 @@ class AxisX extends Axis {
 
   @Override
   protected void protected_render(Graphics2D graphics, Point point, Map<Integer, String> map) {
-    FontMetrics fontMetrics = graphics.getFontMetrics();
     graphics.setColor(ShowOptions.COLOR_FONT);
     for (Entry<Integer, String> entry : map.entrySet()) {
       String xLabel = entry.getValue();
       // String xLabel = Objects.isNull(dateTimeFormatter) //
       // ? format(value)
       // : ((DateTime) value).format(dateTimeFormatter);
-      graphics.drawString(xLabel, //
-          entry.getKey() - fontMetrics.stringWidth(xLabel) / 2, //
-          point.y + ShowOptions.TICK + fontMetrics.getAscent());
+      TextAlign.SOUTH.draw(graphics, xLabel, new Point2D.Double( //
+          entry.getKey(), //
+          point.y + ShowOptions.TICK));
     }
   }
 

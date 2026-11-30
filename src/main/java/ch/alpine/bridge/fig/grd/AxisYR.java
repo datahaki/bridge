@@ -4,6 +4,8 @@ package ch.alpine.bridge.fig.grd;
 import java.awt.Graphics2D;
 import java.awt.Point;
 
+import ch.alpine.bridge.awt.TextAlign;
+
 /** y-axis with labels right of axis */
 public class AxisYR extends AxisY {
   public AxisYR(AxisOptions axisOptions) {
@@ -16,7 +18,12 @@ public class AxisYR extends AxisY {
   }
 
   @Override
-  int stringx(int x, int width) {
+  int stringx(int x) {
     return x + GAP;
+  }
+
+  @Override
+  TextAlign textAlign() {
+    return TextAlign.EAST;
   }
 }

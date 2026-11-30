@@ -7,11 +7,11 @@ import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
-import java.awt.geom.Point2D;
 import java.util.List;
 
 import ch.alpine.bridge.awt.AwtUtil;
 import ch.alpine.bridge.awt.RenderQuality;
+import ch.alpine.bridge.awt.TextAlign;
 import ch.alpine.bridge.fig.grd.GridDrawer;
 
 record ShowRender(List<Showable> showables, ShowOptions showOptions, ShowableConfig showableConfig) {
@@ -43,9 +43,8 @@ record ShowRender(List<Showable> showables, ShowOptions showOptions, ShowableCon
     }
     if (showableConfig.isEmpty()) {
       String string = EMPTY;
-      Point2D align = AwtUtil.center(graphics, string, AwtUtil.center(rectangle));
       graphics.setColor(Color.DARK_GRAY);
-      graphics.drawString(string, (float) align.getX(), (float) align.getY());
+      TextAlign.CENTER.draw(graphics, string, AwtUtil.center(rectangle));
     } else {
       ShowableConfig showablePruned = showableConfig.pruned();
       Graphics2D g_pruned = (Graphics2D) graphics.create(rectangle.x, rectangle.y, rectangle.width, rectangle.height);
@@ -94,10 +93,10 @@ record ShowRender(List<Showable> showables, ShowOptions showOptions, ShowableCon
         }
       }
     }
-    {
-      graphics.setColor(Color.BLACK);
-      graphics.drawString("" + showableConfig.cbb(), rectangle.x, rectangle.y + 16);
-    }
+    // {
+    // graphics.setColor(Color.BLACK);
+    // graphics.drawString("" + showableConfig.cbb(), rectangle.x, rectangle.y + 16);
+    // }
     graphics.dispose();
   }
 }
