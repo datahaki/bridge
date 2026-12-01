@@ -2,6 +2,7 @@
 package ch.alpine.bridge.awt;
 
 import java.awt.Font;
+import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.Shape;
 import java.awt.font.FontRenderContext;
@@ -11,16 +12,21 @@ import java.awt.geom.Rectangle2D;
 import java.util.ArrayList;
 import java.util.List;
 
-public class VerticalTextDrawer {
+public enum VerticalTextDrawer {
+  ;
   private record LayoutMetrics(List<TextLayout> layouts, double totalHeight, double widestLine) {
   }
 
-  public static void drawVerticalStrings(Graphics2D g2d, List<String> lines, Rectangle2D bounds, float defaultFontSize, boolean rotate90) {
-    if (lines.isEmpty() || bounds.getWidth() <= 0 || bounds.getHeight() <= 0 || defaultFontSize <= 0) {
+  public static void draw(Graphics g, List<String> lines, Rectangle2D bounds, float defaultFontSize) {
+    draw(g, lines, bounds, defaultFontSize, false);
+  }
+
+  public static void draw(Graphics g, List<String> lines, Rectangle2D bounds, float defaultFontSize, boolean rotate90) {
+    if (lines.isEmpty() || bounds.getWidth() <= 0 || bounds.getHeight() <= 0 || defaultFontSize <= 0)
       return;
-    }
-    FontRenderContext frc = g2d.getFontRenderContext();
-    Font baseFont = g2d.getFont();
+    Graphics2D graphics = (Graphics2D) g;
+    FontRenderContext frc = graphics.getFontRenderContext();
+    Font baseFont = graphics.getFont();
     double maxAllowedWidth = rotate90 ? bounds.getHeight() : bounds.getWidth();
     double maxAllowedHeight = rotate90 ? bounds.getWidth() : bounds.getHeight();
     float fontSize = defaultFontSize;
@@ -29,30 +35,30 @@ public class VerticalTextDrawer {
       fontSize = Math.max(1f, fontSize - 0.5f);
       measured = measure(lines, baseFont.deriveFont(fontSize), frc);
     }
-    Shape previousClip = g2d.getClip();
-    AffineTransform previousTransform = g2d.getTransform();
+    Shape previousClip = graphics.getClip();
+    AffineTransform previousTransform = graphics.getTransform();
     try {
-      g2d.clip(bounds);
+      graphics.clip(bounds);
       if (rotate90) {
-        g2d.translate(bounds.getX() + measured.totalHeight(), bounds.getY());
-        g2d.rotate(Math.toRadians(90));
+        graphics.translate(bounds.getX() + measured.totalHeight(), bounds.getY());
+        graphics.rotate(Math.toRadians(90));
         float y = 0;
         for (TextLayout layout : measured.layouts()) {
           y += layout.getAscent();
-          layout.draw(g2d, 0, y);
+          layout.draw(graphics, 0, y);
           y += layout.getDescent() + layout.getLeading();
         }
       } else {
         float y = (float) bounds.getY();
         for (TextLayout layout : measured.layouts()) {
           y += layout.getAscent();
-          layout.draw(g2d, (float) bounds.getX(), y);
+          layout.draw(graphics, (float) bounds.getX(), y);
           y += layout.getDescent() + layout.getLeading();
         }
       }
     } finally {
-      g2d.setTransform(previousTransform);
-      g2d.setClip(previousClip);
+      graphics.setTransform(previousTransform);
+      graphics.setClip(previousClip);
     }
   }
 
