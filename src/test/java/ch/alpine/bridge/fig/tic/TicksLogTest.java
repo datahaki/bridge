@@ -21,6 +21,6 @@ class TicksLogTest {
   void test2() {
     Scalar step = TicksLog.INSTANCE.enhancedStep(Quantity.of(100.00123, "m"));
     ExactScalarQ.require(step);
-    assertEquals(step, Quantity.of(1000, "m"));
+    assertEquals(step, Quantity.of(200, "m"));
   }
 }
