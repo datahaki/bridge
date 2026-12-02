@@ -2,7 +2,9 @@
 package ch.alpine.bridge.pro;
 
 import java.awt.FlowLayout;
+import java.io.IOException;
 import java.io.OutputStream;
+import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
@@ -23,6 +25,17 @@ import ch.alpine.tensor.qty.DateTime;
 
 enum StaticHelper {
   ;
+  private static List<String> stack() {
+    String packageName = StaticHelper.class.getPackageName();
+    List<String> list = new LinkedList<>();
+    StackWalker.getInstance() // this is not a Stream!
+        .forEach(stackFrame -> {
+          if (!stackFrame.getClassName().startsWith(packageName))
+            list.add(stackFrame.getClassName());
+        });
+    return list;
+  }
+
   /** @param jComponent
    * @return toolbar with buttons for "copy" and "export" */
   public static JToolBar createToolbar(JComponent jComponent) {
@@ -34,27 +47,32 @@ enum StaticHelper {
       jButton.addActionListener(_ -> ImageClipboard.copy(OffscreenRender.of(jComponent)));
       jToolBar.add(jButton);
     }
+    final String titleClass;
     {
-      String packageName = StaticHelper.class.getPackageName();
-      List<String> list = new LinkedList<>();
-      StackWalker.getInstance().forEach(stackFrame -> {
-        if (!stackFrame.getClassName().startsWith(packageName))
-          list.add(stackFrame.getClassName());
-      });
-      final String titleClass;
-      if (list.isEmpty()) {
+      List<String> stack = stack();
+      if (stack.isEmpty()) {
         titleClass = "fig";
       } else {
-        String string = list.getFirst();
+        String string = stack.getFirst();
         int index = string.lastIndexOf('.');
         if (0 < index)
           string = string.substring(index + 1);
         titleClass = string;
       }
+    }
+    {
       JButton jButton = new JButton("export");
+      Path folder = HomeDirectory.Pictures.resolve("Windows");
+      jButton.setToolTipText(folder.resolve(titleClass).toString());
       jButton.addActionListener(_ -> {
-        String title = FriendlyFormat.sanitize(titleClass + "_" + DateTime.of(LocalDate.now(), LocalTime.now().withNano(0)));
-        Path path = HomeDirectory.Pictures.resolve(title + ".png");
+        try {
+          Files.createDirectories(folder);
+        } catch (IOException e) {
+          throw new UncheckedIOException(e);
+        }
+        DateTime dateTime = DateTime.of(LocalDate.now(), LocalTime.now().withNano(0));
+        String title = FriendlyFormat.sanitize(titleClass + "_" + dateTime);
+        Path path = folder.resolve(title + ".png");
         try (OutputStream outputStream = Files.newOutputStream(path)) {
           ImageIO.write(OffscreenRender.of(jComponent), "png", outputStream);
         } catch (Exception exception) {

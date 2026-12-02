@@ -22,8 +22,7 @@ import javax.swing.SwingUtilities;
 
 public class ProcessLeaseGuard {
   @FunctionalInterface
-  public interface AlreadyRunningHandler {
-    void onAlreadyRunning(Path lockFile);
+  public interface AlreadyRunningHandler extends Consumer<Path> {
   }
 
   /** Represents an acquired cross-JVM lock lease.
@@ -94,9 +93,9 @@ public class ProcessLeaseGuard {
   }
 
   public static void defaultNotifyHandler(Path path) {
-    if (GraphicsEnvironment.isHeadless()) {
+    if (GraphicsEnvironment.isHeadless())
       System.err.println("Another instance is already active (lock: " + path + "). Exiting.");
-    } else {
+    else {
       Runnable runnable = () -> JOptionPane.showMessageDialog(null, //
           path, //
           "Process Already Active", JOptionPane.INFORMATION_MESSAGE);
@@ -120,7 +119,7 @@ public class ProcessLeaseGuard {
       }
       if (fileLock == null) {
         closeChannelQuietly(fileChannel);
-        alreadyRunningHandler.onAlreadyRunning(path);
+        alreadyRunningHandler.accept(path);
         return Optional.empty();
       }
       return Optional.of(new Lease(fileChannel, fileLock));
