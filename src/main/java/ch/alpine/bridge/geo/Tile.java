@@ -36,6 +36,7 @@ public record Tile(int z, int x, int y) implements Serializable {
    * @param y
    * @throws Exception if x and y are outside valid range defined by z */
   public Tile {
+    Integers.requirePositiveOrZero(z);
     // TODO check z upper bound == where long arithmetic fails
     int max = maxInclusive(z);
     Integers.requireEquals(x, Math.min(Math.max(0, x), max));

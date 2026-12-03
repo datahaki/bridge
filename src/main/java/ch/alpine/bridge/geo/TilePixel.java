@@ -14,6 +14,7 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
+import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.num.Pi;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.opt.nd.CoordinateBounds;
@@ -35,7 +36,9 @@ import ch.alpine.tensor.sca.tri.Sinh;
 public record TilePixel(Tile tile, int wid, int pix, int piy) implements Serializable {
   /** value of latitude outside of this domain cannot be mapped
    * meaningfully to a tile pixel coordinate */
-  public static final Clip LAT_DOMAIN = Clips.absolute(ArcTan.FUNCTION.apply(Sinh.FUNCTION.apply(Pi.VALUE)));
+  // this value is min max at level z = 19 pixel center
+  public static final Clip LAT_DOMAIN = Clips.absolute(1.4844222277261137);
+  // ArcTan.FUNCTION.apply(Sinh.FUNCTION.apply(Pi.VALUE))
 
   /** function decomposes pixel in world map
    * to tile and pixel on that tile address
@@ -60,6 +63,7 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
    * @param lat
    * @return */
   public static Optional<TilePixel> from(int z, int wid, Scalar lon, Scalar lat) {
+    Integers.requirePositiveOrZero(z);
     lat = UnitSystem.SI().apply(lat);
     if (LAT_DOMAIN.isInside(lat)) {
       int base = 1 << z;
@@ -113,6 +117,18 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
     return (tile.y() * wid) + piy;
   }
 
+  /** @return */
+  public long _2_absX_1() {
+    long absX = absX();
+    return absX + absX + 1;
+  }
+
+  /** @return */
+  public long _2_absY_1() {
+    long absY = absY();
+    return absY + absY + 1;
+  }
+
   /** @param dx pixel level
    * @param dy pixel level
    * @return */
@@ -127,7 +143,7 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
   /** @param wid_delta increment of width, or decrement when negative
    * @return */
   public Optional<TilePixel> widIncr(final int wid_delta, int z_max) {
-    Tensor lon_lat = lon_lat();
+    Tensor lon_lat = lon_lat_center();
     IntQuotientRemainder iqr = IntQuotientRemainder.from(wid + wid_delta, 256);
     int z = tile.z() + iqr.div() - 1;
     if (0 <= z && z <= z_max)
@@ -137,10 +153,21 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
     return Optional.empty();
   }
 
+  /** @return lon lat in pixel center */
+  public Tensor lon_lat_center() {
+    int z = tile().z();
+    int ymax = (1 << z) * wid;
+    Scalar ang = Rational.of(ymax - _2_absY_1(), ymax).multiply(Pi.VALUE);
+    return Tensors.of( //
+        Rational.of(_2_absX_1() - ymax, ymax).multiply(Pi.VALUE), //
+        ArcTan.FUNCTION.apply(Sinh.FUNCTION.apply(ang)) //
+    );
+  }
+
   /** formula adapted from gemini
    * 
    * @return {lon, lat} in radians */
-  public Tensor lon_lat() {
+  Tensor lon_lat() {
     int z = tile().z();
     int ymax = (1 << z) * wid;
     Scalar ang = Rational.of(ymax - absY() * 2, ymax).multiply(Pi.VALUE);
@@ -166,13 +193,13 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
 
   private static final ScalarUnaryOperator TO_DEGREE = SI.DEGREES.unitConvert();
 
-  public CoordinateBoundingBox cbb(Rectangle rectangle) {
+  public CoordinateBoundingBox cbb_center(Rectangle rectangle) {
     Point p00 = rectangle.getLocation();
-    Point p11 = new Point(rectangle.x + rectangle.width, rectangle.y + rectangle.height);
+    Point p11 = new Point(rectangle.x + rectangle.width - 1, rectangle.y + rectangle.height - 1);
     TilePixel tp00 = shift(p00.x, p00.y);
     TilePixel tp11 = shift(p11.x, p11.y);
-    Tensor lon_lat0 = tp00.lon_lat();
-    Tensor lon_lat1 = tp11.lon_lat();
+    Tensor lon_lat0 = tp00.lon_lat_center();
+    Tensor lon_lat1 = tp11.lon_lat_center();
     // TODO design so that min max are built directly!
     return CoordinateBounds.of(Tensors.of(lon_lat0, lon_lat1).maps(TO_DEGREE));
   }

@@ -49,7 +49,7 @@ import ch.alpine.tensor.sca.Round;
 
 /** Careful: the field tilePixel has to be initialized */
 public class GeoComponent extends JComponent {
-  private static final int REPEAT_MS = 50;
+  private static final Scalar REPEAT = Quantity.of(0.05, "s");
   private static final int ZOOM_RES = 5;
   private static final int BASE_TILE_SIZE = 256;
   // ---
@@ -62,6 +62,8 @@ public class GeoComponent extends JComponent {
   public Boolean gridlines = true;
   public Boolean pngSize = true;
   public Color gridLineColor = new Color(128, 128, 128, 64);
+  public boolean axis_x = true;
+  public boolean axis_y = true;
   private int timer_interp_c;
   private int z_dest;
   private final ActionListener actionListener = new ActionListener() {
@@ -87,21 +89,18 @@ public class GeoComponent extends JComponent {
         timer.stop();
     }
   };
-  private final Timer timer = new Timer(REPEAT_MS, actionListener);
+  private final Timer timer = new Timer(SI.MILLISECONDS.intValue(REPEAT), actionListener);
 
   private int minZoom() {
     Dimension size = getSize();
     int maxSide = Math.max(1, Math.max(size.width, size.height));
     int z = 0;
-    while (z < tileServer.z_max() && ((long) BASE_TILE_SIZE << z) < maxSide) {
+    while (z < tileServer.z_max() && ((long) BASE_TILE_SIZE << z) < maxSide)
       ++z;
-    }
     return z;
   }
 
   private void enforceBounds() {
-    if (Objects.isNull(tilePixel))
-      return;
     int zMin = minZoom();
     if (z_dest < zMin)
       z_dest = zMin;
@@ -111,29 +110,19 @@ public class GeoComponent extends JComponent {
       tilePixel = tilePixel.widIncr(deltaPx, tileServer.z_max()).orElse(tilePixel);
       z = tilePixel.tile().z();
     }
-    // long tilesPerAxis = 1L << z;
-    // long worldPx = Math.round((double) tilesPerAxis * tilePixel.wid());
     Dimension size = getSize();
-    // long centerX = (long) tilePixel.tile().x() * tilePixel.wid() + tilePixel.pix();
-    // long centerY = (long) tilePixel.tile().y() * tilePixel.wid() + tilePixel.piy();
-    // long minX = Math.min(worldPx / 2L, size.width / 2L);
-    // long maxX = Math.max(minX, worldPx - (size.width - size.width / 2L));
-    // long minY = Math.min(worldPx / 2L, size.height / 2L);
-    // long maxY = Math.max(minY, worldPx - (size.height - size.height / 2L));
-    // int dx = (int) (Math.clamp(centerX, minX, maxX) - centerX);
-    // int dy = (int) (Math.clamp(centerY, minY, maxY) - centerY);
-    double worldPxExact = (double) (1L << z) * tilePixel.wid();
-    double centerXExact = (double) tilePixel.tile().x() * tilePixel.wid() + tilePixel.pix();
-    double centerYExact = (double) tilePixel.tile().y() * tilePixel.wid() + tilePixel.piy();
-    double minX = Math.min(worldPxExact * 0.5, size.width * 0.5);
-    double maxX = Math.max(minX, worldPxExact - (size.width - size.width * 0.5));
-    double minY = Math.min(worldPxExact * 0.5, size.height * 0.5);
-    double maxY = Math.max(minY, worldPxExact - (size.height - size.height * 0.5));
-    int dx = (int) Math.round(Math.clamp(centerXExact, minX, maxX) - centerXExact);
-    int dy = (int) Math.round(Math.clamp(centerYExact, minY, maxY) - centerYExact);
-    if (dx != 0 || dy != 0) {
+    long tilesPerAxis = 1L << z;
+    long worldPx = Math.round((double) tilesPerAxis * tilePixel.wid());
+    long centerX = tilePixel.absX();
+    long centerY = tilePixel.absY();
+    long minX = Math.min(worldPx / 2L, size.width / 2L);
+    long maxX = Math.max(minX, worldPx - (size.width - size.width / 2L));
+    long minY = Math.min(worldPx / 2L, size.height / 2L);
+    long maxY = Math.max(minY, worldPx - (size.height - size.height / 2L));
+    int dx = (int) (Math.clamp(centerX, minX, maxX) - centerX);
+    int dy = (int) (Math.clamp(centerY, minY, maxY) - centerY);
+    if (dx != 0 || dy != 0)
       tilePixel = tilePixel.shift(dx, dy);
-    }
   }
 
   public TilePixel fromPoint(Point point) {
@@ -190,19 +179,13 @@ public class GeoComponent extends JComponent {
     return cache.computeIfAbsent(tileServer, TileServer::cache);
   }
 
-  private ShowableConfig createShowableConfig(Graphics _g) {
-    Dimension dimension = getSize();
-    // FontMetrics fontMetrics = _g.getFontMetrics();
-    Rectangle rectangle = new Rectangle(new Point(0, 0), dimension);
+  private ShowableConfig createShowableConfig(Graphics _g, Rectangle rectangle) {
     TilePixel origin = fromPoint(new Point(0, 0));
-    if (2 < origin.tile().z()) {
-      ShowOptions showOptions = new ShowOptions();
-      AxisMercator axisMercator = new AxisMercator(origin);
-      showOptions.axisOptionsY.axisMap = axisMercator;
-      showOptions.axisOptionsY.flags.set(AxisOption.INCR, false);
-      return showOptions.config(rectangle, origin.cbb(rectangle));
-    }
-    return ShowableConfig.empty(rectangle);
+    ShowOptions showOptions = new ShowOptions();
+    AxisMercator axisMercator = new AxisMercator(origin);
+    showOptions.axisOptionsY.axisMap = axisMercator;
+    showOptions.axisOptionsY.flags.set(AxisOption.INCR, false);
+    return showOptions.config(rectangle, origin.cbb_center(rectangle));
   }
 
   @Override
@@ -211,20 +194,21 @@ public class GeoComponent extends JComponent {
     Graphics2D graphics = (Graphics2D) _g;
     Dimension dimension = getSize();
     TilePixel origin = fromPoint(new Point(0, 0));
-    final ShowableConfig showableConfig = createShowableConfig(_g);
-    GeoGraphics.draw(graphics, tileServer, showableConfig.rectangle(), origin);
+    Rectangle rectangle = new Rectangle(new Point(0, 0), dimension);
+    GeoGraphics.draw(graphics, tileServer, rectangle, origin);
     RenderQuality.setQuality(graphics);
     RenderQuality.smoothLine(graphics, false);
     graphics.setFont(new Font(Font.DIALOG, Font.PLAIN, 14));
     TextContour textContour = TextContour.of(graphics);
     final Point center = AwtUtil.center(dimension);
+    final ShowableConfig showableConfig = createShowableConfig(_g, rectangle);
     if (ticks && 2 < tilePixel.tile().z()) {
       ScalarUnaryOperator suo = SI.DEGREES.unitConvert();
       graphics.setStroke(new BasicStroke()); // thickness of outline
       FontMetrics fontMetrics = graphics.getFontMetrics();
-      if (true) { // lon along "X - axis"
-        Scalar min = suo.apply(tilePixel.shift(-center.x, 0).lon_lat().Get(0));
-        Scalar max = suo.apply(tilePixel.shift(+center.x, 0).lon_lat().Get(0));
+      if (axis_x) { // lon along "X - axis"
+        Scalar min = suo.apply(tilePixel.shift(-center.x, 0).lon_lat_center().Get(0));
+        Scalar max = suo.apply(tilePixel.shift(+center.x, 0).lon_lat_center().Get(0));
         while (Scalars.lessThan(max, min))
           max = max.add(Quantity.of(360, "deg"));
         Clip clip = Clips.interval(min, max);
@@ -244,9 +228,9 @@ public class GeoComponent extends JComponent {
           }
         }
       }
-      if (true) { // lat along "Y - axis"
-        Scalar max = suo.apply(tilePixel.shift(0, -center.y).lon_lat().Get(1));
-        Scalar min = suo.apply(tilePixel.shift(0, +center.y).lon_lat().Get(1));
+      if (axis_y) { // lat along "Y - axis"
+        Scalar max = suo.apply(tilePixel.shift(0, -center.y).lon_lat_center().Get(1));
+        Scalar min = suo.apply(tilePixel.shift(0, +center.y).lon_lat_center().Get(1));
         while (Scalars.lessThan(max, min))
           max = max.add(Quantity.of(180, "deg"));
         Clip clip = Clips.interval(min, max);

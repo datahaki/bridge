@@ -71,7 +71,7 @@ public record GeoFit(CoordinateBoundingBox cbb, TilePixel tilePixel) {
     if (optional.isPresent()) {
       TilePixel nw = optional.orElseThrow();
       TilePixel se = nw.shift(rectangle.width, rectangle.height);
-      cbb = CoordinateBounds.of(Unprotect.byRef(nw.lon_lat(), se.lon_lat()));
+      cbb = CoordinateBounds.of(Unprotect.byRef(nw.lon_lat_center(), se.lon_lat_center()));
       return Optional.of(new GeoFit(cbb, nw));
     }
     return Optional.empty();
