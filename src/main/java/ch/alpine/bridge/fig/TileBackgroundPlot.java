@@ -2,7 +2,6 @@
 package ch.alpine.bridge.fig;
 
 import java.awt.Graphics2D;
-import java.awt.Rectangle;
 import java.util.Optional;
 
 import ch.alpine.bridge.fig.grd.AxisMap;
@@ -25,11 +24,9 @@ class TileBackgroundPlot extends BaseShowable implements BackgroundPlotMarker {
 
   @Override
   public void render(ShowableConfig showableConfig, Graphics2D graphics) {
-    Rectangle rectangle = showableConfig.rectangle();
     AxisMap axisMap = showableConfig.axisConfigY().axisMap();
-    if (axisMap instanceof AxisMercator axisMercator) {
-      GeoGraphics.draw(graphics, tileServer, rectangle, axisMercator.origin());
-    }
+    if (axisMap instanceof AxisMercator axisMercator)
+      GeoGraphics.draw(graphics, tileServer, showableConfig.rectangle(), axisMercator.origin());
   }
 
   @Override

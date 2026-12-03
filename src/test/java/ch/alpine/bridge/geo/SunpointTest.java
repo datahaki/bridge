@@ -22,8 +22,8 @@ class SunpointTest {
     // At the equinox (angle = 0), Sin(0) = 0, so the axial tilt component should evaluate to zero/scalar zero.
     // (Assuming your Scalar library has a numeric evaluation or zero check, e.g., scalar.number().doubleValue() == 0.0)
     // assertEquals(0.0, sunpoint.declination().number().doubleValue(), 1e-5);
-    Tolerance.CHOP.requireZero(sunpoint.lambda_s());
-    Tolerance.CHOP.requireZero(sunpoint.delta());
+    Tolerance.CHOP.requireZero(sunpoint.lon());
+    Tolerance.CHOP.requireZero(sunpoint.lat());
   }
 
   @Test

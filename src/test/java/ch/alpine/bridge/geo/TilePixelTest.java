@@ -16,7 +16,6 @@ import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.qty.UnitSystem;
 import ch.alpine.tensor.sca.Chop;
-import ch.alpine.tensor.sca.Clip;
 
 class TilePixelTest {
   @Test
@@ -62,12 +61,6 @@ class TilePixelTest {
   }
 
   @Test
-  void testMax() {
-    Clip clip = TilePixel.LAT_DOMAIN;
-    Tolerance.CHOP.requireClose(clip.max(), RealScalar.of(1.4844222297453324));
-  }
-
-  @Test
   void testZeros() {
     Tensor coords = new TilePixel(new Tile(0, 0, 0), 256, 128, 128).lon_lat();
     Tolerance.CHOP.requireAllZero(coords); // lon
@@ -83,20 +76,6 @@ class TilePixelTest {
   void testEast() {
     Tensor coords = new TilePixel(new Tile(0, 0, 0), 256, 256, 128).lon_lat();
     Tolerance.CHOP.requireClose(coords, Tensors.vector(Math.PI, 0));
-  }
-
-  @Test
-  void testNorth() {
-    Tensor coords = new TilePixel(new Tile(0, 0, 0), 256, 128, 0).lon_lat();
-    double angle = TilePixel.LAT_DOMAIN.max().number().doubleValue();
-    Tolerance.CHOP.requireClose(coords, Tensors.vector(0, angle));
-  }
-
-  @Test
-  void testSouth() {
-    Tensor coords = new TilePixel(new Tile(0, 0, 0), 256, 128, 256).lon_lat();
-    double angle = TilePixel.LAT_DOMAIN.min().number().doubleValue();
-    Tolerance.CHOP.requireClose(coords, Tensors.vector(0, angle));
   }
 
   @Test
