@@ -158,7 +158,7 @@ public class UnitHub implements Serializable {
   /** @param scalar
    * @return */
   public int intValueFloor(Scalar scalar) {
-    return Scalars.intValueExact(Floor.FUNCTION.apply(quantityMagnitude(scalar)));
+    return Floor.intValueExact(quantityMagnitude(scalar));
   }
 
   public int intValueExact(Scalar scalar) {
