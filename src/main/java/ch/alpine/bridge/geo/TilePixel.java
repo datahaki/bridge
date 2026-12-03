@@ -91,30 +91,14 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
     return from(tile.z(), wid, lon_lat);
   }
 
-  public static Optional<TilePixel> geo(Rectangle rectangle, CoordinateBoundingBox cbb) {
-    Clip clip0 = cbb.clip(0);
-    Clip clip1 = cbb.clip(1);
-    for (int z = 0; z < 19; ++z) {
-      Optional<TilePixel> otp0 = TilePixel.from(z + 1, 256, Tensors.of(clip0.min(), clip1.max()));
-      Optional<TilePixel> otp1 = TilePixel.from(z + 1, 256, Tensors.of(clip0.max(), clip1.min()));
-      if (otp0.isPresent() && otp1.isPresent()) {
-        int dx = (int) (otp1.orElseThrow().absX() - otp0.orElseThrow().absX());
-        if (rectangle.width < dx) {
-          return TilePixel.from(z, 256, Tensors.of(clip0.min(), clip1.max()));
-        }
-      }
-    }
-    return Optional.empty();
-  }
-
   /** @return */
   public long absX() {
-    return (tile.x() * wid) + pix;
+    return tile.x() * wid + pix;
   }
 
   /** @return */
   public long absY() {
-    return (tile.y() * wid) + piy;
+    return tile.y() * wid + piy;
   }
 
   /** @return */
