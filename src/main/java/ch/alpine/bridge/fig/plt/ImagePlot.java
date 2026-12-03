@@ -67,18 +67,10 @@ public class ImagePlot extends BarLegendPlot implements BackgroundPlotMarker {
     super(cbb);
     Integers.requireEquals(cbb.dimensions(), 2);
     this.bufferedImage = bufferedImage;
-    this.interpolationHint = toInterpolationHint(imageResize);
+    this.interpolationHint = imageResize.interpolationHint();
     this.barLegend = barLegend;
     this.flipY = flipY;
     this.aspectRatio = aspectRatio;
-  }
-
-  private static Object toInterpolationHint(ImageResize imageResize) {
-    return switch (imageResize) {
-    case DEGREE_0 -> RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR;
-    case DEGREE_1 -> RenderingHints.VALUE_INTERPOLATION_BILINEAR;
-    default -> RenderingHints.VALUE_INTERPOLATION_BICUBIC;
-    };
   }
 
   @Override // from Showable
@@ -93,7 +85,6 @@ public class ImagePlot extends BarLegendPlot implements BackgroundPlotMarker {
     modelPoint.set(xMax, 0);
     modelPoint.set(yMax, 1);
     Point2D dr = showableConfig.model2point(modelPoint);
-    // TODO for ArrayShowable the zoom should be limited
     int width = (int) Math.floor(dr.getX() - ul.getX()) + 1;
     int height = (int) Math.floor(dr.getY() - ul.getY()) + 1;
     if (0 < width && 0 < height) {
