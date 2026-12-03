@@ -161,6 +161,7 @@ public class GeoComponent extends JComponent {
           int dy = down.y - point.y;
           int f = tilePixel.tile().z() / 3 + 1;
           setTilePixel(tilePixel.shift(dx * f, dy * f));
+          enforceBounds();
           repaint();
         }
         down = point;
@@ -265,8 +266,6 @@ public class GeoComponent extends JComponent {
       graphics.drawLine(center.x - r, center.y, center.x + r, center.y);
       graphics.drawLine(center.x, center.y - r, center.x, center.y + r);
       textContour.draw("z=" + tilePixel.fractionalResolution(), 2, 20);
-      textContour.draw("" + showableConfig.cbb().clip(0), 2, 20 + 16);
-      textContour.draw("" + showableConfig.cbb().clip(1), 2, 20 + 16 + 16);
     }
     renderMore(graphics, showableConfig);
   }
@@ -282,9 +281,9 @@ public class GeoComponent extends JComponent {
     return tilePixel;
   }
 
+  /** @param tilePixel at center of component */
   public void setTilePixel(TilePixel tilePixel) {
     z_dest = tilePixel.tile().z();
     this.tilePixel = tilePixel;
-    enforceBounds();
   }
 }
