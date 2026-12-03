@@ -51,6 +51,7 @@ import ch.alpine.tensor.sca.Round;
 public class GeoComponent extends JComponent {
   private static final int REPEAT_MS = 50;
   private static final int ZOOM_RES = 5;
+  private static final int BASE_TILE_SIZE = 256;
   // ---
   private final Map<TileServer, MapImagesCache> cache = new IdentityHashMap<>();
   /** center */
@@ -74,11 +75,12 @@ public class GeoComponent extends JComponent {
       int dy = point.y - center.y;
       Scalar delta = RealScalar.of(z_dest).subtract(tilePixel.fractionalResolution());
       TilePixel s1 = tilePixel.shift(dx, dy);
-      Scalar d_wid = delta.multiply(Rational.of(256, timer_interp_c));
+      Scalar d_wid = delta.multiply(Rational.of(BASE_TILE_SIZE, timer_interp_c));
       int intValueExact = Round.intValueExact(d_wid);
       Optional<TilePixel> optional = s1.widIncr(intValueExact, tileServer.z_max());
       if (optional.isPresent()) {
         tilePixel = optional.orElseThrow().shift(-dx, -dy);
+        enforceBounds();
         repaint();
       }
       if (--timer_interp_c <= 0)
@@ -86,6 +88,53 @@ public class GeoComponent extends JComponent {
     }
   };
   private final Timer timer = new Timer(REPEAT_MS, actionListener);
+
+  private int minZoom() {
+    Dimension size = getSize();
+    int maxSide = Math.max(1, Math.max(size.width, size.height));
+    int z = 0;
+    while (z < tileServer.z_max() && ((long) BASE_TILE_SIZE << z) < maxSide) {
+      ++z;
+    }
+    return z;
+  }
+
+  private void enforceBounds() {
+    if (Objects.isNull(tilePixel))
+      return;
+    int zMin = minZoom();
+    if (z_dest < zMin)
+      z_dest = zMin;
+    int z = tilePixel.tile().z();
+    if (z < zMin) {
+      int deltaPx = (BASE_TILE_SIZE << zMin) - (BASE_TILE_SIZE << z);
+      tilePixel = tilePixel.widIncr(deltaPx, tileServer.z_max()).orElse(tilePixel);
+      z = tilePixel.tile().z();
+    }
+    // long tilesPerAxis = 1L << z;
+    // long worldPx = Math.round((double) tilesPerAxis * tilePixel.wid());
+    Dimension size = getSize();
+    // long centerX = (long) tilePixel.tile().x() * tilePixel.wid() + tilePixel.pix();
+    // long centerY = (long) tilePixel.tile().y() * tilePixel.wid() + tilePixel.piy();
+    // long minX = Math.min(worldPx / 2L, size.width / 2L);
+    // long maxX = Math.max(minX, worldPx - (size.width - size.width / 2L));
+    // long minY = Math.min(worldPx / 2L, size.height / 2L);
+    // long maxY = Math.max(minY, worldPx - (size.height - size.height / 2L));
+    // int dx = (int) (Math.clamp(centerX, minX, maxX) - centerX);
+    // int dy = (int) (Math.clamp(centerY, minY, maxY) - centerY);
+    double worldPxExact = (double) (1L << z) * tilePixel.wid();
+    double centerXExact = (double) tilePixel.tile().x() * tilePixel.wid() + tilePixel.pix();
+    double centerYExact = (double) tilePixel.tile().y() * tilePixel.wid() + tilePixel.piy();
+    double minX = Math.min(worldPxExact * 0.5, size.width * 0.5);
+    double maxX = Math.max(minX, worldPxExact - (size.width - size.width * 0.5));
+    double minY = Math.min(worldPxExact * 0.5, size.height * 0.5);
+    double maxY = Math.max(minY, worldPxExact - (size.height - size.height * 0.5));
+    int dx = (int) Math.round(Math.clamp(centerXExact, minX, maxX) - centerXExact);
+    int dy = (int) Math.round(Math.clamp(centerYExact, minY, maxY) - centerYExact);
+    if (dx != 0 || dy != 0) {
+      tilePixel = tilePixel.shift(dx, dy);
+    }
+  }
 
   public TilePixel fromPoint(Point point) {
     Dimension dimension = getSize();
@@ -101,8 +150,9 @@ public class GeoComponent extends JComponent {
 
   public GeoComponent() {
     addMouseWheelListener(event -> {
+      int zMin = minZoom();
       z_dest -= event.getWheelRotation();
-      z_dest = Math.min(Math.max(0, z_dest), tileServer.z_max());
+      z_dest = Math.min(Math.max(zMin, z_dest), tileServer.z_max());
       timer_interp_c = ZOOM_RES;
       timer.restart();
     });
@@ -157,6 +207,7 @@ public class GeoComponent extends JComponent {
 
   @Override
   protected final void paintComponent(Graphics _g) {
+    enforceBounds();
     Graphics2D graphics = (Graphics2D) _g;
     Dimension dimension = getSize();
     TilePixel origin = fromPoint(new Point(0, 0));
@@ -235,8 +286,8 @@ public class GeoComponent extends JComponent {
   }
 
   /** override if necessary
-   * 
-   * @param graphics */
+   * -
+   * - @param graphics */
   public void renderMore(Graphics2D graphics, ShowableConfig showableConfig) {
     // ---
   }
@@ -248,5 +299,6 @@ public class GeoComponent extends JComponent {
   public void setTilePixel(TilePixel tilePixel) {
     z_dest = tilePixel.tile().z();
     this.tilePixel = tilePixel;
+    enforceBounds();
   }
 }
