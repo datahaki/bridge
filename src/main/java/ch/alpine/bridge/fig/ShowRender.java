@@ -60,43 +60,40 @@ record ShowRender(List<Showable> showables, ShowOptions showOptions, ShowableCon
           showable.render(showablePruned, g_pruned);
           showable.tender(showableConfig, graphics);
         }
+      // ---
+      if (showOptions.flags.contains(ShowOption.LEGEND)) {
+        // TODO treat case: no data but legend !?
+        FontMetrics fontMetrics = graphics.getFontMetrics();
+        int size = fontMetrics.getHeight();
+        int pix = ShowOptions.GAP;
+        final int ystart = 2;
+        {
+          int piy = ystart;
+          g_pruned.setColor(LEGEND_BACK);
+          for (Showable showable : showables) {
+            String string = showable.getLabel();
+            if (!string.isEmpty()) {
+              g_pruned.fillRect(pix, piy, fontMetrics.stringWidth(string), size);
+              // showarea.setColor(Color.RED);
+              // showarea.drawRect(pix, piy, fontMetrics.stringWidth(string), size);
+              piy += size;
+            }
+          }
+        }
+        {
+          int piy = ystart;
+          for (Showable showable : showables) {
+            String string = showable.getLabel();
+            if (!string.isEmpty()) {
+              piy += size;
+              g_pruned.setColor(showable.getColor());
+              g_pruned.drawString(string, pix, piy - 3);
+            }
+          }
+        }
+      }
       g_pruned.dispose();
     }
-    if (showOptions.flags.contains(ShowOption.LEGEND)) {
-      // TODO treat case: no data but legend !?
-      FontMetrics fontMetrics = graphics.getFontMetrics();
-      int size = fontMetrics.getHeight();
-      int pix = rectangle.x + ShowOptions.GAP;
-      final int ystart = rectangle.y + 2;
-      {
-        int piy = ystart;
-        graphics.setColor(LEGEND_BACK);
-        for (Showable showable : showables) {
-          String string = showable.getLabel();
-          if (!string.isEmpty()) {
-            graphics.fillRect(pix, piy, fontMetrics.stringWidth(string), size);
-            // showarea.setColor(Color.RED);
-            // showarea.drawRect(pix, piy, fontMetrics.stringWidth(string), size);
-            piy += size;
-          }
-        }
-      }
-      {
-        int piy = ystart;
-        for (Showable showable : showables) {
-          String string = showable.getLabel();
-          if (!string.isEmpty()) {
-            piy += size;
-            graphics.setColor(showable.getColor());
-            graphics.drawString(string, pix, piy - 3);
-          }
-        }
-      }
-    }
-    // {
-    // graphics.setColor(Color.BLACK);
-    // graphics.drawString("" + showableConfig.cbb(), rectangle.x, rectangle.y + 16);
-    // }
     graphics.dispose();
   }
 }

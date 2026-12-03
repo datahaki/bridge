@@ -1,0 +1,19 @@
+// code by jph
+package ch.alpine.bridge.pro;
+
+import java.awt.Container;
+
+import ch.alpine.bridge.fig.Show;
+import ch.alpine.bridge.fig.ShowComponent;
+
+public abstract class ShowManipulate implements ManipulateProvider {
+  private final ShowComponent showComponent = new ShowComponent();
+
+  protected abstract Show getShow();
+
+  @Override
+  public final Container getContainer() {
+    showComponent.setShow(getShow());
+    return showComponent;
+  }
+}

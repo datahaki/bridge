@@ -5,7 +5,6 @@ import ch.alpine.tensor.qty.Unit;
 
 /** names inspired by Mathematica, see names.properties */
 public enum SI {
-  
   ;
   public static final UnitHub PERCENT = UnitHub.si("%");
   public static final UnitHub PERMILLE = UnitHub.si("‰");

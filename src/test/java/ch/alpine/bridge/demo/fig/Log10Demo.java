@@ -15,7 +15,7 @@ import ch.alpine.tensor.sca.Clips;
 
 public class Log10Demo implements ManipulateProvider {
   public Clip clip = Clips.interval(1, 2);
-  ShowComponent showComponent = new ShowComponent();
+  private final ShowComponent showComponent = new ShowComponent();
 
   @Override
   public Container getContainer() {

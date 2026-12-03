@@ -4,13 +4,13 @@ package ch.alpine.bridge.col;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.ListLinePlot;
 import ch.alpine.bridge.fig.plt.Plot;
-import ch.alpine.bridge.pro.ShowProvider;
+import ch.alpine.bridge.pro.ShowManipulate;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
 
-class CielabDemo implements ShowProvider {
+class CielabDemo extends ShowManipulate {
   @Override
   public Show getShow() {
     Clip clip = Clips.unit();
