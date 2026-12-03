@@ -9,7 +9,6 @@ import ch.alpine.bridge.geo.TilePixel;
 import ch.alpine.bridge.math.SI;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.qty.UnitSystem;
 
 /** used for geo component mercator projection */
@@ -18,15 +17,15 @@ public record AxisMercator(TilePixel origin) implements AxisMap, Serializable {
   public Scalar model2range(Scalar model) {
     model = UnitSystem.SI().apply(model);
     model = TilePixel.LAT_DOMAIN.apply(model);
-    TilePixel tilePixel = origin.from(Tensors.of(model.zero(), model)).orElseThrow(); //
+    TilePixel tilePixel = origin.from(model.zero(), model).orElseThrow(); //
     return RealScalar.of(tilePixel.absY() - origin.absY());
   }
 
   @Override
   public Scalar range2model(Scalar range) {
+    // TODO possibly check that range is integer
     int pixel = range.number().intValue();
-    // TODO computation wasteful since only Y component is needed
-    return SI.DEGREES.unitConvert(origin.shift(0, pixel).lon_lat_center().Get(1));
+    return SI.DEGREES.unitConvert(origin.shift(0, pixel).lat_center());
   }
 
   @Override

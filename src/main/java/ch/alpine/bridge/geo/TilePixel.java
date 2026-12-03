@@ -17,7 +17,6 @@ import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.num.Pi;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
-import ch.alpine.tensor.opt.nd.CoordinateBounds;
 import ch.alpine.tensor.qty.UnitSystem;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
@@ -87,8 +86,14 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
 
   /** @param lon_lat for instance {-0.762800[deg], 38.343373[deg]}
    * @return */
-  public Optional<TilePixel> from(Tensor lon_lat) {
+  Optional<TilePixel> from(Tensor lon_lat) {
     return from(tile.z(), wid, lon_lat);
+  }
+
+  /** @param lon_lat for instance {-0.762800[deg], 38.343373[deg]}
+   * @return */
+  public Optional<TilePixel> from(Scalar lon, Scalar lat) {
+    return from(tile.z(), wid, lon, lat);
   }
 
   /** @return */
@@ -144,11 +149,18 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
     Scalar ang = Rational.of(ymax - _2_absY_1(), ymax).multiply(Pi.VALUE);
     return Tensors.of( //
         Rational.of(_2_absX_1() - ymax, ymax).multiply(Pi.VALUE), //
-        ArcTan.FUNCTION.apply(Sinh.FUNCTION.apply(ang)) //
-    );
+        ArcTan.FUNCTION.apply(Sinh.FUNCTION.apply(ang)));
+  }
+
+  public Scalar lat_center() {
+    int z = tile().z();
+    int ymax = (1 << z) * wid;
+    Scalar ang = Rational.of(ymax - _2_absY_1(), ymax).multiply(Pi.VALUE);
+    return ArcTan.FUNCTION.apply(Sinh.FUNCTION.apply(ang));
   }
 
   /** formula adapted from gemini
+   * use to compute cover of Tile
    * 
    * @return {lon, lat} in radians */
   Tensor lon_lat() {
@@ -157,18 +169,22 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
     Scalar ang = Rational.of(ymax - absY() * 2, ymax).multiply(Pi.VALUE);
     return Tensors.of( //
         Rational.of(absX() * 2 - ymax, ymax).multiply(Pi.VALUE), //
-        ArcTan.FUNCTION.apply(Sinh.FUNCTION.apply(ang)) //
-    );
+        ArcTan.FUNCTION.apply(Sinh.FUNCTION.apply(ang)));
+  }
+
+  /** @return */
+  public CoordinateBoundingBox cbb() {
+    Tensor min = new TilePixel(tile, wid, pix, piy + 1).lon_lat();
+    Tensor max = new TilePixel(tile, wid, pix + 1, piy).lon_lat();
+    return CoordinateBoundingBox.of( //
+        Clips.interval(min.Get(0), max.Get(0)), //
+        Clips.interval(min.Get(1), max.Get(1)));
   }
 
   public Point offsetTo(TilePixel tilePixel) {
     return new Point( //
         (int) (tilePixel.absX() - absX()), //
         (int) (tilePixel.absY() - absY()));
-  }
-
-  public Tensor encode() {
-    return Tensors.vector(tile.z(), wid, absX(), absY());
   }
 
   public Scalar fractionalResolution() {
@@ -178,13 +194,12 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
   private static final ScalarUnaryOperator TO_DEGREE = SI.DEGREES.unitConvert();
 
   public CoordinateBoundingBox cbb_center(Rectangle rectangle) {
-    Point p00 = rectangle.getLocation();
-    Point p11 = new Point(rectangle.x + rectangle.width - 1, rectangle.y + rectangle.height - 1);
-    TilePixel tp00 = shift(p00.x, p00.y);
-    TilePixel tp11 = shift(p11.x, p11.y);
-    Tensor lon_lat0 = tp00.lon_lat_center();
-    Tensor lon_lat1 = tp11.lon_lat_center();
-    // TODO design so that min max are built directly!
-    return CoordinateBounds.of(Tensors.of(lon_lat0, lon_lat1).maps(TO_DEGREE));
+    Point p00 = new Point(rectangle.x, rectangle.y + rectangle.height - 1);
+    Point p11 = new Point(rectangle.x + rectangle.width - 1, rectangle.y);
+    Tensor min = shift(p00.x, p00.y).lon_lat_center().maps(TO_DEGREE);
+    Tensor max = shift(p11.x, p11.y).lon_lat_center().maps(TO_DEGREE);
+    return CoordinateBoundingBox.of( //
+        Clips.interval(min.Get(0), max.Get(0)), //
+        Clips.interval(min.Get(1), max.Get(1)));
   }
 }

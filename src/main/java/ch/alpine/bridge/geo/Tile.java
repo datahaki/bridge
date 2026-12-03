@@ -8,7 +8,7 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
-import ch.alpine.tensor.opt.nd.CoordinateBounds;
+import ch.alpine.tensor.sca.Clips;
 
 /** the tiles cover latitudes in Clips.absolute ( 85.0511287798066[deg] ) */
 public record Tile(int z, int x, int y) implements Serializable {
@@ -45,9 +45,11 @@ public record Tile(int z, int x, int y) implements Serializable {
 
   /** @return */
   public CoordinateBoundingBox cbb() {
-    return CoordinateBounds.of( //
-        new TilePixel(this, 256, 0, 256).lon_lat(), //
-        new TilePixel(this, 256, 256, 0).lon_lat());
+    Tensor min = new TilePixel(this, 256, 0, 256).lon_lat();
+    Tensor max = new TilePixel(this, 256, 256, 0).lon_lat();
+    return CoordinateBoundingBox.of( //
+        Clips.interval(min.Get(0), max.Get(0)), //
+        Clips.interval(min.Get(1), max.Get(1)));
   }
 
   /** @return quad with lon_lat with ccw */
