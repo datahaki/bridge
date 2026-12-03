@@ -125,7 +125,7 @@ public enum Showcases implements ShowProvider {
   GeoGraphics {
     @Override
     public Show getShow() {
-      Show show = new Show("some map");
+      Show show = new Show("Part of Japan");
       show.add(TileBackgroundPlot.of(TileServers.OpenStreetMap));
       Tensor points = Tensors.matrixDouble(StaticHelper.JAPAN_PART).maps(SI.DEGREES.unitConvert());
       show.add(PolygonPlot.of(points, PlotOption.FILL)).setAlpha(64);

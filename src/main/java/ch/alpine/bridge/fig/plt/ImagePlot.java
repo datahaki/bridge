@@ -22,6 +22,7 @@ import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 
 /** inspired by
  * <a href="https://reference.wolfram.com/language/ref/ArrayPlot.html">ArrayPlot</a> */
+// TODO the zoom behavior is NO GOOD !!!
 public class ImagePlot extends BarLegendPlot implements BackgroundPlotMarker {
   /** @param bufferedImage
    * @param imageResize

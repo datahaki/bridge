@@ -54,7 +54,7 @@ public enum ShowWindow {
     return jFrame;
   }
 
-  private static Container createContainer(List<Show> list) {
+  public static Container createContainer(List<Show> list) {
     JPanel contentPane = new JPanel(new BorderLayout());
     JComponent jComponent = ShowGridComponent.of(list);
     contentPane.add(BorderLayout.CENTER, jComponent);

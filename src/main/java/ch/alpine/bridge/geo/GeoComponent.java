@@ -204,18 +204,21 @@ public class GeoComponent extends JComponent {
         OptionalInt optionalInt = list.stream().map(TickToString::formatValue).mapToInt(fontMetrics::stringWidth).max();
         if (optionalInt.isPresent()) {
           int width = optionalInt.getAsInt() + 5;
-          for (Scalar tick : list) {
-            int x = dimension.width - width;
-            int y = (int) Math.round(showableConfig.axisConfigY().model2pixel(tick));
-            if (gridlines) {
-              graphics.setColor(gridLineColor);
-              graphics.drawLine(0, y, dimension.width, y);
+          for (Scalar tick : list)
+            try {
+              int x = dimension.width - width;
+              int y = (int) Math.round(showableConfig.axisConfigY().model2pixel(tick));
+              if (gridlines) {
+                graphics.setColor(gridLineColor);
+                graphics.drawLine(0, y, dimension.width, y);
+              }
+              graphics.setColor(Color.BLACK);
+              graphics.drawLine(x, y, dimension.width, y);
+              String string = TickToString.formatValue(tick);
+              textContour.draw(string, dimension.width - width, y - 2);
+            } catch (Exception e) {
+              System.err.println("out of range");
             }
-            graphics.setColor(Color.BLACK);
-            graphics.drawLine(x, y, dimension.width, y);
-            String string = TickToString.formatValue(tick);
-            textContour.draw(string, dimension.width - width, y - 2);
-          }
         }
       }
     }

@@ -24,7 +24,7 @@ import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
 import ch.alpine.tensor.sca.pow.Power;
 
-public class ShowComponent extends JComponent implements MouseMotionListener, MouseWheelListener {
+public class ShowComponent extends JComponent {
   public enum Option {
     PAN,
     ZOOM
@@ -32,6 +32,78 @@ public class ShowComponent extends JComponent implements MouseMotionListener, Mo
 
   public final FlagSet<Option> flags_x = FlagSet.allOf(Option.class);
   public final FlagSet<Option> flags_y = FlagSet.allOf(Option.class);
+  private final MouseWheelListener mwl = new MouseWheelListener() {
+    @Override
+    public synchronized void mouseWheelMoved(MouseWheelEvent mouseWheelEvent) {
+      if (Objects.nonNull(showableConfig)) {
+        Optional<Tensor> optional = showableConfig.point2model(mouseWheelEvent.getPoint());
+        if (optional.isPresent()) {
+          Tensor xy = optional.orElseThrow();
+          CoordinateBoundingBox cbb = showableConfig.cbb();
+          // TODO for ArrayShowable the zoom should be limited
+          Scalar factor = Power.of(1.3, mouseWheelEvent.getWheelRotation());
+          if (flags_x.contains(Option.ZOOM)) {
+            Clip xclip = cbb.clip(0);
+            Scalar xofs = xy.Get(0);
+            Scalar lo = xclip.min().subtract(xofs).multiply(factor);
+            Scalar hi = xclip.max().subtract(xofs).multiply(factor);
+            cbb = CoordinateBoundingBox.of( //
+                Clips.interval(xofs.add(lo), xofs.add(hi)), //
+                cbb.clip(1));
+          }
+          if (flags_y.contains(Option.ZOOM)) {
+            Clip yclip = cbb.clip(1);
+            Scalar yofs = xy.Get(1);
+            Scalar lo = yclip.min().subtract(yofs).multiply(factor);
+            Scalar hi = yclip.max().subtract(yofs).multiply(factor);
+            cbb = CoordinateBoundingBox.of( //
+                cbb.clip(0), //
+                Clips.interval(yofs.add(lo), yofs.add(hi)));
+          }
+          show.setCbb(cbb);
+          repaint();
+        }
+      }
+    }
+  };
+  private final MouseMotionListener mml = new MouseMotionListener() {
+    @Override
+    public void mouseMoved(MouseEvent e) {
+      // ---
+    }
+
+    @Override
+    public synchronized void mouseDragged(MouseEvent mouseEvent) {
+      if (Objects.nonNull(pressed)) {
+        if (Objects.nonNull(showableConfig)) {
+          CoordinateBoundingBox cbb = showableConfig.cbb();
+          if (Objects.nonNull(cbb)) {
+            Point point = mouseEvent.getPoint();
+            // ---
+            if (flags_x.contains(Option.PAN)) {
+              Scalar shift = showableConfig.axisConfigX().shift(pressed.x, point.x);
+              Clip xRange = cbb.clip(0);
+              cbb = CoordinateBoundingBox.of( //
+                  Clips.operator(shift::add).apply(xRange), //
+                  cbb.clip(1));
+            }
+            if (flags_y.contains(Option.PAN)) {
+              Scalar shift = showableConfig.axisConfigY().shift(pressed.y, point.y);
+              Clip yRange = cbb.clip(1);
+              cbb = CoordinateBoundingBox.of( //
+                  cbb.clip(0), //
+                  Clips.operator(shift::add).apply(yRange));
+            }
+            pressed = point;
+            // ---
+            show.setCbb(cbb);
+            repaint();
+          }
+        }
+      } else
+        System.err.println("should not happen");
+    }
+  };
   private Show show;
   private ShowableConfig showableConfig;
   private Point pressed = null;
@@ -59,8 +131,8 @@ public class ShowComponent extends JComponent implements MouseMotionListener, Mo
         pressed = null;
       }
     });
-    addMouseMotionListener(this);
-    addMouseWheelListener(this);
+    addMouseMotionListener(mml);
+    addMouseWheelListener(mwl);
   }
 
   /** @param show may be null */
@@ -82,75 +154,5 @@ public class ShowComponent extends JComponent implements MouseMotionListener, Mo
     // TODO consider font when computing rectangle
     if (Objects.nonNull(show))
       showableConfig = show.render_autoIndent(graphics, new Rectangle(new Point(), dimension));
-  }
-
-  @Override
-  public synchronized void mouseWheelMoved(MouseWheelEvent mouseWheelEvent) {
-    if (Objects.nonNull(showableConfig)) {
-      Optional<Tensor> optional = showableConfig.point2model(mouseWheelEvent.getPoint());
-      if (optional.isPresent()) {
-        Tensor xy = optional.orElseThrow();
-        CoordinateBoundingBox cbb = showableConfig.cbb();
-        // TODO for ArrayShowable the zoom should be limited
-        Scalar factor = Power.of(1.3, mouseWheelEvent.getWheelRotation());
-        if (flags_x.contains(Option.ZOOM)) {
-          Clip xclip = cbb.clip(0);
-          Scalar xofs = xy.Get(0);
-          Scalar lo = xclip.min().subtract(xofs).multiply(factor);
-          Scalar hi = xclip.max().subtract(xofs).multiply(factor);
-          cbb = CoordinateBoundingBox.of( //
-              Clips.interval(xofs.add(lo), xofs.add(hi)), //
-              cbb.clip(1));
-        }
-        if (flags_y.contains(Option.ZOOM)) {
-          Clip yclip = cbb.clip(1);
-          Scalar yofs = xy.Get(1);
-          Scalar lo = yclip.min().subtract(yofs).multiply(factor);
-          Scalar hi = yclip.max().subtract(yofs).multiply(factor);
-          cbb = CoordinateBoundingBox.of( //
-              cbb.clip(0), //
-              Clips.interval(yofs.add(lo), yofs.add(hi)));
-        }
-        show.setCbb(cbb);
-        repaint();
-      }
-    }
-  }
-
-  @Override
-  public void mouseMoved(MouseEvent e) {
-    // ---
-  }
-
-  @Override
-  public synchronized void mouseDragged(MouseEvent mouseEvent) {
-    if (Objects.nonNull(pressed)) {
-      if (Objects.nonNull(showableConfig)) {
-        CoordinateBoundingBox cbb = showableConfig.cbb();
-        if (Objects.nonNull(cbb)) {
-          Point point = mouseEvent.getPoint();
-          // ---
-          if (flags_x.contains(Option.PAN)) {
-            Scalar shift = showableConfig.axisConfigX().shift(pressed.x, point.x);
-            Clip xRange = cbb.clip(0);
-            cbb = CoordinateBoundingBox.of( //
-                Clips.operator(shift::add).apply(xRange), //
-                cbb.clip(1));
-          }
-          if (flags_y.contains(Option.PAN)) {
-            Scalar shift = showableConfig.axisConfigY().shift(pressed.y, point.y);
-            Clip yRange = cbb.clip(1);
-            cbb = CoordinateBoundingBox.of( //
-                cbb.clip(0), //
-                Clips.operator(shift::add).apply(yRange));
-          }
-          pressed = point;
-          // ---
-          show.setCbb(cbb);
-          repaint();
-        }
-      }
-    } else
-      System.err.println("should not happen");
   }
 }
