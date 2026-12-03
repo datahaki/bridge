@@ -265,6 +265,8 @@ public class GeoComponent extends JComponent {
       graphics.drawLine(center.x - r, center.y, center.x + r, center.y);
       graphics.drawLine(center.x, center.y - r, center.x, center.y + r);
       textContour.draw("z=" + tilePixel.fractionalResolution(), 2, 20);
+      textContour.draw("" + showableConfig.cbb().clip(0), 2, 20 + 16);
+      textContour.draw("" + showableConfig.cbb().clip(1), 2, 20 + 16 + 16);
     }
     renderMore(graphics, showableConfig);
   }
