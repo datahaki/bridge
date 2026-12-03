@@ -1,21 +1,17 @@
 // code by jph
-package ch.alpine.bridge.fig.plt;
+package ch.alpine.bridge.fig;
 
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 import java.util.Optional;
 
-import ch.alpine.bridge.fig.BackgroundPlotMarker;
-import ch.alpine.bridge.fig.BaseShowable;
-import ch.alpine.bridge.fig.Showable;
-import ch.alpine.bridge.fig.ShowableConfig;
 import ch.alpine.bridge.fig.grd.AxisMap;
 import ch.alpine.bridge.fig.grd.AxisMercator;
 import ch.alpine.bridge.geo.GeoGraphics;
 import ch.alpine.bridge.geo.TileServer;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 
-public class TileBackgroundPlot extends BaseShowable implements BackgroundPlotMarker {
+class TileBackgroundPlot extends BaseShowable implements BackgroundPlotMarker {
   public static Showable of(TileServer tileServer) {
     return new TileBackgroundPlot(tileServer);
   }

@@ -11,8 +11,8 @@ import java.util.stream.IntStream;
 import ch.alpine.bridge.fig.PlotOption;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.Showable;
+import ch.alpine.bridge.fig.Shows;
 import ch.alpine.bridge.fig.grd.AxisMaps;
-import ch.alpine.bridge.fig.grd.AxisMercator;
 import ch.alpine.bridge.fig.grd.AxisOption;
 import ch.alpine.bridge.fig.plt.ArrayPlot;
 import ch.alpine.bridge.fig.plt.ArrowPlot;
@@ -34,12 +34,8 @@ import ch.alpine.bridge.fig.plt.ReliefPlot;
 import ch.alpine.bridge.fig.plt.Spectrogram;
 import ch.alpine.bridge.fig.plt.StringPlot;
 import ch.alpine.bridge.fig.plt.StringPlot.StringItem;
-import ch.alpine.bridge.fig.plt.TileBackgroundPlot;
 import ch.alpine.bridge.fig.plt.TsPlot;
 import ch.alpine.bridge.fig.plt.VectorPlot;
-import ch.alpine.bridge.geo.Tile;
-import ch.alpine.bridge.geo.TilePixel;
-import ch.alpine.bridge.geo.TileServers;
 import ch.alpine.bridge.math.Meshgrid;
 import ch.alpine.bridge.math.SI;
 import ch.alpine.bridge.pro.ShowProvider;
@@ -125,37 +121,29 @@ public enum Showcases implements ShowProvider {
   GeoGraphics {
     @Override
     public Show getShow() {
-      Show show = new Show("Part of Japan");
-      show.add(TileBackgroundPlot.of(TileServers.OpenStreetMap));
+      Show show = Shows.openStreetMap();
+      show.setShowLabel("Part of Japan");
       Tensor points = Tensors.matrixDouble(StaticHelper.JAPAN_PART).maps(SI.DEGREES.unitConvert());
       show.add(PolygonPlot.of(points, PlotOption.FILL)).setAlpha(64);
-      // TODO the lines below are a hack !!!
-      show.showOptions.axisOptionsY.axisMap = new AxisMercator(new TilePixel(new Tile(6, 5, 7), 256, 0, 0));
-      show.showOptions.axisOptionsY.flags.set(AxisOption.INCR, false);
       return show;
     }
   },
   GeoGraphicsLat {
     @Override
     public Show getShow() {
-      Show show = new Show("some map");
-      show.add(TileBackgroundPlot.of(TileServers.OpenStreetMap));
+      Show show = Shows.openStreetMap();
       Tensor points = Tensors.matrixDouble(StaticHelper.OCMPOE).maps(SI.DEGREES.unitConvert());
       show.add(PolygonPlot.of(points, PlotOption.FILL)).setAlpha(64);
-      show.showOptions.axisOptionsY.axisMap = new AxisMercator(new TilePixel(new Tile(6, 5, 7), 256, 0, 0));
-      show.showOptions.axisOptionsY.flags.set(AxisOption.INCR, false);
       return show;
     }
   },
   GeoGraphics19 {
     @Override
     public Show getShow() {
-      Show show = new Show("Library in Aspe");
-      show.add(TileBackgroundPlot.of(TileServers.OpenStreetMap));
+      Show show = Shows.openStreetMap();
+      show.setShowLabel("Library in Aspe");
       Tensor points = Tensors.matrixDouble(StaticHelper.RUBEN_DARIO).maps(SI.DEGREES.unitConvert());
       show.add(PolygonPlot.of(points, PlotOption.FILL)).setAlpha(64);
-      show.showOptions.axisOptionsY.axisMap = new AxisMercator(new TilePixel(new Tile(6, 5, 7), 256, 0, 0));
-      show.showOptions.axisOptionsY.flags.set(AxisOption.INCR, false);
       return show;
     }
   },

@@ -16,7 +16,6 @@ import java.util.Objects;
 import java.util.Optional;
 
 import ch.alpine.bridge.fig.grd.AxisMercator;
-import ch.alpine.bridge.fig.plt.TileBackgroundPlot;
 import ch.alpine.bridge.geo.GeoFit;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
