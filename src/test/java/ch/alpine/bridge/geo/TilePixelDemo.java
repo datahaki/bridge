@@ -13,7 +13,7 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 
 @ReflectionMarker
-class TilePixelCbbDemo implements ManipulateProvider {
+class TilePixelDemo implements ManipulateProvider {
   public Integer z = 5;
   public Integer x = 3;
   public Integer y = 7;
@@ -33,6 +33,6 @@ class TilePixelCbbDemo implements ManipulateProvider {
   }
 
   static void main() {
-    new TilePixelCbbDemo().runStandalone();
+    new TilePixelDemo().runStandalone();
   }
 }

@@ -210,8 +210,8 @@ public class GeoComponent extends JComponent {
       if (axis_x) { // lon along "X - axis"
         Scalar min = suo.apply(tilePixel.shift(-center.x, 0).lon_lat_center().Get(0));
         Scalar max = suo.apply(tilePixel.shift(+center.x, 0).lon_lat_center().Get(0));
-        while (Scalars.lessThan(max, min))
-          max = max.add(Quantity.of(360, "deg"));
+        // while (Scalars.lessThan(max, min))
+        // max = max.add(SI.DEGREES.equipWithUnit(360));
         Clip clip = Clips.interval(min, max);
         if (Scalars.nonZero(clip.length())) {
           List<Scalar> list = TicksDec.DENSE.stream(clip, Rational.of(100, dimension.width)).toList();
@@ -232,8 +232,8 @@ public class GeoComponent extends JComponent {
       if (axis_y) { // lat along "Y - axis"
         Scalar max = suo.apply(tilePixel.shift(0, -center.y).lon_lat_center().Get(1));
         Scalar min = suo.apply(tilePixel.shift(0, +center.y).lon_lat_center().Get(1));
-        while (Scalars.lessThan(max, min))
-          max = max.add(Quantity.of(180, "deg"));
+        // while (Scalars.lessThan(max, min))
+        // max = max.add(Quantity.of(180, "deg"));
         Clip clip = Clips.interval(min, max);
         List<Scalar> list = TicksDec.DENSE.stream(clip, Rational.of(100, dimension.height)).toList();
         // establish longest string, e.g. "47.15"

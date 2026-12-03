@@ -19,7 +19,7 @@ public class SimpleLaram {
 
   @ReflectionMarker
   public static class NestedParam extends BaseParam {
-    public Fuse some = new Fuse(true);
+    public transient Fuse some = new Fuse(true);
     public Scalar scalar = Pi.VALUE;
     public String text = "grolley";
   }

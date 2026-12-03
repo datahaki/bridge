@@ -20,7 +20,7 @@ import ch.alpine.tensor.ext.HomeDirectory;
 class ShowcaseReadme implements ManipulateProvider {
   public Integer width = 480;
   public Integer height = 240;
-  public Fuse export = Fuse.init();
+  public transient Fuse export = Fuse.init();
 
   static void main() {
     new ShowcaseReadme().runStandalone();

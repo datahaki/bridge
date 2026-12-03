@@ -44,7 +44,7 @@ public class SimpleParam extends BaseParam {
 
   @ReflectionMarker
   public static class NestedParam extends BaseParam {
-    public Fuse some = new Fuse(true);
+    public transient Fuse some = new Fuse(true);
     public String text = "grolley";
     @FieldLabel("Again Another")
     public final AnotherParam anotherParam = new AnotherParam();

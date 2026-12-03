@@ -129,8 +129,8 @@ public enum Showcases implements ShowProvider {
       show.add(TileBackgroundPlot.of(TileServers.OpenStreetMap));
       Tensor points = Tensors.matrixDouble(StaticHelper.JAPAN_PART).maps(SI.DEGREES.unitConvert());
       show.add(PolygonPlot.of(points, PlotOption.FILL)).setAlpha(64);
+      // TODO the lines below are a hack !!!
       show.showOptions.axisOptionsY.axisMap = new AxisMercator(new TilePixel(new Tile(6, 5, 7), 256, 0, 0));
-      // units of Y Axis no good
       show.showOptions.axisOptionsY.flags.set(AxisOption.INCR, false);
       return show;
     }
@@ -143,7 +143,6 @@ public enum Showcases implements ShowProvider {
       Tensor points = Tensors.matrixDouble(StaticHelper.OCMPOE).maps(SI.DEGREES.unitConvert());
       show.add(PolygonPlot.of(points, PlotOption.FILL)).setAlpha(64);
       show.showOptions.axisOptionsY.axisMap = new AxisMercator(new TilePixel(new Tile(6, 5, 7), 256, 0, 0));
-      // units of Y Axis no good
       show.showOptions.axisOptionsY.flags.set(AxisOption.INCR, false);
       return show;
     }
@@ -151,12 +150,11 @@ public enum Showcases implements ShowProvider {
   GeoGraphics19 {
     @Override
     public Show getShow() {
-      Show show = new Show("some map");
+      Show show = new Show("Library in Aspe");
       show.add(TileBackgroundPlot.of(TileServers.OpenStreetMap));
       Tensor points = Tensors.matrixDouble(StaticHelper.RUBEN_DARIO).maps(SI.DEGREES.unitConvert());
       show.add(PolygonPlot.of(points, PlotOption.FILL)).setAlpha(64);
       show.showOptions.axisOptionsY.axisMap = new AxisMercator(new TilePixel(new Tile(6, 5, 7), 256, 0, 0));
-      // units of Y Axis no good
       show.showOptions.axisOptionsY.flags.set(AxisOption.INCR, false);
       return show;
     }
