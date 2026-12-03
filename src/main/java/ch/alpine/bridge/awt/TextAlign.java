@@ -1,4 +1,4 @@
-// code by jph
+// code by gemini
 package ch.alpine.bridge.awt;
 
 import java.awt.FontMetrics;
@@ -7,88 +7,54 @@ import java.awt.Graphics2D;
 import java.awt.geom.Point2D;
 
 public enum TextAlign {
-  CENTER {
-    @Override
-    Point2D offset(FontMetrics fontMetrics, String string) {
-      return new Point2D.Double( //
-          -fontMetrics.stringWidth(string) * 0.5, //
-          (fontMetrics.getAscent() - fontMetrics.getDescent()) * 0.5);
-    }
-  },
-  WEST {
-    @Override
-    Point2D offset(FontMetrics fontMetrics, String string) {
-      return new Point2D.Double( //
-          -fontMetrics.stringWidth(string), //
-          (fontMetrics.getAscent() - fontMetrics.getDescent()) * 0.5);
-    }
-  },
-  EAST {
-    @Override
-    Point2D offset(FontMetrics fontMetrics, String string) {
-      return new Point2D.Double(0, (fontMetrics.getAscent() - fontMetrics.getDescent()) * 0.5);
-    }
-  },
-  NORTH {
-    @Override
-    Point2D offset(FontMetrics fontMetrics, String string) {
-      return new Point2D.Double( //
-          -fontMetrics.stringWidth(string) * 0.5, //
-          -fontMetrics.getDescent());
-    }
-  },
-  SOUTH {
-    @Override
-    Point2D offset(FontMetrics fontMetrics, String string) {
-      return new Point2D.Double( //
-          -fontMetrics.stringWidth(string) * 0.5, //
-          fontMetrics.getAscent());
-    }
-  },
-  SW {
-    @Override
-    Point2D offset(FontMetrics fontMetrics, String string) {
-      return new Point2D.Double( //
-          -fontMetrics.stringWidth(string), //
-          fontMetrics.getAscent());
-    }
-  },
-  SE {
-    @Override
-    Point2D offset(FontMetrics fontMetrics, String string) {
-      return new Point2D.Double(0, fontMetrics.getAscent());
-    }
-  },
-  NW {
-    @Override
-    Point2D offset(FontMetrics fontMetrics, String string) {
-      return new Point2D.Double( //
-          -fontMetrics.stringWidth(string), //
-          -fontMetrics.getDescent());
-    }
-  },
-  NE {
-    @Override
-    Point2D offset(FontMetrics fontMetrics, String string) {
-      return new Point2D.Double(0, -fontMetrics.getDescent());
-    }
-  };
+  CENTER(0.5, 0),
+  WEST(1.0, 0),
+  EAST(0.0, 0),
+  NORTH(0.5, -1),
+  SOUTH(0.5, 1),
+  SW(1.0, 1),
+  SE(0.0, 1),
+  NW(1.0, -1),
+  NE(0.0, -1);
 
-  abstract Point2D offset(FontMetrics fontMetrics, String string);
+  private final double xFactor;
+  private final int vDir;
+
+  TextAlign(double xFactor, int vDir) {
+    this.xFactor = xFactor;
+    this.vDir = vDir;
+  }
+
+  private double dx(FontMetrics fontMetrics, String string) {
+    return -fontMetrics.stringWidth(string) * xFactor;
+  }
+
+  private double dy(FontMetrics fontMetrics) {
+    return switch (vDir) {
+    case -1 -> -fontMetrics.getDescent();
+    case 1 -> fontMetrics.getAscent();
+    default -> (fontMetrics.getAscent() - fontMetrics.getDescent()) * 0.5;
+    };
+  }
+
+  Point2D offset(FontMetrics fontMetrics, String string) {
+    return new Point2D.Double(dx(fontMetrics, string), dy(fontMetrics));
+  }
 
   public Point2D point(Graphics graphics, String string, Point2D point2d) {
     return point(graphics.getFontMetrics(), string, point2d);
   }
 
   public Point2D point(FontMetrics fontMetrics, String string, Point2D point2d) {
-    Point2D offset = offset(fontMetrics, string);
     return new Point2D.Double( //
-        point2d.getX() + offset.getX(), //
-        point2d.getY() + offset.getY());
+        point2d.getX() + dx(fontMetrics, string), //
+        point2d.getY() + dy(fontMetrics));
   }
 
   public void draw(Graphics graphics, String string, Point2D point2d) {
-    Point2D point = point(graphics, string, point2d);
-    ((Graphics2D) graphics).drawString(string, (float) point.getX(), (float) point.getY());
+    FontMetrics fontMetrics = graphics.getFontMetrics();
+    double x = point2d.getX() + dx(fontMetrics, string);
+    double y = point2d.getY() + dy(fontMetrics);
+    ((Graphics2D) graphics).drawString(string, (float) x, (float) y);
   }
 }

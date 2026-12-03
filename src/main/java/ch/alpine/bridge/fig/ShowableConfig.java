@@ -14,8 +14,8 @@ import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 
 /** Careful: rectangle width and height have to be greater than 1
  * 
- * @param rectangle
- * @param cbb
+ * @param rectangle for plotting data, axes and other decorations are outside of rectangle
+ * @param cbb intervals for x values and y values
  * @param axisConfigX
  * @param axisConfigY */
 public record ShowableConfig( //
