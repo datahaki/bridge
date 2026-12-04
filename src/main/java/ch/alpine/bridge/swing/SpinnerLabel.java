@@ -165,7 +165,7 @@ public abstract class SpinnerLabel<T> extends JTextField {
         }
       }
     };
-    new LazyMouse(lazyMouseListener).addListenersTo(this);
+    new LazyMouse(lazyMouseListener).attachTo(this);
     addKeyListener(new KeyAdapter() {
       @Override
       public void keyPressed(KeyEvent keyEvent) {
