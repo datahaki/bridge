@@ -2,17 +2,12 @@
 package ch.alpine.bridge.geo;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-
-import java.awt.Rectangle;
 
 import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.RepetitionInfo;
-import org.junit.jupiter.api.Test;
 
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.mat.Tolerance;
-import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.sca.Chop;
 
 class TileFilesTest {
@@ -55,21 +50,5 @@ class TileFilesTest {
     assertEquals(l_centrSE, l_centrNW.negate());
     TilePixel.LAT_DOMAIN.requireInside(l_centrNW.Get(1));
     TilePixel.LAT_DOMAIN.requireInside(l_centrSE.Get(1));
-  }
-
-  @Test
-  void testCbb_Center() {
-    TilePixel tilePixel = new TilePixel(new Tile(0, 0, 0), 256, 0, 0);
-    CoordinateBoundingBox cbb = tilePixel.cbb_center(new Rectangle(0, 0, 256, 256));
-    assertEquals(cbb.clip(0).min(), cbb.clip(0).max().negate());
-    assertEquals(cbb.clip(1).min(), cbb.clip(1).max().negate());
-  }
-
-  @Test
-  void testCbb_Center1() {
-    TilePixel tilePixel = new TilePixel(new Tile(5, 3, 4), 256, 5, 6);
-    CoordinateBoundingBox cbb = tilePixel.cbb_center(new Rectangle(3, 8, 1, 1));
-    assertFalse(cbb.clip(0).isNonDegenerate());
-    assertFalse(cbb.clip(1).isNonDegenerate());
   }
 }

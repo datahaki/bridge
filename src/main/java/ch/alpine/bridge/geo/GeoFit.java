@@ -64,8 +64,8 @@ public record GeoFit(CoordinateBoundingBox cbb, TilePixel tilePixel) {
       return Optional.empty();
     double spanX = (bestSpanX256 * bestWid) / 256.0;
     double spanY = (bestSpanY256 * bestWid) / 256.0;
-    long marginX = Math.round(Math.fma(-spanX, 1.0, rectangle.width) * 0.5);
-    long marginY = Math.round(Math.fma(-spanY, 1.0, rectangle.height) * 0.5);
+    long marginX = Math.round((rectangle.width - spanX) * 0.5);
+    long marginY = Math.round((rectangle.height - spanY) * 0.5);
     Optional<TilePixel> optional = TilePixel.from(bestZ, bestWid, minLon, maxLat) //
         .map(nw -> nw.shift(-marginX, -marginY));
     if (optional.isPresent()) {

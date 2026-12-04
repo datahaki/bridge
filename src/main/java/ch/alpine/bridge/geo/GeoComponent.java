@@ -186,7 +186,7 @@ public class GeoComponent extends JComponent {
     AxisMercator axisMercator = new AxisMercator(origin);
     showOptions.axisOptionsY.axisMap = axisMercator;
     showOptions.axisOptionsY.flags.set(AxisOption.INCR, false);
-    return showOptions.config(rectangle, origin.cbb_center(rectangle));
+    return showOptions.config(rectangle, StaticHelper.cbb_center(origin, rectangle));
   }
 
   @Override

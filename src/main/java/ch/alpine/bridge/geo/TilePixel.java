@@ -2,18 +2,15 @@
 package ch.alpine.bridge.geo;
 
 import java.awt.Point;
-import java.awt.Rectangle;
 import java.io.Serializable;
 import java.util.Optional;
 
 import ch.alpine.bridge.math.IntQuotientRemainder;
-import ch.alpine.bridge.math.SI;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.num.Pi;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
@@ -189,17 +186,5 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
 
   public Scalar fractionalResolution() {
     return RealScalar.of(tile.z()).add(Rational.of(wid - 256, 256));
-  }
-
-  private static final ScalarUnaryOperator TO_DEGREE = SI.DEGREES.unitConvert();
-
-  public CoordinateBoundingBox cbb_center(Rectangle rectangle) {
-    Point p00 = new Point(rectangle.x, rectangle.y + rectangle.height - 1);
-    Point p11 = new Point(rectangle.x + rectangle.width - 1, rectangle.y);
-    Tensor min = shift(p00.x, p00.y).lon_lat_center().maps(TO_DEGREE);
-    Tensor max = shift(p11.x, p11.y).lon_lat_center().maps(TO_DEGREE);
-    return CoordinateBoundingBox.of( //
-        Clips.interval(min.Get(0), max.Get(0)), //
-        Clips.interval(min.Get(1), max.Get(1)));
   }
 }
