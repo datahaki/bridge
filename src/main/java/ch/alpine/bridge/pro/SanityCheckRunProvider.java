@@ -5,12 +5,8 @@ import java.awt.Container;
 import java.awt.Window;
 import java.util.function.Consumer;
 
-import javax.swing.JComponent;
-
 import ch.alpine.bridge.awt.OffscreenRender;
 import ch.alpine.bridge.cgr.InstanceRecord;
-import ch.alpine.bridge.fig.Show;
-import ch.alpine.bridge.fig.ShowGridComponent;
 import ch.alpine.bridge.io.AnsiStyle;
 import ch.alpine.bridge.io.GitHubCI;
 import ch.alpine.tensor.qty.Timing;
@@ -28,7 +24,6 @@ public class SanityCheckRunProvider implements Consumer<InstanceRecord<RunProvid
     switch (runProvider) {
     case WindowProvider windowProvider -> check(windowProvider);
     case ManipulateProvider manipulateProvider -> check(manipulateProvider);
-    case ShowProvider showProvider -> check(showProvider);
     case VoidProvider voidProvider -> check(voidProvider);
     }
     GitHubCI.INFO.println("Time elapsed: " + timing.seconds().maps(Round._3));
@@ -48,14 +43,6 @@ public class SanityCheckRunProvider implements Consumer<InstanceRecord<RunProvid
     Container container = manipulateProvider.getContainer();
     container.setSize(SIZE, SIZE);
     OffscreenRender.of(container);
-  }
-
-  /** @param showProvider */
-  protected void check(ShowProvider showProvider) {
-    Show show = showProvider.getShow();
-    JComponent jComponent = ShowGridComponent.of(show);
-    jComponent.setSize(SIZE, SIZE);
-    OffscreenRender.of(jComponent);
   }
 
   /** @param voidProvider */

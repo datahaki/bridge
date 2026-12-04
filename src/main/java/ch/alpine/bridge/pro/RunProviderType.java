@@ -5,7 +5,6 @@ import java.util.Objects;
 
 enum RunProviderType {
   VOID(VoidProvider.class),
-  SHOW(ShowProvider.class),
   MANIPULATE(ManipulateProvider.class),
   WINDOW(WindowProvider.class);
 

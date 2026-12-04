@@ -38,7 +38,6 @@ import ch.alpine.bridge.fig.plt.TsPlot;
 import ch.alpine.bridge.fig.plt.VectorPlot;
 import ch.alpine.bridge.math.Meshgrid;
 import ch.alpine.bridge.math.SI;
-import ch.alpine.bridge.pro.ShowProvider;
 import ch.alpine.tensor.Complex;
 import ch.alpine.tensor.DoubleScalar;
 import ch.alpine.tensor.Rational;
@@ -117,7 +116,7 @@ import ch.alpine.tensor.tmp.ResamplingMethod;
 import ch.alpine.tensor.tmp.TimeSeries;
 import ch.alpine.tensor.tmp.TimeSeriesIntegrate;
 
-public enum Showcases implements ShowProvider {
+public enum Showcases {
   GeoGraphics {
     @Override
     public Show getShow() {
@@ -824,5 +823,7 @@ public enum Showcases implements ShowProvider {
       show.add(densityPlot);
       return show;
     }
-  },;
+  };
+
+  public abstract Show getShow();
 }

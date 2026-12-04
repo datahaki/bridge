@@ -25,7 +25,7 @@ public record AxisMercator(TilePixel origin) implements AxisMap, Serializable {
   public Scalar range2model(Scalar range) {
     // TODO possibly check that range is integer
     int pixel = range.number().intValue();
-    return SI.DEGREES.unitConvert(origin.shift(0, pixel).lat_center());
+    return SI.DEGREES.unitConvert(origin.shiftClip(0, pixel).lat_center());
   }
 
   @Override

@@ -4,7 +4,6 @@ package ch.alpine.bridge.geo;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics;
-import java.awt.Rectangle;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
@@ -12,16 +11,17 @@ import java.util.Set;
 
 public enum GeoGraphics {
   ;
-  public static void draw(Graphics graphics, TileServer tileServer, Rectangle rectangle, TilePixel origin) {
+  // public static final ThreadLocal<Boolean> DEBUG = ThreadLocal.withInitial(() -> false);
+  public static void draw(Graphics graphics, TileServer tileServer, Dimension dimension, TilePixel origin) {
     MapImagesCache mapImagesCache = tileServer.cache();
     int wid = origin.wid();
-    Dimension dimension = rectangle.getSize();
+    // Dimension dimension = rectangle.getSize();
     // check if all available
     Set<Tile> background = new HashSet<>();
     if (0 < origin.tile().z()) // queue missing parents of tiles
       for (int pix = -origin.pix(); pix < dimension.width; pix += wid)
         for (int piy = -origin.piy(); piy < dimension.height; piy += wid) {
-          TilePixel shift = origin.shift(pix, piy);
+          TilePixel shift = origin.shiftCyclic(pix, piy);
           // getTile(...) buffers the image in cache for fast retrieval
           TileImage tileImage = mapImagesCache.getTile(shift.tile());
           if (Objects.isNull(tileImage))
@@ -34,7 +34,7 @@ public enum GeoGraphics {
         // IO.println(coarse.pix());
         for (int ix = -coarse.pix(); ix < dimension.width / 2; ix += wid)
           for (int iy = -coarse.piy(); iy < dimension.height / 2; iy += wid) {
-            TilePixel shift = coarse.shift(ix, iy);
+            TilePixel shift = coarse.shiftCyclic(ix, iy);
             Tile tile = shift.tile();
             if (background.contains(tile)) {
               TileImage tileImage = mapImagesCache.getTile(tile);
@@ -49,17 +49,21 @@ public enum GeoGraphics {
     // draw tiles of resolution
     for (int pix = -origin.pix(); pix < dimension.width; pix += wid)
       for (int piy = -origin.piy(); piy < dimension.height; piy += wid) {
-        Tile tile = origin.shift(pix, piy).tile();
+        Tile tile = origin.shiftCyclic(pix, piy).tile();
         TileImage tileImage = mapImagesCache.getTile(tile);
         if (Objects.nonNull(tileImage)) {
           graphics.drawImage(tileImage.bufferedImage(), pix, piy, wid, wid, null);
           // if (pngSize)
           // textContour.draw(tile + " " + tileImage.length(), pix, piy);
         }
+        // if (DEBUG.get()) {
+        // graphics.setColor(Color.RED);
+        // graphics.drawRect(pix, piy, wid - 1, wid - 1);
+        // }
       }
     if (!background.isEmpty()) {
       graphics.setColor(new Color(255, 0, 0, 128 + 64));
-      graphics.drawRect(rectangle.x + 1, rectangle.y + 1, dimension.width - 3, dimension.height - 3);
+      graphics.drawRect(1, 1, dimension.width - 3, dimension.height - 3);
     }
   }
 }

@@ -26,7 +26,7 @@ class TileBackgroundPlot extends BaseShowable implements BackgroundPlotMarker {
   public void render(ShowableConfig showableConfig, Graphics2D graphics) {
     AxisMap axisMap = showableConfig.axisConfigY().axisMap();
     if (axisMap instanceof AxisMercator axisMercator)
-      GeoGraphics.draw(graphics, tileServer, showableConfig.rectangle(), axisMercator.origin());
+      GeoGraphics.draw(graphics, tileServer, showableConfig.rectangle().getSize(), axisMercator.origin());
   }
 
   @Override

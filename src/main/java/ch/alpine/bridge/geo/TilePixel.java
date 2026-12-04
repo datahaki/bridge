@@ -6,6 +6,7 @@ import java.io.Serializable;
 import java.util.Optional;
 
 import ch.alpine.bridge.math.IntQuotientRemainder;
+import ch.alpine.bridge.util.Fuse;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -118,11 +119,29 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
   /** @param dx pixel level
    * @param dy pixel level
    * @return */
-  public TilePixel shift(long dx, long dy) {
+  public TilePixel shiftCyclic(long dx, long dy) {
     int z = tile.z();
-    long base = (1 << z) * wid;
-    long nx = Math.floorMod(absX() + dx, base);
-    long ny = Math.floorMod(absY() + dy, base);
+    long mod = (1 << z) * wid;
+    long nx = Math.floorMod(absX() + dx, mod);
+    long ny = Math.floorMod(absY() + dy, mod);
+    return of(z, wid, nx, ny);
+  }
+
+  private static final Fuse FUSE = new Fuse(true);
+
+  public TilePixel shiftClip(long dx, long dy) {
+    int z = tile.z();
+    long max = (1 << z) * wid - 1;
+    long nx = Math.clamp(absX() + dx, 0, max);
+    long ny = Math.clamp(absY() + dy, 0, max);
+    long ex = absX() + dx - nx;
+    long ey = absY() + dy - ny;
+    if (ex != 0 || ey != 0)
+      if (FUSE.getAndClear()) {
+        IO.println(this);
+        IO.println(ex + " " + ey);
+        new RuntimeException().printStackTrace();
+      }
     return of(z, wid, nx, ny);
   }
 

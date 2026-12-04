@@ -20,7 +20,8 @@ public class MapImagesCache {
   private final Path root;
   private final MapUri mapUri;
   /** some bounded set of available images to prevent
-   * re-reading from hard drive */
+   * re-reading from hard drive
+   * 768 is sufficient */
   private final LruCache<Tile, TileImage> lruCache = new LruCache<>(256 * 3);
   /** queue for thread to download */
   private final Set<Tile> set = new LinkedHashSet<>();
@@ -88,6 +89,7 @@ public class MapImagesCache {
       TileImage tileImage = readFile(tile);
       if (Objects.nonNull(tileImage)) {
         lruCache.put(tile, tileImage);
+        // IO.println("load " + lruCache.size() + " " + System.nanoTime());
         return tileImage;
       }
     }

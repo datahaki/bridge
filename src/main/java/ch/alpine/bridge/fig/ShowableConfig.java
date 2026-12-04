@@ -1,6 +1,7 @@
 // code by jph
 package ch.alpine.bridge.fig;
 
+import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.geom.Point2D;
@@ -8,6 +9,10 @@ import java.util.Objects;
 import java.util.Optional;
 
 import ch.alpine.bridge.fig.grd.AxisConfig;
+import ch.alpine.bridge.fig.grd.AxisMercator;
+import ch.alpine.bridge.fig.grd.AxisOption;
+import ch.alpine.bridge.geo.TilePixel;
+import ch.alpine.bridge.geo.TilePixels;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
@@ -22,10 +27,21 @@ public record ShowableConfig( //
     Rectangle rectangle, //
     CoordinateBoundingBox cbb, //
     AxisConfig axisConfigX, //
-    AxisConfig axisConfigY //
-) {
+    AxisConfig axisConfigY) {
   public static ShowableConfig empty(Rectangle rectangle) {
     return new ShowableConfig(rectangle, null, null, null);
+  }
+
+  /** @param origin with respect to (0,0)
+   * @param dimension
+   * @return instance with respect to rectangle = ((0,0), dimension) */
+  public static ShowableConfig create(TilePixel origin, Dimension dimension) {
+    ShowOptions showOptions = new ShowOptions();
+    AxisMercator axisMercator = new AxisMercator(origin);
+    showOptions.axisOptionsY.axisMap = axisMercator;
+    showOptions.axisOptionsY.flags.set(AxisOption.INCR, false);
+    CoordinateBoundingBox cbb = TilePixels.cbb_center(origin, dimension);
+    return showOptions.config(new Rectangle(new Point(0, 0), dimension), cbb);
   }
 
   public Point2D model2point(Tensor vector) {

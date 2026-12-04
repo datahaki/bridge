@@ -5,9 +5,7 @@ import java.awt.Rectangle;
 import java.util.Optional;
 
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
-import ch.alpine.tensor.opt.nd.CoordinateBounds;
 import ch.alpine.tensor.sca.Clip;
 
 public record GeoFit(CoordinateBoundingBox cbb, TilePixel tilePixel) {
@@ -24,12 +22,12 @@ public record GeoFit(CoordinateBoundingBox cbb, TilePixel tilePixel) {
    * @param cbb geographic bounding box ({@code clip(0)} = longitude, {@code clip(1)} = latitude)
    * @return viewport top-left {@link TilePixel}, or empty if outside {@link TilePixel#LAT_DOMAIN} */
   public static Optional<GeoFit> fitBoundingBox(Rectangle rectangle, CoordinateBoundingBox cbb) {
-    Clip lonClip = cbb.clip(0);
-    Clip latClip = cbb.clip(1);
-    Scalar minLon = lonClip.min();
-    Scalar maxLon = lonClip.max();
-    Scalar minLat = latClip.min();
-    Scalar maxLat = latClip.max();
+    final Clip lonClip = cbb.clip(0);
+    final Clip latClip = cbb.clip(1);
+    final Scalar minLon = lonClip.min();
+    final Scalar maxLon = lonClip.max();
+    final Scalar minLat = latClip.min();
+    final Scalar maxLat = latClip.max();
     int bestZ = 0;
     int bestWid = 256;
     long bestSpanX256 = 0L;
@@ -60,21 +58,14 @@ public record GeoFit(CoordinateBoundingBox cbb, TilePixel tilePixel) {
       bestSpanY256 = spanY256;
       found = true;
     }
-    if (!found)
-      return Optional.empty();
-    double spanX = (bestSpanX256 * bestWid) / 256.0;
-    double spanY = (bestSpanY256 * bestWid) / 256.0;
-    long marginX = Math.round((rectangle.width - spanX) * 0.5);
-    long marginY = Math.round((rectangle.height - spanY) * 0.5);
-    Optional<TilePixel> optional = TilePixel.from(bestZ, bestWid, minLon, maxLat) //
-        .map(nw -> nw.shift(-marginX, -marginY));
-    if (optional.isPresent()) {
-      TilePixel nw = optional.orElseThrow();
-      TilePixel se = nw.shift(rectangle.width - 1, rectangle.height - 1);
-      // TODO explicit min max
-      // TODO check other direction
-      cbb = CoordinateBounds.of(Unprotect.byRef(nw.lon_lat_center(), se.lon_lat_center()));
-      return Optional.of(new GeoFit(cbb, nw));
+    if (found) {
+      double spanX = (bestSpanX256 * bestWid) / 256.0;
+      double spanY = (bestSpanY256 * bestWid) / 256.0;
+      long marginX = Math.round((rectangle.width - spanX) * 0.5);
+      long marginY = Math.round((rectangle.height - spanY) * 0.5);
+      return TilePixel.from(bestZ, bestWid, minLon, maxLat) //
+          .map(nw -> nw.shiftClip(-marginX, -marginY)) //
+          .map(nw -> new GeoFit(TilePixels.cbb_center(nw.shiftClip(-rectangle.x, -rectangle.y), rectangle), nw));
     }
     return Optional.empty();
   }

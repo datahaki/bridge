@@ -3,7 +3,8 @@ package ch.alpine.bridge.demo.fig;
 
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.plt.Plot;
-import ch.alpine.bridge.pro.ShowProvider;
+import ch.alpine.bridge.pro.ShowManipulate;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.DoubleScalar;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -11,7 +12,8 @@ import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.sca.Clips;
 import ch.alpine.tensor.sca.tri.Sin;
 
-class BrokenSUO implements ScalarUnaryOperator, ShowProvider {
+@ReflectionMarker
+class BrokenSUO extends ShowManipulate implements ScalarUnaryOperator {
   @Override
   public Scalar apply(Scalar t) {
     // if (Clips.interval(1, 1.1).isInside(t))

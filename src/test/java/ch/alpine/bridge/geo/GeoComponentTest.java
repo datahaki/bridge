@@ -42,7 +42,7 @@ class GeoComponentTest implements ManipulateProvider {
   @Test
   void testShiftAndEnforceBoundsDirectly() {
     GeoComponent component = createComponent(400, 300, new TilePixel(new Tile(2, 2, 2), 256, 0, 0));
-    component.setTilePixel(component.getTilePixel().shift(-2000, -2000));
+    component.setTilePixel(component.getTilePixel().shiftCyclic(-2000, -2000));
     TilePixel clamped = component.getTilePixel();
     long gx = (long) clamped.tile().x() * clamped.wid() + clamped.pix();
     long gy = (long) clamped.tile().y() * clamped.wid() + clamped.piy();
