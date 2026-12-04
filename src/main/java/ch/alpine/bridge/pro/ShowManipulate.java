@@ -5,7 +5,9 @@ import java.awt.Container;
 
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.ShowComponent;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 
+@ReflectionMarker
 public abstract class ShowManipulate implements ManipulateProvider {
   private final ShowComponent showComponent = new ShowComponent();
 

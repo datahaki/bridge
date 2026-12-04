@@ -1,6 +1,7 @@
 // code by jph
 package ch.alpine.bridge.pro;
 
+import java.awt.Container;
 import java.awt.FlowLayout;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -14,7 +15,6 @@ import java.util.List;
 
 import javax.imageio.ImageIO;
 import javax.swing.JButton;
-import javax.swing.JComponent;
 import javax.swing.JToolBar;
 
 import ch.alpine.bridge.awt.OffscreenRender;
@@ -36,15 +36,15 @@ enum StaticHelper {
     return list;
   }
 
-  /** @param jComponent
+  /** @param container
    * @return toolbar with buttons for "copy" and "export" */
-  public static JToolBar createToolbar(JComponent jComponent) {
+  public static JToolBar createToolbar(Container container) {
     JToolBar jToolBar = new JToolBar();
     jToolBar.setLayout(new FlowLayout(FlowLayout.LEFT));
     jToolBar.setFloatable(false);
     {
       JButton jButton = new JButton("copy");
-      jButton.addActionListener(_ -> ImageClipboard.copy(OffscreenRender.of(jComponent)));
+      jButton.addActionListener(_ -> ImageClipboard.copy(OffscreenRender.of(container)));
       jToolBar.add(jButton);
     }
     final String titleClass;
@@ -74,7 +74,7 @@ enum StaticHelper {
         String title = FriendlyFormat.sanitize(titleClass + "_" + dateTime);
         Path path = folder.resolve(title + ".png");
         try (OutputStream outputStream = Files.newOutputStream(path)) {
-          ImageIO.write(OffscreenRender.of(jComponent), "png", outputStream);
+          ImageIO.write(OffscreenRender.of(container), "png", outputStream);
         } catch (Exception exception) {
           exception.printStackTrace();
         }

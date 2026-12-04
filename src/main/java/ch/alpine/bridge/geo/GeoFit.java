@@ -70,7 +70,9 @@ public record GeoFit(CoordinateBoundingBox cbb, TilePixel tilePixel) {
         .map(nw -> nw.shift(-marginX, -marginY));
     if (optional.isPresent()) {
       TilePixel nw = optional.orElseThrow();
-      TilePixel se = nw.shift(rectangle.width, rectangle.height);
+      TilePixel se = nw.shift(rectangle.width - 1, rectangle.height - 1);
+      // TODO explicit min max
+      // TODO check other direction
       cbb = CoordinateBounds.of(Unprotect.byRef(nw.lon_lat_center(), se.lon_lat_center()));
       return Optional.of(new GeoFit(cbb, nw));
     }

@@ -107,13 +107,13 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
   }
 
   /** @return */
-  public long _2_absX_1() {
+  long _2_absX_1() {
     long absX = absX();
     return absX + absX + 1;
   }
 
   /** @return */
-  public long _2_absY_1() {
+  long _2_absY_1() {
     long absY = absY();
     return absY + absY + 1;
   }
