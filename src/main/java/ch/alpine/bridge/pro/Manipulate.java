@@ -39,7 +39,11 @@ public class Manipulate {
       editor.add(BorderLayout.CENTER, panelFieldsEditor.createJScrollPane());
       jSplitPane.setLeftComponent(editor);
       panelFieldsEditor.addUniversalListener(() -> receive(function.get()));
+      // panelFieldsEditor.updateJComponents();
     }
+    jSplitPane.setDividerSize(16);
+    // jSplitPane.setLastDividerLocation(500);
+    // jSplitPane.setDividerLocation(500);
     jFrame.setContentPane(jSplitPane);
     jFrame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
   }

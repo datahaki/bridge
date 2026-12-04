@@ -3,7 +3,6 @@ package ch.alpine.bridge.pro;
 
 import java.awt.Container;
 
-import javax.swing.JFrame;
 import javax.swing.JLabel;
 
 import org.junit.jupiter.api.Test;
@@ -19,7 +18,6 @@ class ManipulateProviderTest implements ManipulateProvider {
 
   @Test
   void test() {
-    JFrame jFrame = new ManipulateProviderTest().runStandalone();
-    jFrame.setVisible(false);
+    new ManipulateProviderTest().runStandalone();
   }
 }

@@ -15,7 +15,6 @@ class WindowProviderTest implements WindowProvider {
 
   @Test
   void test() {
-    Window window = new WindowProviderTest().runStandalone();
-    window.setVisible(false);
+    new WindowProviderTest().runStandalone();
   }
 }
