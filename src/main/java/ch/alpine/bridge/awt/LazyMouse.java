@@ -5,51 +5,52 @@ import java.awt.Component;
 import java.awt.Point;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.Objects;
 
 public class LazyMouse extends MouseAdapter {
   public static final float TOLERANCE_DEFAULT = 3f;
-  private Point pressedScreen = new Point();
-  private boolean withinTolerance;
+  // ---
+  private final LazyMouseListener lazyMouseListener;
+  // ---
   private float tolerance = TOLERANCE_DEFAULT;
-  private final LazyMouseListener listener;
+  private Point pressedScreen = new Point();
+  private boolean withinTolerance = false;
 
-  public LazyMouse(LazyMouseListener listener) {
-    this.listener = listener;
+  public LazyMouse(LazyMouseListener lazyMouseListener) {
+    this.lazyMouseListener = Objects.requireNonNull(lazyMouseListener);
   }
 
   public void setTolerance(float tolerance) {
-    if (tolerance < 0f) {
+    if (tolerance < 0f)
       throw new IllegalArgumentException("tolerance is negative");
-    }
     this.tolerance = tolerance;
   }
 
   @Override
-  public void mousePressed(MouseEvent e) {
-    pressedScreen = e.getLocationOnScreen();
+  public void mousePressed(MouseEvent mouseEvent) {
+    pressedScreen = mouseEvent.getLocationOnScreen();
     withinTolerance = true;
   }
 
   @Override
-  public void mouseDragged(MouseEvent e) {
-    if (withinTolerance && !isWithinTolerance(e.getLocationOnScreen())) {
+  public void mouseDragged(MouseEvent mouseEvent) {
+    if (withinTolerance && !isWithinTolerance(mouseEvent.getLocationOnScreen()))
       withinTolerance = false;
-    }
-    if (!withinTolerance) {
-      listener.lazyDragged(e);
-    }
+    if (!withinTolerance)
+      lazyMouseListener.lazyDragged(mouseEvent);
   }
 
   @Override
-  public void mouseReleased(MouseEvent e) {
-    if (withinTolerance && isWithinTolerance(e.getLocationOnScreen())) {
-      listener.lazyClicked(e);
-    }
+  public void mouseReleased(MouseEvent mouseEvent) {
+    if (withinTolerance && isWithinTolerance(mouseEvent.getLocationOnScreen()))
+      lazyMouseListener.lazyClicked(mouseEvent);
     withinTolerance = false;
   }
 
   private boolean isWithinTolerance(Point currentScreen) {
-    return Math.hypot(currentScreen.x - pressedScreen.x, currentScreen.y - pressedScreen.y) <= tolerance;
+    return Math.hypot( //
+        currentScreen.x - pressedScreen.x, //
+        currentScreen.y - pressedScreen.y) <= tolerance;
   }
 
   public void attachTo(Component component) {
