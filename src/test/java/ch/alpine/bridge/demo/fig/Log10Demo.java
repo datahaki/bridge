@@ -1,24 +1,22 @@
 // code by jph
 package ch.alpine.bridge.demo.fig;
 
-import java.awt.Container;
-
 import ch.alpine.bridge.fig.Show;
-import ch.alpine.bridge.fig.ShowComponent;
 import ch.alpine.bridge.fig.grd.AxisMaps;
 import ch.alpine.bridge.fig.plt.ListPlot;
-import ch.alpine.bridge.pro.ManipulateProvider;
+import ch.alpine.bridge.pro.ShowManipulate;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
 
-public class Log10Demo implements ManipulateProvider {
+@ReflectionMarker
+class Log10Demo extends ShowManipulate {
   public Clip clip = Clips.interval(1, 2);
-  private final ShowComponent showComponent = new ShowComponent();
 
   @Override
-  public Container getContainer() {
+  public Show getShow() {
     Show show = new Show();
     show.add(ListPlot.of(Tensors.of(
         //
@@ -27,8 +25,7 @@ public class Log10Demo implements ManipulateProvider {
     //
     )));
     show.showOptions.axisOptionsY.axisMap = AxisMaps.LOG10;
-    showComponent.setShow(show);
-    return showComponent;
+    return show;
   }
 
   static void main() {

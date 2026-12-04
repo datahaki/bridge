@@ -185,7 +185,8 @@ public final class GeometricComponent extends JComponent {
     show.showOptions.flags.set(ShowOption.UNIT_MAPPING, false);
     {
       Int i = new Int();
-      Tensor points = Tensor.of(boundedLinkedList.stream().map(row -> Tensors.of(RealScalar.of(i.getAndIncrement()), row.Get(0))));
+      Tensor points = Tensor.of(boundedLinkedList.stream() //
+          .map(row -> Tensors.of(RealScalar.of(i.getAndIncrement()), row.Get(0))));
       Showable showable = show.add(ListLinePlot.of(points));
       showable.setAlpha(192);
       showable.setStroke(new BasicStroke(0.5f));

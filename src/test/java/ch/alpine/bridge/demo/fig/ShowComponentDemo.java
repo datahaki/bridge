@@ -1,25 +1,23 @@
 // code by jph
 package ch.alpine.bridge.demo.fig;
 
-import java.awt.Container;
 import java.awt.Font;
 
 import javax.swing.JPanel;
 
 import ch.alpine.bridge.fig.PlotOption;
 import ch.alpine.bridge.fig.Show;
-import ch.alpine.bridge.fig.ShowComponent;
 import ch.alpine.bridge.fig.ShowComponent.Option;
 import ch.alpine.bridge.fig.ShowOption;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.grd.AxisOption;
 import ch.alpine.bridge.fig.grd.AxisOptions;
-import ch.alpine.bridge.pro.ManipulateProvider;
+import ch.alpine.bridge.pro.ShowManipulate;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.util.FlagSet;
 
 @ReflectionMarker
-class ShowComponentDemo implements ManipulateProvider {
+class ShowComponentDemo extends ShowManipulate {
   public Showcases showDemos = Showcases.Axes;
   public Font font = new JPanel().getFont();
 
@@ -78,21 +76,18 @@ class ShowComponentDemo implements ManipulateProvider {
   }
 
   public final OptPlot optPlot = new OptPlot();
-  // ---
-  private final ShowComponent showComponent = new ShowComponent();
 
   @Override
-  public Container getContainer() {
+  public Show getShow() {
     showComponent.setFont(font);
     Show show = showDemos.getShow();
     optShow.decorate(show);
     optAxisX.decorate(show.showOptions.axisOptionsX);
     optAxisY.decorate(show.showOptions.axisOptionsY);
     show.showables().forEach(optPlot::decorate);
-    showComponent.setShow(show);
     optUserX.decorate(showComponent.flags_x);
     optUserY.decorate(showComponent.flags_y);
-    return showComponent;
+    return show;
   }
 
   static void main() {

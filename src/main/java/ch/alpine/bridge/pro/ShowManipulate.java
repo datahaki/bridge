@@ -9,7 +9,8 @@ import ch.alpine.bridge.ref.ann.ReflectionMarker;
 
 @ReflectionMarker
 public abstract class ShowManipulate implements ManipulateProvider {
-  private final ShowComponent showComponent = new ShowComponent();
+  /** access to this field is discouraged */
+  protected final ShowComponent showComponent = new ShowComponent();
 
   protected abstract Show getShow();
 
