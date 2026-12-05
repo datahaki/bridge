@@ -1,6 +1,7 @@
 // code by jph
 package ch.alpine.bridge.fig.plt;
 
+import java.awt.Graphics2D;
 import java.util.Arrays;
 import java.util.Objects;
 import java.util.Optional;
@@ -26,10 +27,18 @@ public abstract class UnaryShowable extends BaseShowable {
     Arrays.stream(plotOptions).forEach(flags::add);
   }
 
-  protected final Optional<Clip> x_clip(ShowableConfig showableConfig) {
-    Clip x_clip = showableConfig.axisConfigX().model_clip();
-    return flags.contains(PlotOption.STRICT) //
-        ? Clips.optionalIntersection(x_clip, domain).filter(Clip::isNonDegenerate)
-        : Optional.ofNullable(x_clip);
+  @Override // from Showable
+  public final void render(ShowableConfig showableConfig, Graphics2D graphics) {
+    Clip v_clip = showableConfig.axisConfigX().model_clip();
+    Optional<Clip> optional = flags.contains(PlotOption.STRICT) //
+        ? Clips.optionalIntersection(v_clip, domain).filter(Clip::isNonDegenerate)
+        : Optional.ofNullable(v_clip);
+    if (optional.isPresent()) {
+      Clip x_clip = optional.orElseThrow();
+      if (x_clip.isNonDegenerate())
+        render(showableConfig, graphics, x_clip);
+    }
   }
+
+  protected abstract void render(ShowableConfig showableConfig, Graphics2D graphics, Clip x_clip);
 }

@@ -26,8 +26,8 @@ public class Plot extends UnaryShowable {
   /** @param suo
    * @param domain
    * @return */
-  public static Showable of(ScalarUnaryOperator suo, Clip domain, PlotOption... options) {
-    return new Plot(suo, domain, options);
+  public static Showable of(ScalarUnaryOperator suo, Clip domain, PlotOption... plotOptions) {
+    return new Plot(suo, domain, plotOptions);
   }
 
   // ---
@@ -36,21 +36,12 @@ public class Plot extends UnaryShowable {
   /** @param suo
    * @param domain may be null, in which case the plot is empty
    * @param whether area between function and axis is shaded */
-  private Plot(ScalarUnaryOperator suo, Clip domain, PlotOption... options) {
-    super(suo, domain, options);
+  private Plot(ScalarUnaryOperator suo, Clip domain, PlotOption... plotOptions) {
+    super(suo, domain, plotOptions);
   }
 
-  @Override // from Showable
-  public void render(ShowableConfig showableConfig, Graphics2D graphics) {
-    Optional<Clip> optional = x_clip(showableConfig);
-    if (optional.isPresent()) {
-      Clip x_clip = optional.orElseThrow();
-      if (x_clip.isNonDegenerate())
-        render(showableConfig, graphics, x_clip);
-    }
-  }
-
-  private void render(ShowableConfig showableConfig, Graphics2D graphics, Clip x_clip) {
+  @Override
+  protected void render(ShowableConfig showableConfig, Graphics2D graphics, Clip x_clip) {
     graphics.setColor(getColor());
     graphics.setStroke(getStroke());
     final int x0 = (int) Math.round(showableConfig.axisConfigX().model2pixel(x_clip.min()));
@@ -73,6 +64,7 @@ public class Plot extends UnaryShowable {
 
   @Override // from Showable
   public Optional<CoordinateBoundingBox> fullPlotRange() {
+    // TODO the x component of fullPlotRange should be managed by UnaryShowable, y is abstract
     if (domain.isNonDegenerate()) {
       Clip clip = StaticHelper.minMax(Subdivide.intermediate_increasing(domain, PROBE_RESOLUTION).maps(suo));
       if (Objects.nonNull(clip))

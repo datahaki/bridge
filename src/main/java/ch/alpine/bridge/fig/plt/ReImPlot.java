@@ -49,52 +49,47 @@ public class ReImPlot extends UnaryShowable {
     super(suo, domain, options);
   }
 
-  @Override // from Showable
-  public void render(ShowableConfig showableConfig, Graphics2D graphics) {
-    // TODO follow design of Plot
-    Optional<Clip> optional = x_clip(showableConfig);
-    if (optional.isPresent()) {
-      Clip x_clip = optional.orElseThrow();
-      int segmentsPerPixel = 1;
-      final double x0 = showableConfig.axisConfigX().model2pixel(x_clip.min());
-      final double x1 = showableConfig.axisConfigX().model2pixel(x_clip.max());
-      pathRe.reset();
-      pathIm.reset();
+  @Override
+  protected void render(ShowableConfig showableConfig, Graphics2D graphics, Clip x_clip) {
+    int segmentsPerPixel = 1;
+    final double x0 = showableConfig.axisConfigX().model2pixel(x_clip.min());
+    final double x1 = showableConfig.axisConfigX().model2pixel(x_clip.max());
+    pathRe.reset();
+    pathIm.reset();
+    {
+      ReIm reIm = ReIm.of(suo.apply(x_clip.min()));
+      pathRe.moveTo(x0, showableConfig.axisConfigY().model2pixel(reIm.re()));
+      pathIm.moveTo(x0, showableConfig.axisConfigY().model2pixel(reIm.im()));
+    }
+    ScalarUnaryOperator interpX = LinearInterpolation.of(x_clip);
+    final int size = (int) ((x1 - x0) * segmentsPerPixel);
+    final double dx = 1.0 / segmentsPerPixel;
+    double xc = x0;
+    for (int i = 1; i <= size; ++i) {
+      xc += dx;
+      ReIm reIm = ReIm.of(suo.apply(interpX.apply(Rational.of(i, size))));
+      pathRe.lineTo(xc, showableConfig.axisConfigY().model2pixel(reIm.re()));
+      pathIm.lineTo(xc, showableConfig.axisConfigY().model2pixel(reIm.im()));
+    }
+    graphics.setColor(getColor());
+    graphics.setStroke(STROKE_RE);
+    graphics.draw(pathRe);
+    graphics.setStroke(STROKE_IM);
+    graphics.draw(pathIm);
+    if (flags.contains(PlotOption.FILL)) {
       {
-        ReIm reIm = ReIm.of(suo.apply(x_clip.min()));
-        pathRe.moveTo(x0, showableConfig.axisConfigY().model2pixel(reIm.re()));
-        pathIm.moveTo(x0, showableConfig.axisConfigY().model2pixel(reIm.im()));
+        double y1 = showableConfig.axisConfigY().model2pixel(suo.apply(x_clip.max()).zero());
+        pathRe.lineTo(x1, y1);
+        pathIm.lineTo(x1, y1);
       }
-      ScalarUnaryOperator interpX = LinearInterpolation.of(x_clip);
-      final int size = (int) ((x1 - x0) * segmentsPerPixel);
-      final double dx = 1.0 / segmentsPerPixel;
-      double xc = x0;
-      for (int i = 1; i <= size; ++i) {
-        xc += dx;
-        ReIm reIm = ReIm.of(suo.apply(interpX.apply(Rational.of(i, size))));
-        pathRe.lineTo(xc, showableConfig.axisConfigY().model2pixel(reIm.re()));
-        pathIm.lineTo(xc, showableConfig.axisConfigY().model2pixel(reIm.im()));
+      {
+        double y0 = showableConfig.axisConfigY().model2pixel(suo.apply(x_clip.min()).zero());
+        pathRe.lineTo(x0, y0);
+        pathIm.lineTo(x0, y0);
       }
-      graphics.setColor(getColor());
-      graphics.setStroke(STROKE_RE);
-      graphics.draw(pathRe);
-      graphics.setStroke(STROKE_IM);
-      graphics.draw(pathIm);
-      if (flags.contains(PlotOption.FILL)) {
-        {
-          double y1 = showableConfig.axisConfigY().model2pixel(suo.apply(x_clip.max()).zero());
-          pathRe.lineTo(x1, y1);
-          pathIm.lineTo(x1, y1);
-        }
-        {
-          double y0 = showableConfig.axisConfigY().model2pixel(suo.apply(x_clip.min()).zero());
-          pathRe.lineTo(x0, y0);
-          pathIm.lineTo(x0, y0);
-        }
-        graphics.setColor(Colors.withAlpha(getColor(), ALPHA));
-        graphics.fill(pathRe);
-        graphics.fill(pathIm);
-      }
+      graphics.setColor(Colors.withAlpha(getColor(), ALPHA));
+      graphics.fill(pathRe);
+      graphics.fill(pathIm);
     }
   }
 

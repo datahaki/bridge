@@ -3,6 +3,8 @@ package ch.alpine.bridge.pro;
 
 import java.awt.BorderLayout;
 import java.awt.Container;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.Objects;
 import java.util.function.Supplier;
 
@@ -11,6 +13,9 @@ import javax.swing.JPanel;
 import javax.swing.JSplitPane;
 import javax.swing.WindowConstants;
 
+import ch.alpine.bridge.io.ResourceLocator;
+import ch.alpine.bridge.ref.FieldsEditorParam;
+import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.ref.util.PanelFieldsEditor;
 
 /** inspired by
@@ -21,6 +26,12 @@ public class Manipulate {
    * @return */
   public static JFrame asFrame(Object object, Supplier<Container> function) {
     return new Manipulate(object, function).jFrame;
+  }
+
+  @ReflectionMarker
+  public class ManipulateConfig {
+    private static final int DIVIDER_INIT = 250;
+    public Integer dividerLocation = DIVIDER_INIT;
   }
 
   // ---
@@ -40,12 +51,26 @@ public class Manipulate {
       jSplitPane.setLeftComponent(editor);
       panelFieldsEditor.addUniversalListener(() -> receive(function.get()));
       // panelFieldsEditor.updateJComponents();
+      jSplitPane.setDividerSize(FieldsEditorParam.GLOBAL.jSplitPane_dividerSize);
     }
-    jSplitPane.setDividerSize(16);
-    // jSplitPane.setLastDividerLocation(500);
-    // jSplitPane.setDividerLocation(500);
     jFrame.setContentPane(jSplitPane);
     jFrame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+    {
+      ResourceLocator resourceLocator = ResourceLocator.of(object.getClass());
+      ManipulateConfig manipulateConfig = resourceLocator.tryLoad(new ManipulateConfig());
+      jFrame.addWindowListener(new WindowAdapter() {
+        @Override
+        public void windowOpened(WindowEvent windowEvent) {
+          jSplitPane.setDividerLocation(manipulateConfig.dividerLocation);
+        }
+
+        @Override
+        public void windowClosed(WindowEvent windowEvent) {
+          manipulateConfig.dividerLocation = jSplitPane.getDividerLocation();
+          resourceLocator.trySave(manipulateConfig);
+        }
+      });
+    }
   }
 
   private void receive(Container container_next) {

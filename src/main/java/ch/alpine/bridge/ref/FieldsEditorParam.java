@@ -42,6 +42,9 @@ public class FieldsEditorParam {
   /** font applicable to {@link StringPanel} and {@link EnumPanel} */
   public Boolean textFieldFont_override = false;
   public Font textFieldFont = new Font(Font.DIALOG_INPUT, Font.PLAIN, 15);
+  // ---
+  /** relevant for JSplitPane, Java's default value is 5 */
+  public Integer jSplitPane_dividerSize = 5;
 
   @ReflectionMarker
   public static class CheckBoxParam {

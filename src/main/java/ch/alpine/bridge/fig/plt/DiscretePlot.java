@@ -10,7 +10,7 @@ import java.util.Objects;
 import java.util.Optional;
 
 import ch.alpine.bridge.col.Colors;
-import ch.alpine.bridge.fig.BaseShowable;
+import ch.alpine.bridge.fig.PlotOption;
 import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.ShowableConfig;
 import ch.alpine.tensor.Scalar;
@@ -20,30 +20,32 @@ import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
+import ch.alpine.tensor.sca.Ceiling;
 import ch.alpine.tensor.sca.Clip;
+import ch.alpine.tensor.sca.Clips;
+import ch.alpine.tensor.sca.Floor;
 
 /** inspired by
  * <a href="https://reference.wolfram.com/language/ref/DiscretePlot.html">DiscretePlot</a> */
-public class DiscretePlot extends BaseShowable {
+public class DiscretePlot extends UnaryShowable {
   /** @param suo
    * @param domain may be null, in which case the plot is empty
    * @return */
-  public static Showable of(ScalarUnaryOperator suo, Clip domain) {
+  public static Showable of(ScalarUnaryOperator suo, Clip domain, PlotOption... plotOptions) {
     return new DiscretePlot(suo, domain);
   }
 
-  // ---
-  private final ScalarUnaryOperator suo;
-  private final Clip domain;
-
-  private DiscretePlot(ScalarUnaryOperator suo, Clip domain) {
-    this.suo = suo;
-    this.domain = domain;
+  private DiscretePlot(ScalarUnaryOperator suo, Clip domain, PlotOption... plotOptions) {
+    super(suo, domain, plotOptions);
   }
 
   @Override
-  public void render(ShowableConfig showableConfig, Graphics2D graphics) {
-    Tensor samples = Range.closed(domain);
+  protected void render(ShowableConfig showableConfig, Graphics2D graphics, Clip x_clip) {
+    // TODO reundant to ListDiscretePlot
+    Clip clip = Clips.interval( //
+        Ceiling.FUNCTION.apply(x_clip.min()), //
+        Floor.FUNCTION.apply(x_clip.max()));
+    Tensor samples = Range.closed(clip);
     Color color = Colors.withAlpha(getColor(), 64);
     double radius = 2.5;
     graphics.setStroke(getStroke());
