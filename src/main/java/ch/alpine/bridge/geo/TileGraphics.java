@@ -9,7 +9,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
-public enum GeoGraphics {
+public enum TileGraphics {
   ;
   // public static final ThreadLocal<Boolean> DEBUG = ThreadLocal.withInitial(() -> false);
   public static void draw(Graphics graphics, TileServer tileServer, Dimension dimension, TilePixel origin) {
@@ -28,18 +28,18 @@ public enum GeoGraphics {
             background.add(shift.tile().parent());
         }
     {
-      Optional<TilePixel> optional = origin.widIncr(-256, tileServer.z_max());
+      Optional<TilePixel> optional = origin.zoomOut();
       if (optional.isPresent()) {
         TilePixel coarse = optional.orElseThrow();
         // IO.println(coarse.pix());
-        for (int ix = -coarse.pix(); ix < dimension.width / 2; ix += wid)
-          for (int iy = -coarse.piy(); iy < dimension.height / 2; iy += wid) {
+        for (int ix = -coarse.pix(); ix < dimension.width; ix += coarse.wid())
+          for (int iy = -coarse.piy(); iy < dimension.height; iy += coarse.wid()) {
             TilePixel shift = coarse.shiftCyclic(ix, iy);
             Tile tile = shift.tile();
             if (background.contains(tile)) {
               TileImage tileImage = mapImagesCache.getTile(tile);
               if (Objects.nonNull(tileImage))
-                graphics.drawImage(tileImage.bufferedImage(), ix * 2, iy * 2, wid * 2, wid * 2, null);
+                graphics.drawImage(tileImage.bufferedImage(), ix, iy, coarse.wid(), coarse.wid(), null);
             }
           }
       }

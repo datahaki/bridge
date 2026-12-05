@@ -20,7 +20,7 @@ import ch.alpine.bridge.ref.ann.ReflectionMarker;
 class GeoComponentTest implements ManipulateProvider {
   @Override
   public Container getContainer() {
-    GeoComponent geoComponent = new GeoComponent();
+    TileComponent geoComponent = new TileComponent();
     geoComponent.setTilePixel(new TilePixel(new Tile(4, 8, 8), 256, 128, 230));
     return geoComponent;
   }
@@ -31,8 +31,8 @@ class GeoComponentTest implements ManipulateProvider {
     jFrame.setVisible(false);
   }
 
-  private static GeoComponent createComponent(int width, int height, TilePixel initial) {
-    GeoComponent component = new GeoComponent();
+  private static TileComponent createComponent(int width, int height, TilePixel initial) {
+    TileComponent component = new TileComponent();
     component.setSize(new Dimension(width, height));
     component.setTilePixel(initial);
     return component;
@@ -41,7 +41,7 @@ class GeoComponentTest implements ManipulateProvider {
   @Disabled
   @Test
   void testShiftAndEnforceBoundsDirectly() {
-    GeoComponent component = createComponent(400, 300, new TilePixel(new Tile(2, 2, 2), 256, 0, 0));
+    TileComponent component = createComponent(400, 300, new TilePixel(new Tile(2, 2, 2), 256, 0, 0));
     component.setTilePixel(component.getTilePixel().shiftCyclic(-2000, -2000));
     TilePixel clamped = component.getTilePixel();
     long gx = (long) clamped.tile().x() * clamped.wid() + clamped.pix();
@@ -55,20 +55,20 @@ class GeoComponentTest implements ManipulateProvider {
   void testMinZoomScalesWithViewportSize() {
     TilePixel start = new TilePixel(new Tile(0, 0, 0), 256, 128, 128);
     // 256 px at z=0 covers a 200x200 viewport -> z_min = 0
-    GeoComponent small = createComponent(200, 200, start);
+    TileComponent small = createComponent(200, 200, start);
     assertEquals(0, small.getTilePixel().tile().z());
     // 256 px at z=0 is smaller than 600 px; z=1 gives 512 px; z=2 gives 1024 px -> z_min = 2
-    GeoComponent medium = createComponent(600, 300, start);
+    TileComponent medium = createComponent(600, 300, start);
     assertEquals(2, medium.getTilePixel().tile().z());
     // Tall viewport governs maxSide: 1200 px requires at least z=3 (2048 px)
-    GeoComponent tall = createComponent(400, 1200, start);
+    TileComponent tall = createComponent(400, 1200, start);
     assertEquals(3, tall.getTilePixel().tile().z());
   }
 
   @Disabled
   @Test
   void testZoomClampingOnResizeAndSetTilePixel() {
-    GeoComponent component = createComponent(300, 300, new TilePixel(new Tile(1, 1, 2), 256, 128, 128));
+    TileComponent component = createComponent(300, 300, new TilePixel(new Tile(1, 1, 2), 256, 128, 128));
     assertEquals(2, component.getTilePixel().tile().z());
     // Expanding viewport raises required min zoom from 2 to 4 (4096 px >= 2500 px)
     component.setSize(new Dimension(2500, 1000));
@@ -85,7 +85,7 @@ class GeoComponentTest implements ManipulateProvider {
   void testDragLimitsPreventUncoveredEdges() {
     int z = 2; // 4x4 tiles, 1024 px total width and height at wid=256
     TilePixel center = new TilePixel(new Tile(2, 2, z), 256, 0, 0); // global (512, 512)
-    GeoComponent component = createComponent(400, 300, center);
+    TileComponent component = createComponent(400, 300, center);
     component.dispatchEvent(new MouseEvent(component, MouseEvent.MOUSE_PRESSED, 1L, 0, 500, 500, 1, false));
     component.dispatchEvent(new MouseEvent(component, MouseEvent.MOUSE_DRAGGED, 2L, 0, 0, 0, 1, false));
     component.dispatchEvent(new MouseEvent(component, MouseEvent.MOUSE_RELEASED, 3L, 0, 0, 0, 1, false));

@@ -8,7 +8,7 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.sca.Clip;
 
-public record GeoFit(CoordinateBoundingBox cbb, TilePixel tilePixel) {
+public record TileFit(CoordinateBoundingBox cbb, TilePixel tilePixel) {
   ;
   /** Computes the world {@link TilePixel} anchored at the top-left corner
    * {@code (0, 0)} of {@code rectangle} so that {@code cbb} is centered inside
@@ -21,7 +21,7 @@ public record GeoFit(CoordinateBoundingBox cbb, TilePixel tilePixel) {
    * @param rectangle target drawing area in pixels
    * @param cbb geographic bounding box ({@code clip(0)} = longitude, {@code clip(1)} = latitude)
    * @return viewport top-left {@link TilePixel}, or empty if outside {@link TilePixel#LAT_DOMAIN} */
-  public static Optional<GeoFit> fitBoundingBox(Rectangle rectangle, CoordinateBoundingBox cbb) {
+  public static Optional<TileFit> fitBoundingBox(Rectangle rectangle, CoordinateBoundingBox cbb) {
     final Clip lonClip = cbb.clip(0);
     final Clip latClip = cbb.clip(1);
     final Scalar minLon = lonClip.min();
@@ -65,7 +65,7 @@ public record GeoFit(CoordinateBoundingBox cbb, TilePixel tilePixel) {
       long marginY = Math.round((rectangle.height - spanY) * 0.5);
       return TilePixel.from(bestZ, bestWid, minLon, maxLat) //
           .map(nw -> nw.shiftClip(-marginX, -marginY)) //
-          .map(nw -> new GeoFit(TilePixels.cbb_center(nw.shiftClip(-rectangle.x, -rectangle.y), rectangle), nw));
+          .map(nw -> new TileFit(TilePixels.cbb_center(nw.shiftClip(-rectangle.x, -rectangle.y), rectangle), nw));
     }
     return Optional.empty();
   }

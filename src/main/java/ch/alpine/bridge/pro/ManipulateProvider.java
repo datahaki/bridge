@@ -9,7 +9,6 @@ import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
 import ch.alpine.bridge.awt.AwtUtil;
-import ch.alpine.bridge.awt.WindowBounds;
 import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.io.ProcessLeaseGuard;
 import ch.alpine.bridge.io.ProcessLeaseGuard.Lease;

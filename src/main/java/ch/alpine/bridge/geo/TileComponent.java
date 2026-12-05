@@ -45,7 +45,7 @@ import ch.alpine.tensor.sca.Clips;
 import ch.alpine.tensor.sca.Round;
 
 /** Careful: the field tilePixel has to be initialized */
-public class GeoComponent extends JComponent {
+public class TileComponent extends JComponent {
   private static final Scalar REPEAT = Quantity.of(0.05, "s");
   private static final int ZOOM_RES = 5;
   private static final int BASE_TILE_SIZE = 256;
@@ -67,7 +67,7 @@ public class GeoComponent extends JComponent {
     @Override
     public void actionPerformed(ActionEvent e) {
       Point point = MouseInfo.getPointerInfo().getLocation();
-      SwingUtilities.convertPointFromScreen(point, GeoComponent.this);
+      SwingUtilities.convertPointFromScreen(point, TileComponent.this);
       Dimension dimension = getSize();
       Point center = AwtUtil.center(dimension);
       int dx = point.x - center.x;
@@ -134,7 +134,7 @@ public class GeoComponent extends JComponent {
     return fromPoint(new Point(0, 0));
   }
 
-  public GeoComponent() {
+  public TileComponent() {
     addMouseWheelListener(event -> {
       int zMin = minZoom();
       z_dest -= event.getWheelRotation();
@@ -183,7 +183,7 @@ public class GeoComponent extends JComponent {
     Graphics2D graphics = (Graphics2D) _g;
     Dimension dimension = getSize();
     final TilePixel origin = fromPoint(new Point(0, 0));
-    GeoGraphics.draw(graphics, tileServer, dimension, origin);
+    TileGraphics.draw(graphics, tileServer, dimension, origin);
     RenderQuality.setQuality(graphics);
     RenderQuality.smoothLine(graphics, false);
     graphics.setFont(new Font(Font.DIALOG, Font.PLAIN, 14));

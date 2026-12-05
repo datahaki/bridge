@@ -158,6 +158,17 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
     return Optional.empty();
   }
 
+  public Optional<TilePixel> zoomOut() {
+    if (0 < tile.z()) {
+      int x = tile.x() / 2;
+      int y = tile.y() / 2;
+      int rx = tile.x() % 2 == 0 ? pix : pix + wid;
+      int ry = tile.y() % 2 == 0 ? piy : piy + wid;
+      return Optional.of(new TilePixel(new Tile(tile.z() - 1, x, y), wid * 2, rx, ry));
+    }
+    return Optional.empty();
+  }
+
   /** @return lon lat in pixel center */
   public Tensor lon_lat_center() {
     int z = tile().z();

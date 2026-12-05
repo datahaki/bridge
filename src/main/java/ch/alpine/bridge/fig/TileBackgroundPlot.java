@@ -6,7 +6,7 @@ import java.util.Optional;
 
 import ch.alpine.bridge.fig.grd.AxisMap;
 import ch.alpine.bridge.fig.grd.AxisMercator;
-import ch.alpine.bridge.geo.GeoGraphics;
+import ch.alpine.bridge.geo.TileGraphics;
 import ch.alpine.bridge.geo.TileServer;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 
@@ -26,7 +26,7 @@ class TileBackgroundPlot extends BaseShowable implements BackgroundPlotMarker {
   public void render(ShowableConfig showableConfig, Graphics2D graphics) {
     AxisMap axisMap = showableConfig.axisConfigY().axisMap();
     if (axisMap instanceof AxisMercator axisMercator)
-      GeoGraphics.draw(graphics, tileServer, showableConfig.rectangle().getSize(), axisMercator.origin());
+      TileGraphics.draw(graphics, tileServer, showableConfig.rectangle().getSize(), axisMercator.origin());
   }
 
   @Override
