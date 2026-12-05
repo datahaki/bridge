@@ -13,6 +13,7 @@ import javax.swing.JPanel;
 import javax.swing.JSplitPane;
 import javax.swing.WindowConstants;
 
+import ch.alpine.bridge.awt.WindowBounds;
 import ch.alpine.bridge.io.ResourceLocator;
 import ch.alpine.bridge.ref.FieldsEditorParam;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
@@ -32,6 +33,7 @@ public class Manipulate {
   public class ManipulateConfig {
     private static final int DIVIDER_INIT = 250;
     public Integer dividerLocation = DIVIDER_INIT;
+    // TODO ideally also stores window bounds
   }
 
   // ---
@@ -57,6 +59,7 @@ public class Manipulate {
     jFrame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     {
       ResourceLocator resourceLocator = ResourceLocator.of(object.getClass());
+      WindowBounds.persistent(jFrame, resourceLocator.properties(WindowBounds.class));
       ManipulateConfig manipulateConfig = resourceLocator.tryLoad(new ManipulateConfig());
       jFrame.addWindowListener(new WindowAdapter() {
         @Override
