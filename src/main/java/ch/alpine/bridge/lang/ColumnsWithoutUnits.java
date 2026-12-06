@@ -5,8 +5,8 @@ import java.util.Collections;
 import java.util.List;
 
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.ext.Integers;
@@ -56,7 +56,7 @@ public class ColumnsWithoutUnits {
         .toList();
     QuantityMagnitude quantityMagnitude = QuantityMagnitude.of(unitSystem);
     magnitudes = units.stream().map(quantityMagnitude::in).toList();
-    result = Slash.of(matrix, this::row);
+    result = TensorMap.of(this::row, matrix);
   }
 
   private Tensor row(Tensor vector) {

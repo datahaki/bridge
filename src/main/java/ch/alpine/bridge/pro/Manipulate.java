@@ -13,7 +13,7 @@ import javax.swing.JPanel;
 import javax.swing.JSplitPane;
 import javax.swing.WindowConstants;
 
-import ch.alpine.bridge.awt.WindowBounds;
+import ch.alpine.bridge.awt.WindowBoundsNested;
 import ch.alpine.bridge.io.ResourceLocator;
 import ch.alpine.bridge.ref.FieldsEditorParam;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
@@ -31,9 +31,8 @@ public class Manipulate {
 
   @ReflectionMarker
   public class ManipulateConfig {
-    private static final int DIVIDER_INIT = 250;
-    public Integer dividerLocation = DIVIDER_INIT;
-    // TODO ideally also stores window bounds
+    public final WindowBoundsNested windowBounds = new WindowBoundsNested();
+    public Integer dividerLocation2 = null;
   }
 
   // ---
@@ -59,17 +58,19 @@ public class Manipulate {
     jFrame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     {
       ResourceLocator resourceLocator = ResourceLocator.of(object.getClass());
-      WindowBounds.persistent(jFrame, resourceLocator.properties(WindowBounds.class));
       ManipulateConfig manipulateConfig = resourceLocator.tryLoad(new ManipulateConfig());
+      manipulateConfig.windowBounds.persistent(jFrame);
       jFrame.addWindowListener(new WindowAdapter() {
         @Override
         public void windowOpened(WindowEvent windowEvent) {
-          jSplitPane.setDividerLocation(manipulateConfig.dividerLocation);
+          Integer integer = manipulateConfig.dividerLocation2;
+          if (Objects.nonNull(integer))
+            jSplitPane.setDividerLocation(integer);
         }
 
         @Override
         public void windowClosed(WindowEvent windowEvent) {
-          manipulateConfig.dividerLocation = jSplitPane.getDividerLocation();
+          manipulateConfig.dividerLocation2 = jSplitPane.getDividerLocation();
           resourceLocator.trySave(manipulateConfig);
         }
       });

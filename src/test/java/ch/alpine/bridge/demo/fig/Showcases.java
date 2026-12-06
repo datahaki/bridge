@@ -44,8 +44,8 @@ import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.alg.Range;
@@ -234,7 +234,7 @@ public enum Showcases {
       Tensor poly = CirclePoints.of(5);
       TensorUnaryOperator tuo = Tensors.vector(2, 0)::add;
       show.add(PolygonPlot.of(poly, PlotOption.FILL)).setAlpha(32);
-      Tensor reve = Reverse.of(Slash.of(poly, tuo));
+      Tensor reve = Reverse.of(TensorMap.of(tuo, poly));
       show.add(PolygonPlot.of(reve, PlotOption.FILL)).setAlpha(32);
       show.add(PolygonPlot.of(poly));
       show.setAspectRatioOne();

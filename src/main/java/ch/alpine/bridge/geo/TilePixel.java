@@ -60,6 +60,7 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
    * @param lat
    * @return */
   public static Optional<TilePixel> from(int z, int wid, Scalar lon, Scalar lat) {
+    // TODO this should be able to do zoomOut
     Integers.requirePositiveOrZero(z);
     lat = UnitSystem.SI().apply(lat);
     if (LAT_DOMAIN.isInside(lat)) {

@@ -14,7 +14,6 @@ import ch.alpine.bridge.math.Meshgrid;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.Rescale;
 import ch.alpine.tensor.api.ScalarTensorFunction;
 import ch.alpine.tensor.api.TensorUnaryOperator;
@@ -56,7 +55,7 @@ public class VectorPlot extends BarLegendPlot {
     Tensor norms = Tensors.reserve(initialCapacity);
     Tensor xy = Tensor.of(py.stream() //
         .flatMap(y -> px.stream() //
-            .map(x -> Unprotect.using(List.of(x, y)))) //
+            .map(x -> Tensor.wrap(List.of(x, y)))) //
         .filter(p -> {
           Tensor v = tuo.apply(p);
           boolean isFinite = FiniteTensorQ.of(v);

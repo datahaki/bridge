@@ -7,9 +7,8 @@ import java.util.List;
 import java.util.stream.Stream;
 
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Unprotect;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.api.ScalarBinaryOperator;
@@ -51,7 +50,7 @@ public record Meshgrid(CoordinateBoundingBox cbb, int width, int height) impleme
     if (parallel)
       stream = stream.parallel();
     return Tensor.of(stream //
-        .map(y -> Slash.of(px, x -> tuo.apply(Unprotect.using(List.of(x, y))))), py.length());
+        .map(y -> TensorMap.of(x -> tuo.apply(Tensor.wrap(List.of(x, y))), px)), py.length());
   }
 
   public Tensor image(boolean parallel, ScalarBinaryOperator sbo) {
@@ -62,7 +61,7 @@ public record Meshgrid(CoordinateBoundingBox cbb, int width, int height) impleme
       stream = stream.parallel();
     return Tensor.of(stream //
         .map(Scalar.class::cast) //
-        .map(y -> Slash.vector(px, x -> sbo.apply(x, y))), py.length());
+        .map(y -> TensorMap.vector(x -> sbo.apply(x, y), px)), py.length());
   }
 
   /** @return vector of {@link Tensor#length()} width */

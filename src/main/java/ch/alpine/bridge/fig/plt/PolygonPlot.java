@@ -14,7 +14,6 @@ import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.ShowableConfig;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.sca.Clip;
 
@@ -42,7 +41,7 @@ public class PolygonPlot extends BasePointsPlot {
   public static Tensor polygon(CoordinateBoundingBox cbb) {
     Clip clipX = cbb.clip(0);
     Clip clipY = cbb.clip(1);
-    return Unprotect.byRef( //
+    return Tensors.byRef( //
         Tensors.of(clipX.min(), clipY.min()), //
         Tensors.of(clipX.max(), clipY.min()), //
         Tensors.of(clipX.max(), clipY.max()), //
