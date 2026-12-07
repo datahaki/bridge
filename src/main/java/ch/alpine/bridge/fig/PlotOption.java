@@ -9,6 +9,8 @@ public enum PlotOption {
   STRICT,
   /** line vs closed polygon */
   CLOSE,
+  /** for BarChart */
+  STACKED,
   /** do not show {@link BarLegend} */
   HIDE_BAR,
   /** used for offscreen rendering to not disturb more

@@ -29,7 +29,6 @@ public class TileImageCache {
   private final LruCache<Tile, TileImage> lruCache = new LruCache<>(256 * 3);
   /** queue for thread to download */
   private final NavigableSet<Tile> set = new TreeSet<>(BY_Z_THEN_COORDS);
-  // private final Set<Tile> set = new LinkedHashSet<>();
   /** logic of thread */
   private final Runnable runnable = new Runnable() {
     @Override
@@ -41,21 +40,7 @@ public class TileImageCache {
             break;
           tile = set.getFirst();
         }
-        Path path = path(tile);
-        if (Files.isRegularFile(path))
-          System.err.println("skip " + tile);
-        else
-          try {
-            Files.createDirectories(path.getParent());
-            URI uri = mapUri.uri(tile.z(), tile.x(), tile.y());
-            byte[] data = URIRead.of(uri);
-            synchronized (root) {
-              Files.write(path, data);
-              IO.println("uri " + uri);
-            }
-          } catch (Exception exception) {
-            // System.err.println(tile);
-          }
+        download(tile);
         synchronized (set) {
           set.remove(tile);
         }
@@ -72,6 +57,24 @@ public class TileImageCache {
   public TileImageCache(Path root, MapUri mapUri) {
     this.root = root;
     this.mapUri = mapUri;
+  }
+
+  private void download(Tile tile) {
+    Path path = path(tile);
+    if (Files.isRegularFile(path))
+      System.err.println("skip " + tile);
+    else
+      try {
+        URI uri = mapUri.uri(tile.z(), tile.x(), tile.y());
+        byte[] data = URIRead.of(uri); // throws Exception if offline
+        Files.createDirectories(path.getParent());
+        synchronized (root) {
+          Files.write(path, data);
+          IO.println("uri " + uri);
+        }
+      } catch (Exception exception) {
+        // System.err.println(tile);
+      }
   }
 
   public void clearQueue() {
