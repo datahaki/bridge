@@ -32,7 +32,6 @@ public non-sealed interface ManipulateProvider extends RunProvider {
   @Override
   default JFrame runStandalone() {
     ImageIO.setUseCache(false);
-    LookAndFeels.autoDetect();
     ProcessLeaseGuard processLeaseGuard = new ProcessLeaseGuard(getClass().getName());
     Optional<Lease> optional = processLeaseGuard.tryAcquire();
     if (optional.isPresent()) {
@@ -45,7 +44,10 @@ public non-sealed interface ManipulateProvider extends RunProvider {
       WindowClosed.runs(jFrame, () -> resourceLocator.trySave(this)); // store field values
       WindowClosed.runs(jFrame, lease::close);
       AwtUtil.ctrlW(jFrame);
-      SwingUtilities.invokeLater(() -> jFrame.setVisible(true));
+      SwingUtilities.invokeLater(() -> {
+        LookAndFeels.autoDetect();
+        jFrame.setVisible(true);
+      });
       return jFrame;
     }
     return null;

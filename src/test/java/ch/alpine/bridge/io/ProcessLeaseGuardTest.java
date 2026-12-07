@@ -20,18 +20,18 @@ class ProcessLeaseGuardTest {
       assertTrue(optional.isPresent());
       assertFalse(plg2.tryAcquire().isPresent());
       if (optional.isPresent()) {
-        Lease lease = optional.orElseThrow();
-        assertTrue(lease.isOpen());
-        lease.close();
+        try (Lease lease = optional.orElseThrow()) {
+          assertTrue(lease.isOpen());
+        }
       }
     }
     {
       Optional<Lease> optional = plg2.tryAcquire();
       assertTrue(optional.isPresent());
       if (optional.isPresent()) {
-        Lease lease = optional.orElseThrow();
-        assertTrue(lease.isOpen());
-        lease.close();
+        try (Lease lease = optional.orElseThrow()) {
+          assertTrue(lease.isOpen());
+        }
       }
     }
   }

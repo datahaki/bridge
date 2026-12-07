@@ -6,7 +6,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Graphics2D;
-import java.awt.Rectangle;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.nio.file.Path;
@@ -84,14 +83,5 @@ class ImagePlotTest {
     options.axisOptionsY.flags.set(AxisOption.INCR, true);
     plot.modifyOptions(options);
     assertEquals(!flipY, options.axisOptionsY.flags.contains(AxisOption.INCR));
-    int size = 100;
-    Rectangle rectangle = new Rectangle(10, 10, size - 20, size - 20);
-    BufferedImage target = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
-    // ShowableConfig config = createConfig(rectangle, cbb);
-    // Graphics2D g2d = target.createGraphics();
-    // plot.render(config, g2d);
-    // g2d.dispose();
-    // assertTrue(target.getRGB(rectangle.x + rectangle.width / 2, rectangle.y + rectangle.height / 4) != 0);
-    // assertTrue(target.getRGB(rectangle.x + rectangle.width / 2, rectangle.y + 3 * rectangle.height / 4) != 0);
   }
 }

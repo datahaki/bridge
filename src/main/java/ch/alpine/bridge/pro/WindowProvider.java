@@ -28,7 +28,6 @@ public non-sealed interface WindowProvider extends RunProvider {
   @Override
   default Window runStandalone() {
     ImageIO.setUseCache(false);
-    LookAndFeels.autoDetect();
     ProcessLeaseGuard processLeaseGuard = new ProcessLeaseGuard(getClass().getName());
     Optional<Lease> optional = processLeaseGuard.tryAcquire();
     if (optional.isPresent()) {
@@ -49,7 +48,10 @@ public non-sealed interface WindowProvider extends RunProvider {
           jDialog.setTitle(FriendlyFormat.defaultTitle(getClass()));
         AwtUtil.ctrlW(jDialog);
       }
-      SwingUtilities.invokeLater(() -> window.setVisible(true));
+      SwingUtilities.invokeLater(() -> {
+        LookAndFeels.autoDetect();
+        window.setVisible(true);
+      });
       return window;
     }
     return null;
