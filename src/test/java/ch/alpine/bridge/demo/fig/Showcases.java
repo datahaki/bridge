@@ -16,6 +16,7 @@ import ch.alpine.bridge.fig.grd.AxisMaps;
 import ch.alpine.bridge.fig.grd.AxisOption;
 import ch.alpine.bridge.fig.plt.ArrayPlot;
 import ch.alpine.bridge.fig.plt.ArrowPlot;
+import ch.alpine.bridge.fig.plt.BarChart;
 import ch.alpine.bridge.fig.plt.CandlestickChart;
 import ch.alpine.bridge.fig.plt.DensityPlot;
 import ch.alpine.bridge.fig.plt.DiscretePlot;
@@ -143,6 +144,26 @@ public enum Showcases {
       show.setShowLabel("Library in Aspe");
       Tensor points = Tensors.matrixDouble(StaticHelper.RUBEN_DARIO).maps(SI.DEGREES.unitConvert());
       show.add(PolygonPlot.of(points, PlotOption.FILL)).setAlpha(64);
+      return show;
+    }
+  },
+  BarChart0 {
+    @Override
+    public Show getShow() {
+      Scalar sigma = Quantity.of(1.3, "m");
+      Tensor series = RandomVariate.of(NormalDistribution.of(sigma.zero(), sigma), 3, 5);
+      Show show = new Show();
+      show.add(BarChart.of(series, PlotOption.STACKED));
+      return show;
+    }
+  },
+  BarChartStacked {
+    @Override
+    public Show getShow() {
+      Scalar sigma = Quantity.of(1.3, "kg");
+      Tensor series = RandomVariate.of(NormalDistribution.of(sigma.zero(), sigma), 3, 5);
+      Show show = new Show();
+      show.add(BarChart.of(series));
       return show;
     }
   },

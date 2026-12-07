@@ -1,10 +1,9 @@
 // code by jph
-package ch.alpine.bridge.pro;
+package ch.alpine.bridge.fig;
 
 import java.awt.Container;
 
-import ch.alpine.bridge.fig.Show;
-import ch.alpine.bridge.fig.ShowComponent;
+import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 
 @ReflectionMarker

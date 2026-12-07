@@ -33,6 +33,8 @@ public enum AwtUtil {
     return new Point(dimension.width / 2, dimension.height / 2);
   }
 
+  /** @param icon
+   * @return possibly animated icon as JLabel */
   public static JLabel iconAsLabel(Icon icon) {
     return new FitIconLabel(icon);
   }

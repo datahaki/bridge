@@ -51,6 +51,19 @@ public non-sealed interface ManipulateProvider extends RunProvider {
     return null;
   }
 
+  /** @return */
+  default JFrame runWithin() {
+    ResourceLocator resourceLocator = ResourceLocator.of(getClass());
+    resourceLocator.tryLoad(this); // assign field values from properties file
+    JFrame jFrame = Manipulate.asFrame(this, this::getContainer);
+    jFrame.setTitle(FriendlyFormat.defaultTitle(getClass()));
+    WindowClosed.runs(jFrame, this::windowClosed); // custom ops
+    WindowClosed.runs(jFrame, () -> resourceLocator.trySave(this)); // store field values
+    AwtUtil.ctrlW(jFrame);
+    SwingUtilities.invokeLater(() -> jFrame.setVisible(true));
+    return jFrame;
+  }
+
   /** invoked when window closes, allows app to perform clean up
    * e.g. thread stop */
   default void windowClosed() {

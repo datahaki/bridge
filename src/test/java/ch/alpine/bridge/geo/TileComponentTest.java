@@ -17,7 +17,7 @@ import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 
 @ReflectionMarker
-class GeoComponentTest implements ManipulateProvider {
+class TileComponentTest implements ManipulateProvider {
   @Override
   public Container getContainer() {
     TileComponent geoComponent = new TileComponent();
@@ -27,7 +27,7 @@ class GeoComponentTest implements ManipulateProvider {
 
   @Test
   void test123() {
-    JFrame jFrame = new GeoComponentTest().runStandalone();
+    JFrame jFrame = new TileComponentTest().runStandalone();
     jFrame.setVisible(false);
   }
 
