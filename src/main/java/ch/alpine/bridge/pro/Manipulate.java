@@ -42,6 +42,7 @@ public class Manipulate {
 
   private Manipulate(Object object, Supplier<Container> function) {
     JSplitPane jSplitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT);
+    jSplitPane.setContinuousLayout(true);
     jPanel.add(BorderLayout.CENTER, container_prev = Objects.requireNonNull(function.get()));
     jSplitPane.setRightComponent(jPanel);
     {

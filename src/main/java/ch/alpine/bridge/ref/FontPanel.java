@@ -5,6 +5,7 @@ import java.awt.Component;
 import java.awt.Font;
 import java.util.Objects;
 
+import javax.swing.JComponent;
 import javax.swing.JDialog;
 
 import ch.alpine.bridge.swing.DialogBuilder;
@@ -15,6 +16,20 @@ class FontPanel extends DialogPanel {
 
   public FontPanel(FieldWrap fieldWrap, Font font) {
     super(fieldWrap, font);
+    // ---
+    JComponent jTextField = getTextFieldComponent();
+    jTextField.addMouseWheelListener(mouseWheelEvent -> {
+      Object object = fieldWrap.toValue(getText());
+      if (Objects.nonNull(object)) {
+        Font current = (Font) object;
+        float size = current.getSize() + mouseWheelEvent.getWheelRotation();
+        current = current.deriveFont(size);
+        String string = fieldWrap.toString(current);
+        setText(string);
+        indicateGui();
+        nofifyIfValid(string);
+      }
+    });
   }
 
   @Override // from DialogPanel

@@ -17,12 +17,11 @@ class LocalDatePanel extends DialogPanel {
     // ---
     JComponent jTextField = getTextFieldComponent();
     jTextField.addMouseWheelListener(mouseWheelEvent -> {
-      // TODO IMPL not clean due to object vs. string
       Object object = fieldWrap.toValue(getText());
       if (Objects.nonNull(object)) {
         LocalDate current = (LocalDate) object;
         current = current.plusDays(mouseWheelEvent.getWheelRotation());
-        String string = current.toString();
+        String string = fieldWrap.toString(current);
         setText(string);
         indicateGui();
         nofifyIfValid(string);
