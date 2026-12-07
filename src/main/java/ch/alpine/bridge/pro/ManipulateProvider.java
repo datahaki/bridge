@@ -21,27 +21,28 @@ import ch.alpine.bridge.swing.LookAndFeels;
  * 
  * @see ReflectionMarker */
 public non-sealed interface ManipulateProvider extends RunProvider {
-  /** @return not null */
+  /** @return container that is shown right to the parameter configuration
+   * side pane non null */
   Container getContainer();
 
   /** non-blocking
    * 
-   * @return
+   * @return jFrame, or null
    * @apiNote should not be used for testing */
   @Override
   default JFrame runStandalone() {
     ImageIO.setUseCache(false);
     LookAndFeels.autoDetect();
-    ProcessLeaseGuard guard = new ProcessLeaseGuard(getClass().getName());
-    Optional<Lease> optional = guard.tryAcquire();
+    ProcessLeaseGuard processLeaseGuard = new ProcessLeaseGuard(getClass().getName());
+    Optional<Lease> optional = processLeaseGuard.tryAcquire();
     if (optional.isPresent()) {
       Lease lease = optional.orElseThrow();
       ResourceLocator resourceLocator = ResourceLocator.of(getClass());
       resourceLocator.tryLoad(this); // assign field values from properties file
       JFrame jFrame = Manipulate.asFrame(this, this::getContainer);
       jFrame.setTitle(FriendlyFormat.defaultTitle(getClass()));
-      WindowClosed.runs(jFrame, () -> resourceLocator.trySave(this)); // store field values
       WindowClosed.runs(jFrame, this::windowClosed); // custom ops
+      WindowClosed.runs(jFrame, () -> resourceLocator.trySave(this)); // store field values
       WindowClosed.runs(jFrame, lease::close);
       AwtUtil.ctrlW(jFrame);
       SwingUtilities.invokeLater(() -> jFrame.setVisible(true));

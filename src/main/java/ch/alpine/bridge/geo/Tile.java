@@ -72,6 +72,8 @@ public record Tile(int z, int x, int y) implements Serializable {
         new Tile(z1, x2 + 1, y2 + 1));
   }
 
+  /** @return
+   * @throws Exception if z == 0 and therefore no parent tile exist */
   public Tile parent() {
     return new Tile(z - 1, x / 2, y / 2);
   }

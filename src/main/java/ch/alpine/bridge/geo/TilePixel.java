@@ -221,4 +221,8 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
   public Scalar fractionalResolution() {
     return RealScalar.of(tile.z()).add(Rational.of(wid - 256, 256));
   }
+
+  public TilePixel hijack(int pix, int piy) {
+    return new TilePixel(tile, wid, pix, piy);
+  }
 }

@@ -183,7 +183,7 @@ public class TileComponent extends JComponent {
     Graphics2D graphics = (Graphics2D) _g;
     Dimension dimension = getSize();
     final TilePixel origin = fromPoint(new Point(0, 0));
-    TileGraphics.draw(graphics, tileServer, dimension, origin);
+    new TileGraphics(dimension).draw(graphics, tileServer, origin);
     RenderQuality.setQuality(graphics);
     RenderQuality.smoothLine(graphics, false);
     graphics.setFont(new Font(Font.DIALOG, Font.PLAIN, 14));
