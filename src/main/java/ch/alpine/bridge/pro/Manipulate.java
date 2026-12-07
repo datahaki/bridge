@@ -32,7 +32,7 @@ public class Manipulate {
   @ReflectionMarker
   public class ManipulateConfig {
     public final WindowBoundsNested windowBounds = new WindowBoundsNested();
-    public Integer dividerLocation2 = null;
+    public Integer dividerLocation = null;
   }
 
   // ---
@@ -63,14 +63,14 @@ public class Manipulate {
       jFrame.addWindowListener(new WindowAdapter() {
         @Override
         public void windowOpened(WindowEvent windowEvent) {
-          Integer integer = manipulateConfig.dividerLocation2;
+          Integer integer = manipulateConfig.dividerLocation;
           if (Objects.nonNull(integer))
             jSplitPane.setDividerLocation(integer);
         }
 
         @Override
         public void windowClosed(WindowEvent windowEvent) {
-          manipulateConfig.dividerLocation2 = jSplitPane.getDividerLocation();
+          manipulateConfig.dividerLocation = jSplitPane.getDividerLocation();
           resourceLocator.trySave(manipulateConfig);
         }
       });

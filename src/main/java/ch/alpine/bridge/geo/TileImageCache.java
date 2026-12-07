@@ -6,17 +6,21 @@ import java.io.IOException;
 import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Iterator;
-import java.util.LinkedHashSet;
+import java.util.Comparator;
+import java.util.NavigableSet;
 import java.util.Objects;
-import java.util.Set;
+import java.util.TreeSet;
 
 import javax.imageio.ImageIO;
 
 import ch.alpine.bridge.io.URIRead;
 import ch.alpine.tensor.ext.LruCache;
 
-public class MapImagesCache {
+public class TileImageCache {
+  private static final Comparator<Tile> BY_Z_THEN_COORDS = Comparator //
+      .comparingInt(Tile::z) //
+      .thenComparingInt(Tile::x) //
+      .thenComparingInt(Tile::y);
   private final Path root;
   private final MapUri mapUri;
   /** some bounded set of available images to prevent
@@ -24,7 +28,8 @@ public class MapImagesCache {
    * 768 is sufficient */
   private final LruCache<Tile, TileImage> lruCache = new LruCache<>(256 * 3);
   /** queue for thread to download */
-  private final Set<Tile> set = new LinkedHashSet<>();
+  private final NavigableSet<Tile> set = new TreeSet<>(BY_Z_THEN_COORDS);
+  // private final Set<Tile> set = new LinkedHashSet<>();
   /** logic of thread */
   private final Runnable runnable = new Runnable() {
     @Override
@@ -34,8 +39,7 @@ public class MapImagesCache {
         synchronized (set) {
           if (set.isEmpty())
             break;
-          Iterator<Tile> iterator = set.iterator();
-          tile = iterator.next();
+          tile = set.getFirst();
         }
         Path path = path(tile);
         if (Files.isRegularFile(path))
@@ -65,7 +69,7 @@ public class MapImagesCache {
   /** non final thread */
   private Thread thread = null;
 
-  public MapImagesCache(Path root, MapUri mapUri) {
+  public TileImageCache(Path root, MapUri mapUri) {
     this.root = root;
     this.mapUri = mapUri;
   }
@@ -116,7 +120,8 @@ public class MapImagesCache {
       if (Files.isRegularFile(path)) {
         try {
           BufferedImage bufferedImage = ImageIO.read(path.toFile());
-          return new TileImage(bufferedImage, Files.size(path));
+          if (Objects.nonNull(bufferedImage))
+            return new TileImage(bufferedImage, Files.size(path));
         } catch (IOException exception) {
           System.err.println("corrupt: " + path);
         }

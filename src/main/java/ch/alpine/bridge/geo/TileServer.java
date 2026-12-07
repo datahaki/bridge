@@ -4,5 +4,5 @@ package ch.alpine.bridge.geo;
 public interface TileServer extends MapUri {
   int z_max();
 
-  MapImagesCache cache();
+  TileImageCache tileImageCache();
 }

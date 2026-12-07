@@ -20,13 +20,13 @@ public record TileGraphics(Dimension dimension) {
   private static final Color FALLBACK = new Color(255, 0, 0, 128 + 64);
 
   public void draw(Graphics graphics, TileServer tileServer, TilePixel origin) {
-    MapImagesCache mapImagesCache = tileServer.cache();
+    TileImageCache tileImageCache = tileServer.tileImageCache();
     Deque<TilePixel> deque = new ArrayDeque<>();
     boolean framed = false;
     Set<Tile> set = new HashSet<>();
     while (true) {
       for (TilePixel shift : tiles(origin)) {
-        TileImage tileImage = mapImagesCache.getTile(shift.tile());
+        TileImage tileImage = tileImageCache.getTile(shift.tile());
         if (Objects.isNull(tileImage)) { // image not available
           if (0 < origin.tile().z())
             set.add(shift.tile().parent()); // request parent tile
@@ -44,7 +44,7 @@ public record TileGraphics(Dimension dimension) {
     }
     while (!deque.isEmpty()) {
       TilePixel tilePixel = deque.pop();
-      TileImage tileImage = mapImagesCache.getTile(tilePixel.tile());
+      TileImage tileImage = tileImageCache.getTile(tilePixel.tile());
       graphics.drawImage( //
           tileImage.bufferedImage(), //
           tilePixel.pix(), tilePixel.piy(), //

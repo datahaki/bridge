@@ -50,7 +50,7 @@ public class TileComponent extends JComponent {
   private static final int ZOOM_RES = 5;
   private static final int BASE_TILE_SIZE = 256;
   // ---
-  private final Map<TileServer, MapImagesCache> cache = new IdentityHashMap<>();
+  private final Map<TileServer, TileImageCache> cache = new IdentityHashMap<>();
   /** center */
   private TilePixel tilePixel;
   public TileServer tileServer = TileServers.OpenStreetMap;
@@ -173,8 +173,8 @@ public class TileComponent extends JComponent {
     addMouseMotionListener(mouseInputListener);
   }
 
-  public MapImagesCache getCache() {
-    return cache.computeIfAbsent(tileServer, TileServer::cache);
+  public TileImageCache getCache() {
+    return cache.computeIfAbsent(tileServer, TileServer::tileImageCache);
   }
 
   @Override

@@ -15,12 +15,12 @@ public enum TileServers implements TileServer {
 
   private final String server;
   private final int z_max;
-  private final MapImagesCache mapImagesCache;
+  private final TileImageCache tileImageCache;
 
   TileServers(String server, int z_max) {
     this.server = server;
     this.z_max = z_max;
-    mapImagesCache = new MapImagesCache(path(), this);
+    tileImageCache = new TileImageCache(path(), this);
   }
 
   @Override
@@ -35,8 +35,8 @@ public enum TileServers implements TileServer {
   }
 
   @Override
-  public MapImagesCache cache() {
-    return mapImagesCache;
+  public TileImageCache tileImageCache() {
+    return tileImageCache;
   }
 
   public Path path() {
