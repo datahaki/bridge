@@ -11,8 +11,6 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 import ch.alpine.tensor.ext.PathName;
@@ -43,40 +41,11 @@ public class Dict {
     return of(path, StandardCharsets.UTF_8);
   }
 
-  private enum Dict64Decoder {
-    INSTANCE;
-
-    private final Map<Character, Integer> map = new HashMap<>();
-
-    private Dict64Decoder() {
-      String INDEX = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-      for (int i = 0; i < INDEX.length(); ++i)
-        map.put(INDEX.charAt(i), i);
-    }
-
-    public long toValue(String string) {
-      long result = 0;
-      for (char c : string.toCharArray())
-        result = (result << 6) | map.get(c); // multiply by 64 and add
-      return result;
-    }
-
-    public int toIntValue(String string) {
-      return Math.toIntExact(toValue(string));
-    }
-  }
-
   private record OfsLen(int ofs, int len) {
-    static OfsLen of(String ofs, String len) {
+    public static OfsLen of(String ofs, String len) {
       return new OfsLen( //
-          Dict64Decoder.INSTANCE.toIntValue(ofs), //
-          Dict64Decoder.INSTANCE.toIntValue(len));
-    }
-
-    static void main() {
-      Pattern pattern = Pattern.compile("\\d\\. ");
-      Matcher matcher = pattern.matcher("asd1. abd");
-      IO.println(matcher.find());
+          Base64Decoder.INSTANCE.toIntValue(ofs), //
+          Base64Decoder.INSTANCE.toIntValue(len));
     }
   }
 
@@ -87,7 +56,7 @@ public class Dict {
   private final Map<String, List<OfsLen>> map = new HashMap<>();
   private final List<String> entries = new LinkedList<>();
 
-  Dict(String name, byte[] bytes, Charset charset) {
+  private Dict(String name, byte[] bytes, Charset charset) {
     this.name = name;
     this.bytes = bytes;
     this.charset = charset;
