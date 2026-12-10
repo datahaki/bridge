@@ -25,8 +25,8 @@ public class TileImageCache {
   private final MapUri mapUri;
   /** some bounded set of available images to prevent
    * re-reading from hard drive
-   * 768 is sufficient */
-  private final LruCache<Tile, TileImage> lruCache = new LruCache<>(256 * 3);
+   * 512 is sufficient */
+  private final LruCache<Tile, TileImage> lruCache = new LruCache<>(256 * 2);
   /** queue for thread to download */
   private final NavigableSet<Tile> set = new TreeSet<>(BY_Z_THEN_COORDS);
   /** logic of thread */
@@ -73,7 +73,7 @@ public class TileImageCache {
           IO.println("uri " + uri);
         }
       } catch (Exception exception) {
-        // System.err.println(tile);
+        exception.printStackTrace();
       }
   }
 
@@ -87,18 +87,23 @@ public class TileImageCache {
    * @return buffered image that for open street/topo map is of type
    * {@link BufferedImage#TYPE_BYTE_INDEXED} */
   public TileImage getTile(Tile tile) {
-    {
+    synchronized (set) {
+      if (set.contains(tile))
+        return null;
+    }
+    synchronized (lruCache) {
       TileImage tileImage = lruCache.get(tile);
-      if (Objects.nonNull(tileImage)) // not in cache
+      if (Objects.nonNull(tileImage)) // image found in cache
         return tileImage;
     }
     {
       TileImage tileImage = readFile(tile);
-      if (Objects.nonNull(tileImage)) {
-        lruCache.put(tile, tileImage);
-        // IO.println("load " + lruCache.size() + " " + System.nanoTime());
-        return tileImage;
-      }
+      if (Objects.nonNull(tileImage))
+        synchronized (lruCache) {
+          lruCache.put(tile, tileImage);
+          // IO.println("load " + lruCache.size() + " " + System.nanoTime());
+          return tileImage;
+        }
     }
     synchronized (set) {
       set.add(tile);

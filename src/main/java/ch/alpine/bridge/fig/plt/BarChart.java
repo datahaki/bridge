@@ -24,6 +24,7 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
+import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
 import ch.alpine.tensor.sca.Sign;
 
@@ -182,10 +183,12 @@ public class BarChart extends BaseShowable {
 
   @Override
   public Optional<CoordinateBoundingBox> fullPlotRange() {
-    return Tensors.isEmpty(y_points) //
-        ? Optional.empty()
-        : Optional.of(CoordinateBoundingBox.of( //
-            Clips.positive(dims.get(1)), //
-            StaticHelper.minMax(y_points)));
+    if (Tensors.isEmpty(y_points))
+      return Optional.empty();
+    Clip y_clip = StaticHelper.minMax(y_points);
+    y_clip = Clips.cover(y_clip, Clips.absolute(y_clip.min().zero()));
+    return Optional.of(CoordinateBoundingBox.of( //
+        Clips.positive(dims.get(1)), //
+        y_clip));
   }
 }
