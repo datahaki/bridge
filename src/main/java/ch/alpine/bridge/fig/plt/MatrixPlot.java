@@ -44,6 +44,7 @@ public enum MatrixPlot {
       else
         clip = Clips.symmetrize(clip);
     }
+    // TODO if entries of matrix have a unit, the unit is nowhere shown
     Rescale rescale = new Rescale(matrix, clip);
     BufferedImage bufferedImage = ImageFormat.of(rescale.result().maps(colorDataGradient));
     return ImagePlot.of(bufferedImage, ImageResize.DEGREE_0, //

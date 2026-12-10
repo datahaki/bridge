@@ -1,8 +1,9 @@
-// code by gjoel, jph
+// code by gjoel, jph, gemini
 package ch.alpine.bridge.swing;
 
 import java.awt.Window;
 import java.util.List;
+import java.util.function.Supplier;
 
 import javax.swing.LookAndFeel;
 import javax.swing.SwingUtilities;
@@ -28,29 +29,26 @@ import ch.alpine.tensor.ext.PackageTestAccess;
  * will result in exceptions thrown, and possibly the
  * program not terminating at all! */
 public enum LookAndFeels {
-  /** java swing default */
-  DEFAULT(new MetalLookAndFeel()),
-  DARK(new FlatDarkLaf()),
-  LIGHT(new FlatLightLaf()),
-  // does not allow LookAndFeel#getDefaults()
-  CDE_MOTIF("com.sun.java.swing.plaf.motif.MotifLookAndFeel"),
-  DRACULA(new FlatDarculaLaf()),
-  INTELLI_J(new FlatIntelliJLaf()),
-  /** synth gives trouble on linux: dash pc, jan's pc ... */
-  // SYNTH(new SynthLookAndFeel()),
-  NIMBUS(new NimbusLookAndFeel()),
-  GTK_PLUS("com.sun.java.swing.plaf.gtk.GTKLookAndFeel");
+  DEFAULT(MetalLookAndFeel::new),
+  DARK(FlatDarkLaf::new),
+  LIGHT(FlatLightLaf::new),
+  // Note: Motif L&F does not support LookAndFeel#getDefaults() on all setups.
+  CDE_MOTIF(() -> "com.sun.java.swing.plaf.motif.MotifLookAndFeel"),
+  DRACULA(FlatDarculaLaf::new),
+  INTELLI_J(FlatIntelliJLaf::new),
+  NIMBUS(NimbusLookAndFeel::new),
+  GTK_PLUS(() -> "com.sun.java.swing.plaf.gtk.GTKLookAndFeel");
 
-  private final Object object;
+  private final Supplier<Object> supplier;
 
-  LookAndFeels(Object object) {
-    this.object = object;
+  LookAndFeels(Supplier<Object> supplier) {
+    this.supplier = supplier;
   }
 
-  /** @throws Exception */
   public void updateComponentTreeUI() {
-    synchronized (LookAndFeel.class) {
+    Runnable runnable = () -> {
       try {
+        Object object = supplier.get();
         if (object instanceof LookAndFeel lookAndFeel)
           UIManager.setLookAndFeel(lookAndFeel);
         else
@@ -60,7 +58,11 @@ public enum LookAndFeels {
       } catch (Exception exception) {
         throw new RuntimeException(exception);
       }
-    }
+    };
+    if (SwingUtilities.isEventDispatchThread())
+      runnable.run();
+    else
+      SwingUtilities.invokeLater(runnable);
   }
 
   @PackageTestAccess

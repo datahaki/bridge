@@ -13,6 +13,7 @@ import java.awt.Point;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseEvent;
+import java.awt.geom.Point2D;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
@@ -28,6 +29,8 @@ import javax.swing.event.MouseInputListener;
 
 import ch.alpine.bridge.awt.AwtUtil;
 import ch.alpine.bridge.awt.RenderQuality;
+import ch.alpine.bridge.awt.TextAlign;
+import ch.alpine.bridge.awt.TextAlignPoint;
 import ch.alpine.bridge.fig.ShowableConfig;
 import ch.alpine.bridge.fig.grd.TickToString;
 import ch.alpine.bridge.fig.tic.TicksDec;
@@ -47,6 +50,7 @@ import ch.alpine.tensor.sca.Round;
 /** Careful: the field tilePixel has to be initialized */
 public class TileComponent extends JComponent {
   private static final Scalar REPEAT = Quantity.of(0.05, "s");
+  protected static final int Z_INDENT_X = 2;
   private static final int ZOOM_RES = 5;
   private static final int BASE_TILE_SIZE = 256;
   // ---
@@ -54,9 +58,9 @@ public class TileComponent extends JComponent {
   /** center */
   private TilePixel tilePixel;
   public TileServer tileServer = TileServers.OpenStreetMap;
-  public Boolean crosshair = true;
+  public boolean crosshair = true;
   // public Boolean ticks = true;
-  public Boolean gridlines = true;
+  public boolean gridlines = true;
   public Boolean pngSize = true;
   public Color gridLineColor = new Color(128, 128, 128, 64);
   public boolean axis_x = true;
@@ -253,9 +257,16 @@ public class TileComponent extends JComponent {
       int r = 3;
       graphics.drawLine(center.x - r, center.y, center.x + r, center.y);
       graphics.drawLine(center.x, center.y - r, center.x, center.y + r);
-      textContour.draw("z=" + tilePixel.fractionalResolution(), 2, 20);
+      TextAlignPoint textAlignPoint = z_indicator();
+      String string = "z=" + tilePixel.fractionalResolution();
+      Point2D point = textAlignPoint.point(graphics, string);
+      textContour.draw(string, point);
     }
     renderMore(graphics, showableConfig);
+  }
+
+  protected TextAlignPoint z_indicator() {
+    return new TextAlignPoint(TextAlign.SE, 0, 0);
   }
 
   /** override if necessary
