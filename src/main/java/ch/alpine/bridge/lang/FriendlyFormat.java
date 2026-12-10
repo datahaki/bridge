@@ -5,8 +5,6 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HexFormat;
 import java.util.Map;
-import java.util.function.Predicate;
-import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import ch.alpine.tensor.Rational;
@@ -17,6 +15,7 @@ import ch.alpine.tensor.qty.CompatibleUnitQ;
 import ch.alpine.tensor.qty.Quantity;
 import ch.alpine.tensor.qty.Unit;
 import ch.alpine.tensor.qty.UnitConvert;
+import ch.alpine.tensor.qty.UnitQ;
 import ch.alpine.tensor.sca.Abs;
 import ch.alpine.tensor.sca.Floor;
 import ch.alpine.tensor.sca.Round;
@@ -39,16 +38,12 @@ public enum FriendlyFormat {
     MAP.put(-12, "p");
     MAP.put(-15, "f");
   }
-  private static final Predicate<String> PREDICATE = //
-      Pattern.compile("[%A-Z_a-z]+").asMatchPredicate();
 
   /** @param scalar
    * @param unit atomic
    * @return */
-  // TODO needs documentation
   public static Scalar of(Scalar scalar, String unit) {
-    if (unit.isEmpty() || //
-        PREDICATE.test(unit)) {
+    if (unit.isEmpty() || UnitQ.ATOMIC.test(unit)) {
       // TODO require real scalar ?
       Scalar abs = Abs.FUNCTION.apply(scalar);
       Scalar log = Log10.FUNCTION.apply(abs);

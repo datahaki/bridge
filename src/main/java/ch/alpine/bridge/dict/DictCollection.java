@@ -1,12 +1,18 @@
 // code by jph
 package ch.alpine.bridge.dict;
 
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
 import java.util.stream.Stream;
 
 public class DictCollection {
+  public static DictCollection of(Path root) {
+    return new DictCollection(DictDiscovery.of(root));
+  }
+
+  // ---
   private final List<Dict> list;
 
   public DictCollection(List<Dict> list) {

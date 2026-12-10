@@ -16,7 +16,7 @@ class DictDiscoveryTest {
   void test() {
     assertTrue(UserName.is("datahaki"));
     Path root = HomeDirectory.Database.resolve("freedict");
-    List<Dict> list = DictDiscovery.of(root).filter("").toList();
+    List<Dict> list = DictCollection.of(root).filter("").toList();
     for (Dict dict : list) {
       IO.println("\n\n" + dict + " -------------");
       dict.keySet_stream().limit(10).forEach(IO::println);

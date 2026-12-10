@@ -41,24 +41,25 @@ public enum LookAndFeels {
   NIMBUS(new NimbusLookAndFeel()),
   GTK_PLUS("com.sun.java.swing.plaf.gtk.GTKLookAndFeel");
 
-  private final String className;
+  private final Object object;
 
-  LookAndFeels(LookAndFeel lookAndFeel) {
-    this(lookAndFeel.getClass().getName());
-  }
-
-  LookAndFeels(String className) {
-    this.className = className;
+  LookAndFeels(Object object) {
+    this.object = object;
   }
 
   /** @throws Exception */
   public void updateComponentTreeUI() {
-    try {
-      UIManager.setLookAndFeel(className);
-      for (Window window : Window.getWindows())
-        SwingUtilities.updateComponentTreeUI(window);
-    } catch (Exception exception) {
-      throw new RuntimeException(exception);
+    synchronized (LookAndFeel.class) {
+      try {
+        if (object instanceof LookAndFeel lookAndFeel)
+          UIManager.setLookAndFeel(lookAndFeel);
+        else
+          UIManager.setLookAndFeel(object.toString());
+        for (Window window : Window.getWindows())
+          SwingUtilities.updateComponentTreeUI(window);
+      } catch (Exception exception) {
+        throw new RuntimeException(exception);
+      }
     }
   }
 

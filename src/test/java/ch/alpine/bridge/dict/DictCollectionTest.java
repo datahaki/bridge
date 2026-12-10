@@ -16,7 +16,8 @@ class DictCollectionTest {
   void test() {
     assertTrue(UserName.is("datahaki"));
     Path root = HomeDirectory.Database.resolve("freedict");
-    DictCollection dictCollection = DictDiscovery.of(root);
+    DictCollection dictCollection = DictCollection.of(root);
+    assertTrue(dictCollection.filters().contains(""));
     Optional<Dict> optional = dictCollection.filter("eng-fra").findFirst();
     Dict dict = optional.orElseThrow();
     dict.keySet_stream().limit(10).forEach(IO::println);

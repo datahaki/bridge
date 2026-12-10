@@ -15,5 +15,6 @@ class FlagSetTest {
     assertTrue(flagSet.contains(Pivots.ARGMAX_ABS));
     flagSet.clear();
     assertFalse(flagSet.contains(Pivots.ARGMAX_ABS));
+    flagSet.toString();
   }
 }

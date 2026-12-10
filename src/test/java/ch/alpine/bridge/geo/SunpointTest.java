@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.tensor.alg.VectorQ;
 import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.qty.Quantity;
 
@@ -31,5 +32,6 @@ class SunpointTest {
     Sunpoint sunpoint = Sunpoint.now();
     sunpoint.fromLongitude(Quantity.of(270, "deg"));
     sunpoint.fromLongitude(Quantity.of(.2, ""));
+    VectorQ.requireLength(sunpoint.lon_lat(), 2);
   }
 }

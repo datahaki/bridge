@@ -28,6 +28,7 @@ class LookAndFeelsTest {
       jFrame.setVisible(true);
       lookAndFeels.updateComponentTreeUI();
       JMenu jMenu = new JMenu();
+      jMenu.setBorder(null);
       jMenu.getForeground();
       Thread.sleep(100);
       jFrame.dispose();

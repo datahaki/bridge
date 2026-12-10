@@ -29,7 +29,6 @@ class FontDialogTest {
 
   @Test
   void testSimple() {
-    LookAndFeels.LIGHT.updateComponentTreeUI();
     Font font = new JTextField().getFont(); // "Cantarell"
     FontParam fontParam = new FontParam(font);
     fontParam.toFont();

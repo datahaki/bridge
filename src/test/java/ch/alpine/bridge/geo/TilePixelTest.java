@@ -53,6 +53,19 @@ class TilePixelTest {
   }
 
   @Test
+  void testZoomOut() {
+    TilePixel tilePixel = new TilePixel(new Tile(13, 11, 22), 256, 1, 3);
+    Optional<TilePixel> optional = tilePixel.zoomOut();
+    TilePixel result = optional.orElseThrow();
+    // TilePixel[tile=Tile[z=12, x=5, y=11], wid=512, pix=257, piy=3]
+    TilePixel expect = new TilePixel(new Tile(12, 5, 11), 512, 257, 3);
+    assertEquals(result, expect);
+    Scalar lat_center = expect.lat_center();
+    Tensor lon_lat_center = expect.lon_lat_center();
+    assertEquals(lat_center, lon_lat_center.Get(1));
+  }
+
+  @Test
   void testNoCanDo() {
     Scalar lon = SI.DEGREES.equipWithUnit(-0.762800);
     Scalar lat = SI.DEGREES.equipWithUnit(87.343373);

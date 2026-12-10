@@ -51,7 +51,8 @@ class TileTest {
 
   @Test
   void testThrows() {
-    new Tile(0, 0, 0);
+    Tile tile = new Tile(0, 0, 0);
+    tile.toString();
     assertThrows(Exception.class, () -> new Tile(-1, 0, 0));
     assertThrows(Exception.class, () -> new Tile(0, 1, 0));
     assertThrows(Exception.class, () -> new Tile(0, 0, 1));
