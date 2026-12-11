@@ -46,23 +46,24 @@ public enum LookAndFeels {
   }
 
   public void updateComponentTreeUI() {
-    Runnable runnable = () -> {
-      try {
-        Object object = supplier.get();
-        if (object instanceof LookAndFeel lookAndFeel)
-          UIManager.setLookAndFeel(lookAndFeel);
-        else
-          UIManager.setLookAndFeel(object.toString());
-        for (Window window : Window.getWindows())
-          SwingUtilities.updateComponentTreeUI(window);
-      } catch (Exception exception) {
-        throw new RuntimeException(exception);
-      }
-    };
     if (SwingUtilities.isEventDispatchThread())
-      runnable.run();
+      apply();
     else
-      SwingUtilities.invokeLater(runnable);
+      SwingUtilities.invokeLater(this::apply);
+  }
+
+  private void apply() {
+    try {
+      Object object = supplier.get();
+      if (object instanceof LookAndFeel lookAndFeel)
+        UIManager.setLookAndFeel(lookAndFeel);
+      else
+        UIManager.setLookAndFeel(object.toString());
+      for (Window window : Window.getWindows())
+        SwingUtilities.updateComponentTreeUI(window);
+    } catch (Exception exception) {
+      throw new RuntimeException(exception);
+    }
   }
 
   @PackageTestAccess

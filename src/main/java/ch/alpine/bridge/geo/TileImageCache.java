@@ -14,6 +14,7 @@ import java.util.TreeSet;
 import javax.imageio.ImageIO;
 
 import ch.alpine.bridge.io.URIRead;
+import ch.alpine.bridge.util.Fuse;
 import ch.alpine.tensor.ext.LruCache;
 
 public class TileImageCache {
@@ -23,6 +24,7 @@ public class TileImageCache {
       .thenComparingInt(Tile::y);
   private final Path root;
   private final MapUri mapUri;
+  private final Fuse fuse = new Fuse(true);
   /** some bounded set of available images to prevent
    * re-reading from hard drive
    * 512 is sufficient */
@@ -73,14 +75,9 @@ public class TileImageCache {
           IO.println("uri " + uri);
         }
       } catch (Exception exception) {
-        exception.printStackTrace();
+        if (fuse.getAndClear())
+          exception.printStackTrace();
       }
-  }
-
-  public void clearQueue() {
-    synchronized (set) {
-      set.clear();
-    }
   }
 
   /** @param tile
@@ -151,17 +148,15 @@ public class TileImageCache {
     return TileFiles.path(root, tile);
   }
 
-  public void blockUntilDone() {
-    while (true) {
-      synchronized (set) {
-        if (set.isEmpty())
-          break;
-      }
-      try {
-        Thread.sleep(1000);
-      } catch (InterruptedException e) {
-        Thread.currentThread().interrupt();
-      }
+  public boolean isDownloadQueueEmpty() {
+    synchronized (set) {
+      return set.isEmpty();
+    }
+  }
+
+  public void clearQueue() {
+    synchronized (set) {
+      set.clear();
     }
   }
 }
