@@ -1,12 +1,9 @@
 // code by jph
 package ch.alpine.bridge.ref.util;
 
-import java.awt.BorderLayout;
 import java.lang.reflect.Field;
 
 import javax.swing.JComponent;
-import javax.swing.JPanel;
-import javax.swing.JScrollBar;
 import javax.swing.JScrollPane;
 
 import ch.alpine.bridge.ref.FieldPanel;
@@ -70,23 +67,7 @@ public class PanelFieldsEditor extends FieldsEditor {
     return panelBuilder.getJComponent();
   }
 
-  /** @return new instance of scroll panel with panel embedded aligned
-   * at the top of the viewport */
   public JScrollPane createJScrollPane() {
-    // TODO this does not work well for jToolBar
-    JPanel jPanel = new JPanel(new BorderLayout());
-    jPanel.add(getJComponent(), BorderLayout.NORTH);
-    JScrollPane jScrollPane = new JScrollPane(jPanel);
-    // JScrollPane jScrollPane = new JScrollPane(jPanel, JScrollPane.VERTICAL_SCROLLBAR_ALWAYS, JScrollPane.HORIZONTAL_SCROLLBAR_ALWAYS);
-    // TODO min size
-    {
-      JScrollBar jScrollBar = jScrollPane.getHorizontalScrollBar();
-      FieldsEditorParam.GLOBAL.minSize(jScrollBar);
-    }
-    {
-      JScrollBar jScrollBar = jScrollPane.getVerticalScrollBar();
-      FieldsEditorParam.GLOBAL.minSize(jScrollBar);
-    }
-    return jScrollPane;
+    return FieldsEditorParam.GLOBAL.createJScrollPane(getJComponent());
   }
 }

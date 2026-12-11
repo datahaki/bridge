@@ -26,6 +26,7 @@ import javax.swing.WindowConstants;
 import ch.alpine.bridge.awt.ColumnPanel;
 import ch.alpine.bridge.cgr.InstanceDiscovery;
 import ch.alpine.bridge.cgr.InstanceRecord;
+import ch.alpine.bridge.ref.FieldsEditorParam;
 import ch.alpine.tensor.col.ColorDataLists;
 
 public class RunLaunchPad {
@@ -80,9 +81,7 @@ public class RunLaunchPad {
     JPanel contentPane = new JPanel(new BorderLayout());
     JTextField jTextField = new JTextField();
     contentPane.add(jTextField, BorderLayout.NORTH);
-    JPanel jPanel = new JPanel(new BorderLayout());
-    jPanel.add(columnPanel, BorderLayout.NORTH);
-    JScrollPane jScrollPane = new JScrollPane(jPanel);
+    JScrollPane jScrollPane = FieldsEditorParam.GLOBAL.createJScrollPane(columnPanel);
     jScrollPane.getVerticalScrollBar().setUnitIncrement(25);
     contentPane.add(jScrollPane, BorderLayout.CENTER);
     jTextField.addKeyListener(new KeyAdapter() {

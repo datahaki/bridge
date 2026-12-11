@@ -2,6 +2,8 @@
 package ch.alpine.bridge.pro;
 
 import java.awt.Window;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.util.Optional;
 
 import javax.imageio.ImageIO;
@@ -34,7 +36,14 @@ public non-sealed interface WindowProvider extends RunProvider {
       Lease lease = optional.orElseThrow();
       Window window = getWindow();
       ResourceLocator resourceLocator = ResourceLocator.of(getClass());
-      WindowBounds.persistent(window, resourceLocator.properties(WindowBounds.class));
+      WindowBounds manipulateConfig = resourceLocator.tryLoad(new WindowBounds());
+      manipulateConfig.persistent(window);
+      window.addWindowListener(new WindowAdapter() {
+        @Override
+        public void windowClosed(WindowEvent windowEvent) {
+          resourceLocator.trySave(manipulateConfig);
+        }
+      });
       WindowClosed.runs(window, lease::close);
       if (window instanceof JFrame jFrame) {
         jFrame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);

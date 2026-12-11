@@ -13,7 +13,7 @@ import javax.swing.JPanel;
 import javax.swing.JSplitPane;
 import javax.swing.WindowConstants;
 
-import ch.alpine.bridge.awt.WindowBoundsNested;
+import ch.alpine.bridge.awt.WindowBounds;
 import ch.alpine.bridge.io.ResourceLocator;
 import ch.alpine.bridge.ref.FieldsEditorParam;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
@@ -31,7 +31,7 @@ public class Manipulate {
 
   @ReflectionMarker
   public class ManipulateConfig {
-    public final WindowBoundsNested windowBounds = new WindowBoundsNested();
+    public final WindowBounds windowBounds = new WindowBounds();
     public Integer dividerLocation = null;
   }
 
@@ -47,7 +47,7 @@ public class Manipulate {
     jSplitPane.setRightComponent(jPanel);
     {
       JPanel editor = new JPanel(new BorderLayout());
-      editor.add(BorderLayout.NORTH, StaticHelper.createToolbar(jSplitPane));
+      editor.add(BorderLayout.NORTH, CopyExportToolbar.of(jSplitPane));
       PanelFieldsEditor panelFieldsEditor = PanelFieldsEditor.single(object);
       editor.add(BorderLayout.CENTER, panelFieldsEditor.createJScrollPane());
       jSplitPane.setLeftComponent(editor);

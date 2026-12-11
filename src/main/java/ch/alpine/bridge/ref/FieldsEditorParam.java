@@ -12,6 +12,7 @@ import javax.swing.JCheckBox;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JSlider;
 import javax.swing.UIManager;
 import javax.swing.border.EmptyBorder;
@@ -111,5 +112,16 @@ public class FieldsEditorParam {
     if (labelFont_override)
       jLabel.setFont(labelFont);
     return jLabel;
+  }
+
+  /** @return new instance of scroll panel with panel embedded aligned
+   * at the top of the viewport */
+  public JScrollPane createJScrollPane(Component component) {
+    JPanel jPanel = new JPanel(new BorderLayout());
+    jPanel.add(component, BorderLayout.NORTH);
+    JScrollPane jScrollPane = new JScrollPane(jPanel);
+    minSize(jScrollPane.getHorizontalScrollBar());
+    minSize(jScrollPane.getVerticalScrollBar());
+    return jScrollPane;
   }
 }

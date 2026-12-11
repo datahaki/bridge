@@ -23,22 +23,11 @@ import ch.alpine.bridge.lang.FriendlyFormat;
 import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.qty.DateTime;
 
-enum StaticHelper {
+public enum CopyExportToolbar {
   ;
-  private static List<String> stack() {
-    String packageName = StaticHelper.class.getPackageName();
-    List<String> list = new LinkedList<>();
-    StackWalker.getInstance() // this is not a Stream!
-        .forEach(stackFrame -> {
-          if (!stackFrame.getClassName().startsWith(packageName))
-            list.add(stackFrame.getClassName());
-        });
-    return list;
-  }
-
   /** @param container
    * @return toolbar with buttons for "copy" and "export" */
-  public static JToolBar createToolbar(Container container) {
+  public static JToolBar of(Container container) {
     JToolBar jToolBar = new JToolBar();
     jToolBar.setLayout(new FlowLayout(FlowLayout.LEFT));
     jToolBar.setFloatable(false);
@@ -82,5 +71,16 @@ enum StaticHelper {
       jToolBar.add(jButton);
     }
     return jToolBar;
+  }
+
+  private static List<String> stack() {
+    String packageName = CopyExportToolbar.class.getPackageName();
+    List<String> list = new LinkedList<>();
+    StackWalker.getInstance() // this is not a Stream!
+        .forEach(stackFrame -> {
+          if (!stackFrame.getClassName().startsWith(packageName))
+            list.add(stackFrame.getClassName());
+        });
+    return list;
   }
 }
