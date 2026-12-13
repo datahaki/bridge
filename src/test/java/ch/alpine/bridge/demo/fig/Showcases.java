@@ -117,7 +117,7 @@ import ch.alpine.tensor.tmp.ResamplingMethod;
 import ch.alpine.tensor.tmp.TimeSeries;
 import ch.alpine.tensor.tmp.TimeSeriesIntegrate;
 
-public enum Showcases {
+enum Showcases {
   GeoGraphics {
     @Override
     public Show getShow() {

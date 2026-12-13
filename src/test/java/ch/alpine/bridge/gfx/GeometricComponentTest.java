@@ -4,6 +4,7 @@ package ch.alpine.bridge.gfx;
 import java.awt.Container;
 
 import javax.swing.JFrame;
+import javax.swing.SwingUtilities;
 
 import org.junit.jupiter.api.Test;
 
@@ -22,6 +23,6 @@ class GeometricComponentTest implements ManipulateProvider {
   @Test
   void test() {
     JFrame jFrame = new GeometricComponentTest().runStandalone();
-    jFrame.setVisible(false);
+    SwingUtilities.invokeLater(() -> jFrame.setVisible(false));
   }
 }
