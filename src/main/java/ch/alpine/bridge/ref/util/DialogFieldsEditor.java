@@ -16,8 +16,8 @@ import javax.swing.JPanel;
 import javax.swing.JToolBar;
 import javax.swing.WindowConstants;
 
-import ch.alpine.bridge.awt.AwtUtil;
 import ch.alpine.bridge.awt.ContainerDescent;
+import ch.alpine.bridge.awt.CtrlW;
 import ch.alpine.bridge.awt.ScreenRectangles;
 import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.ref.FieldsEditorParam;
@@ -125,7 +125,7 @@ public class DialogFieldsEditor extends JDialog {
     setContentPane(jPanel);
     Dimension dimension = getPreferredSize();
     setSize(new Dimension(dimension.width + MARGIN_WIDTH, dimension.height + MARGIN_HEIGHT));
-    AwtUtil.ctrlW(this);
+    CtrlW.closes(this);
   }
 
   public FieldsEditor fieldsEditor() {

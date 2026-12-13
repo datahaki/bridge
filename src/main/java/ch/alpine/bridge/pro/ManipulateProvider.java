@@ -8,7 +8,7 @@ import javax.imageio.ImageIO;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 
-import ch.alpine.bridge.awt.AwtUtil;
+import ch.alpine.bridge.awt.CtrlW;
 import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.io.ProcessLeaseGuard;
 import ch.alpine.bridge.io.ProcessLeaseGuard.Lease;
@@ -43,9 +43,9 @@ public non-sealed interface ManipulateProvider extends RunProvider {
       WindowClosed.runs(jFrame, this::windowClosed); // custom ops
       WindowClosed.runs(jFrame, () -> resourceLocator.trySave(this)); // store field values
       WindowClosed.runs(jFrame, lease::close);
-      AwtUtil.ctrlW(jFrame);
       SwingUtilities.invokeLater(() -> {
         LookAndFeels.autoDetect();
+        CtrlW.closes(jFrame); // has to come after laf auto detect
         jFrame.setVisible(true);
       });
       return jFrame;
@@ -61,8 +61,10 @@ public non-sealed interface ManipulateProvider extends RunProvider {
     jFrame.setTitle(FriendlyFormat.defaultTitle(getClass()));
     WindowClosed.runs(jFrame, this::windowClosed); // custom ops
     WindowClosed.runs(jFrame, () -> resourceLocator.trySave(this)); // store field values
-    AwtUtil.ctrlW(jFrame);
-    SwingUtilities.invokeLater(() -> jFrame.setVisible(true));
+    SwingUtilities.invokeLater(() -> {
+      CtrlW.closes(jFrame);
+      jFrame.setVisible(true);
+    });
     return jFrame;
   }
 

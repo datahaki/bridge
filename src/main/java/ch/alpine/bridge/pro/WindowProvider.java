@@ -12,7 +12,7 @@ import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 
-import ch.alpine.bridge.awt.AwtUtil;
+import ch.alpine.bridge.awt.CtrlW;
 import ch.alpine.bridge.awt.WindowBounds;
 import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.io.ProcessLeaseGuard;
@@ -49,16 +49,15 @@ public non-sealed interface WindowProvider extends RunProvider {
         jFrame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         if (jFrame.getTitle().isEmpty())
           jFrame.setTitle(FriendlyFormat.defaultTitle(getClass()));
-        AwtUtil.ctrlW(jFrame);
       }
       if (window instanceof JDialog jDialog) {
         jDialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         if (jDialog.getTitle().isEmpty())
           jDialog.setTitle(FriendlyFormat.defaultTitle(getClass()));
-        AwtUtil.ctrlW(jDialog);
       }
       SwingUtilities.invokeLater(() -> {
         LookAndFeels.autoDetect();
+        CtrlW.closes(window);
         window.setVisible(true);
       });
       return window;

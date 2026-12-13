@@ -4,20 +4,11 @@ package ch.alpine.bridge.awt;
 import java.awt.Dimension;
 import java.awt.Point;
 import java.awt.Rectangle;
-import java.awt.event.ActionEvent;
-import java.awt.event.InputEvent;
-import java.awt.event.KeyEvent;
 import java.awt.geom.Point2D;
 
-import javax.swing.AbstractAction;
 import javax.swing.Icon;
-import javax.swing.JComponent;
-import javax.swing.JDialog;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JRootPane;
 import javax.swing.JToolBar;
-import javax.swing.KeyStroke;
 
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
@@ -44,28 +35,6 @@ public enum AwtUtil {
     // jToolBar.addSeparator();
     // jToolBar.add(new JLabel("\u2000"));
     jToolBar.add(new JLabel("\u2000"));
-  }
-
-  /** @param jFrame */
-  public static void ctrlW(JFrame jFrame) {
-    ctrlW(jFrame.getRootPane(), jFrame::dispose);
-  }
-
-  /** @param jDialog */
-  public static void ctrlW(JDialog jDialog) {
-    ctrlW(jDialog.getRootPane(), jDialog::dispose);
-  }
-
-  private static void ctrlW(JRootPane rootPane, Runnable runnable) {
-    KeyStroke ctrlW = KeyStroke.getKeyStroke(KeyEvent.VK_W, InputEvent.CTRL_DOWN_MASK);
-    String actionMapKey = "closeWindow";
-    rootPane.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW).put(ctrlW, actionMapKey);
-    rootPane.getActionMap().put(actionMapKey, new AbstractAction() {
-      @Override
-      public void actionPerformed(ActionEvent e) {
-        runnable.run();
-      }
-    });
   }
 
   /** @param resolution
