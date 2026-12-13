@@ -10,8 +10,8 @@ import ch.alpine.bridge.cgr.InstanceDiscovery;
 import ch.alpine.bridge.cgr.InstanceRecord;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.qty.Timing;
-import ch.alpine.tensor.sca.Round;
 
 /** the motivation for {@link RunProviderTimings} is the following:
  * 
@@ -35,6 +35,6 @@ public enum RunProviderTimings {
     }
     Collections.sort(list, (i1, i2) -> Scalars.compare(map.get(i1), map.get(i2)));
     for (InstanceRecord<RunProvider> instanceRecord : list)
-      IO.println(map.get(instanceRecord).maps(Round._3) + "\t" + instanceRecord);
+      IO.println(map.get(instanceRecord).maps(DecimalForm._3) + "\t" + instanceRecord);
   }
 }

@@ -9,8 +9,8 @@ import ch.alpine.bridge.awt.OffscreenRender;
 import ch.alpine.bridge.cgr.InstanceRecord;
 import ch.alpine.bridge.io.AnsiStyle;
 import ch.alpine.bridge.io.GitHubCI;
+import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.qty.Timing;
-import ch.alpine.tensor.sca.Round;
 
 /** DO NOT USE IN THE APPLICATION LAYER */
 public class SanityCheckRunProvider implements Consumer<InstanceRecord<RunProvider>> {
@@ -26,7 +26,7 @@ public class SanityCheckRunProvider implements Consumer<InstanceRecord<RunProvid
     case ManipulateProvider manipulateProvider -> check(manipulateProvider);
     case VoidProvider voidProvider -> check(voidProvider);
     }
-    GitHubCI.INFO.println("Time elapsed: " + timing.seconds().maps(Round._3));
+    GitHubCI.INFO.println("Time elapsed: " + timing.seconds().maps(DecimalForm._3));
   }
 
   /** function renders content of window offscreen
