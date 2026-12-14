@@ -27,9 +27,9 @@ public class JavaTypeEstimator {
     }
   }
 
-  public static DeclaredType estimateType(Path filePath) {
+  public static DeclaredType estimateType(Path path) {
     try {
-      String code = Files.readString(filePath);
+      String code = Files.readString(path);
       return estimateType(code);
     } catch (IOException e) {
       throw new UncheckedIOException(e);

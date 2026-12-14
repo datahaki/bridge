@@ -6,6 +6,7 @@ import java.lang.reflect.Field;
 import javax.swing.JComponent;
 import javax.swing.JScrollPane;
 
+import ch.alpine.bridge.pro.Manipulate;
 import ch.alpine.bridge.ref.FieldPanel;
 import ch.alpine.bridge.ref.FieldWrap;
 import ch.alpine.bridge.ref.FieldsEditorParam;
@@ -17,13 +18,17 @@ public class PanelFieldsEditor extends FieldsEditor {
     return new PanelFieldsEditor(object, new Rec2PanelBuilder());
   }
 
-  /** @param object
+  /** used in {@link DialogFieldsEditor}
+   * 
+   * @param object
    * @return */
   public static PanelFieldsEditor splits(Object object) {
     return new PanelFieldsEditor(object, new Col2PanelBuilder());
   }
 
-  /** @param object
+  /** used in {@link Manipulate}
+   * 
+   * @param object
    * @return */
   public static PanelFieldsEditor single(Object object) {
     return new PanelFieldsEditor(object, new Col1PanelBuilder());

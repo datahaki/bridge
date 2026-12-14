@@ -17,19 +17,19 @@ class HtmlUtf8Test {
 
   @Test
   void testSimple() throws IOException {
-    Path file = tempDir.resolve("page.html");
-    assertFalse(Files.exists(file));
-    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(file)) {
+    Path path = tempDir.resolve("page.html");
+    assertFalse(Files.exists(path));
+    try (HtmlUtf8 htmlUtf8 = HtmlUtf8.page(path)) {
       htmlUtf8.appendln("some");
     }
-    assertTrue(Files.exists(file));
+    assertTrue(Files.exists(path));
   }
 
   @Test
   void testIndex() {
-    Path file = tempDir.resolve("index.html");
-    assertFalse(Files.exists(file));
-    HtmlUtf8.index(file, "title", "cols", "fl", "vl", "fr", "vr");
-    assertTrue(Files.exists(file));
+    Path path = tempDir.resolve("index.html");
+    assertFalse(Files.exists(path));
+    HtmlUtf8.index(path, "title", "cols", "fl", "vl", "fr", "vr");
+    assertTrue(Files.exists(path));
   }
 }

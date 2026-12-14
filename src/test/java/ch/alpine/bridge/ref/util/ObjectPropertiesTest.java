@@ -50,11 +50,11 @@ class ObjectPropertiesTest {
     simpleParam.nestedParams[1].text = "here!";
     simpleParam.nestedParams[1].anotherParam.color = Color.BLUE;
     simpleParam.nestedParams[1].basic = false;
-    Path file = tempDir.resolve("hereSimple.properties");
-    ObjectProperties.save(simpleParam, file);
+    Path path = tempDir.resolve("hereSimple.properties");
+    ObjectProperties.save(simpleParam, path);
     simpleParam = null;
     SimpleParam simpleCopy = new SimpleParam();
-    ObjectProperties.load(simpleCopy, file);
+    ObjectProperties.load(simpleCopy, path);
     assertEquals(simpleCopy.nestedParams[1].anotherParam.color, Color.BLUE);
     assertFalse(simpleCopy.nestedParams[1].basic);
   }
@@ -72,12 +72,12 @@ class ObjectPropertiesTest {
     simpleParam.nestedParams[1].text = "here!";
     simpleParam.nestedParams[0].anotherParam.color = Color.PINK;
     simpleParam.nestedParams[1].basic = false;
-    Path file = tempDir.resolve("fileTryAndSave.properties");
-    assertFalse(Files.exists(file));
-    ObjectProperties.trySave(simpleParam, file);
-    assertTrue(Files.exists(file));
-    SimpleParam simplePar = ObjectProperties.tryLoad(new SimpleParam(), file);
-    Files.delete(file);
+    Path path = tempDir.resolve("fileTryAndSave.properties");
+    assertFalse(Files.exists(path));
+    ObjectProperties.trySave(simpleParam, path);
+    assertTrue(Files.exists(path));
+    SimpleParam simplePar = ObjectProperties.tryLoad(new SimpleParam(), path);
+    Files.delete(path);
     assertEquals(ObjectProperties.list(simplePar), ObjectProperties.list(simpleParam));
   }
 
@@ -95,11 +95,11 @@ class ObjectPropertiesTest {
     simpleLaram.nestedParams.get(1).text = "new text";
     simpleLaram.nestedParams.get(1).scalar = Rational.HALF;
     String string1 = ObjectProperties.join(simpleLaram);
-    Path file = tempDir.resolve("here2.properties");
-    ObjectProperties.save(simpleLaram, file);
+    Path path = tempDir.resolve("here2.properties");
+    ObjectProperties.save(simpleLaram, path);
     simpleLaram = null;
     SimpleLaram simpleCopy = new SimpleLaram();
-    ObjectProperties.load(simpleCopy, file);
+    ObjectProperties.load(simpleCopy, path);
     String string2 = ObjectProperties.join(simpleCopy);
     assertEquals(simpleCopy.nestedParams.get(1).text, "new text");
     assertEquals(simpleCopy.nestedParams.get(1).scalar, Rational.HALF);
@@ -156,10 +156,10 @@ class ObjectPropertiesTest {
     V011Param v011Param1 = new V011Param(3);
     v011Param1.anotherParam.file = new File("c:\\windows\\here.txt");
     v011Param1.string = "abc\u00a3 here more\njaja\tasd\u3000special";
-    Path file = tempDir.resolve("exportSaveLoad.properties");
-    ObjectProperties.save(v011Param1, file);
+    Path path = tempDir.resolve("exportSaveLoad.properties");
+    ObjectProperties.save(v011Param1, path);
     V011Param v011Param2 = new V011Param(3);
-    ObjectProperties.load(v011Param2, file);
+    ObjectProperties.load(v011Param2, path);
     assertTrue(Cacheables.deepEquals(v011Param1, v011Param2));
   }
 
@@ -180,10 +180,10 @@ class ObjectPropertiesTest {
     timeParam.dateTime = LocalDateTime.of(2020, 1, 1, 0, 0);
     timeParam.date = LocalDate.of(1923, 12, 31);
     timeParam.time = LocalTime.of(23, 59, 33);
-    Path file = tempDir.resolve("fileTimeParam.properties");
-    ObjectProperties.save(timeParam, file);
+    Path path = tempDir.resolve("fileTimeParam.properties");
+    ObjectProperties.save(timeParam, path);
     timeParam = new TimeParam();
-    ObjectProperties.load(timeParam, file);
+    ObjectProperties.load(timeParam, path);
     assertEquals(timeParam.dateTime.toString(), "2020-01-01T00:00");
     assertEquals(timeParam.date.toString(), "1923-12-31");
     assertEquals(timeParam.time.toString(), "23:59:33");
@@ -196,20 +196,20 @@ class ObjectPropertiesTest {
     v011Param.another.set(1, null);
     ObjectProperties.list(v011Param);
     ObjectProperties.join(v011Param);
-    Path file = tempDir.resolve("here4.properties");
-    ObjectProperties.save(v011Param, file);
-    ObjectProperties.load(new V011Param(1), file);
-    ObjectProperties.load(new V011Param(2), file);
+    Path path = tempDir.resolve("here4.properties");
+    ObjectProperties.save(v011Param, path);
+    ObjectProperties.load(new V011Param(1), path);
+    ObjectProperties.load(new V011Param(2), path);
   }
 
   @Test
   void testRecreate() throws IOException {
     ClipParam clipParam = new ClipParam();
     clipParam.clipReal = Clips.interval(9, 10);
-    Path file = tempDir.resolve("here3.properties");
-    ObjectProperties.save(clipParam, file);
+    Path path = tempDir.resolve("here3.properties");
+    ObjectProperties.save(clipParam, path);
     ClipParam clipParam2 = new ClipParam();
-    ObjectProperties.load(clipParam2, file);
+    ObjectProperties.load(clipParam2, path);
     assertEquals(clipParam2.clipReal, Clips.interval(9, 10));
   }
 

@@ -54,7 +54,9 @@ final class Col2PanelBuilder implements PanelBuilder {
     gridBagConstraints.gridwidth = 1;
     gridBagConstraints.gridx = 0;
     gridBagConstraints.weightx = 0;
-    JLabel jLabel = createJLabel(key, field, null);
+    JLabel jLabel = StaticHelper.COMPACT.contains(field.getType()) //
+        ? new JLabel("")
+        : createJLabel(key, field, null);
     jLabel.setToolTipText(FieldToolTip.of(field));
     jPanel.add(jLabel, gridBagConstraints);
     // ---

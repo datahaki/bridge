@@ -7,5 +7,9 @@ import ch.alpine.bridge.util.Fuse;
 
 enum StaticHelper {
   ;
-  static final Set<Class<?>> COMPACT = Set.of(Fuse.class, Boolean.class);
+  /** field editor (e.g. JButton, JCheckBox) contains label
+   * and thus omit title label */
+  public static final Set<Class<?>> COMPACT = Set.of( //
+      Fuse.class, //
+      Boolean.class);
 }

@@ -42,12 +42,12 @@ class ZipDirectoryTest {
 
   @Test
   void testBinary() throws IOException {
-    Path file = tempDir.resolve("file");
-    assertFalse(Files.exists(file));
+    Path path = tempDir.resolve("file");
+    assertFalse(Files.exists(path));
     {
       byte[] array = Primitives.toByteArray(RandomVariate.of(UniformDistribution.unit(), 23948));
-      Files.write(file, array);
-      byte[] read = Files.readAllBytes(file);
+      Files.write(path, array);
+      byte[] read = Files.readAllBytes(path);
       assertArrayEquals(array, read);
     }
   }

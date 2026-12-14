@@ -23,14 +23,14 @@ class ResourceLocatorTest {
   void test() {
     ResourceLocator resourceLocator = new ResourceLocator(tempDir);
     assertEquals(resourceLocator.resolve(""), tempDir);
-    Path file = resourceLocator.properties(getClass());
-    assertFalse(Files.isRegularFile(file));
+    Path path = resourceLocator.properties(getClass());
+    assertFalse(Files.isRegularFile(path));
     resourceLocator.tryLoad(new ResourceLocatorTest());
     resourceLocator.trySave(new ResourceLocatorTest());
     ResourceLocator rl2 = resourceLocator.sub("here");
-    Path path = tempDir.resolve("here");
-    assertTrue(Files.isDirectory(path));
-    assertEquals(rl2.resolve(""), path);
+    Path node = tempDir.resolve("here");
+    assertTrue(Files.isDirectory(node));
+    assertEquals(rl2.resolve(""), node);
   }
 
   @Test

@@ -22,18 +22,18 @@ class PropertiesExtTest {
   @Test
   void testStoreLoadISO8859_1() throws IOException {
     final String string = "special\u00e3tab\tnewline\nbackslash\\termination";
-    Path file = tempDir.resolve("sample1.properties");
+    Path path = tempDir.resolve("sample1.properties");
     Charset charset = StandardCharsets.ISO_8859_1;
     {
       Properties properties = new Properties();
       properties.setProperty("key", string);
-      try (BufferedWriter fileWriter = Files.newBufferedWriter(file, charset)) {
+      try (BufferedWriter fileWriter = Files.newBufferedWriter(path, charset)) {
         properties.store(fileWriter, null);
       }
     }
     {
       Properties properties = new Properties();
-      try (BufferedReader fileWriter = Files.newBufferedReader(file, charset)) {
+      try (BufferedReader fileWriter = Files.newBufferedReader(path, charset)) {
         properties.load(fileWriter);
       }
       String property = properties.getProperty("key");
@@ -44,18 +44,18 @@ class PropertiesExtTest {
   @Test
   void testStoreLoadUTF8() throws IOException {
     final String string = "special\u00e3tab\tnewline\nbackslash\\termination\u3000&#blub";
-    Path file = tempDir.resolve("sample2.properties");
+    Path path = tempDir.resolve("sample2.properties");
     Charset charset = StandardCharsets.UTF_8;
     {
       Properties properties = new Properties();
       properties.setProperty("key", string);
-      try (BufferedWriter fileWriter = Files.newBufferedWriter(file, charset)) {
+      try (BufferedWriter fileWriter = Files.newBufferedWriter(path, charset)) {
         properties.store(fileWriter, null);
       }
     }
     {
       Properties properties = new Properties();
-      try (BufferedReader fileWriter = Files.newBufferedReader(file, charset)) {
+      try (BufferedReader fileWriter = Files.newBufferedReader(path, charset)) {
         properties.load(fileWriter);
       }
       String property = properties.getProperty("key");

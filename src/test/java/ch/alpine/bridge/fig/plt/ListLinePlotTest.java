@@ -114,8 +114,8 @@ class ListLinePlotTest {
     Tensor domain4 = Tensors.vector(1, 3, 2, 5, 4).multiply(RealScalar.of(0.2));
     show.add(ListLinePlot.of(domain4.maps(suoX), domain4.maps(suoY)));
     // ChartFactory.setChartTheme(ChartTheme.STANDARD);
-    Path file = tempDir.resolve(ListPlot.class.getSimpleName() + "Some.png");
-    new Rasterize(show, new Dimension(500, 300)).export(file);
+    Path path = tempDir.resolve(ListPlot.class.getSimpleName() + "Some.png");
+    new Rasterize(show, new Dimension(500, 300)).export(path);
   }
 
   @Test
@@ -190,11 +190,11 @@ class ListLinePlotTest {
   void testEmptyPass() throws IOException {
     Show show = new Show();
     show.add(ListLinePlot.of(Tensors.empty()));
-    Path file = tempDir.resolve("filePass.png");
-    assertFalse(Files.isRegularFile(file));
-    new Rasterize(show, new Dimension(100, 100)).export(file);
-    assertTrue(Files.isRegularFile(file));
-    assertTrue(Files.isWritable(file));
+    Path path = tempDir.resolve("filePass.png");
+    assertFalse(Files.isRegularFile(path));
+    new Rasterize(show, new Dimension(100, 100)).export(path);
+    assertTrue(Files.isRegularFile(path));
+    assertTrue(Files.isWritable(path));
   }
 
   @Test

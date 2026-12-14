@@ -71,14 +71,14 @@ class DeleteDirectoryTest {
     Path folder1 = HomeDirectory.Downloads.mk_dirs(getClass().getSimpleName() + "NotFound1234");
     Path folder2 = HomeDirectory.Downloads.resolve(getClass().getSimpleName() + "NotFound1235");
     {
-      Path file1 = folder1.resolve("dummy.txt");
-      Files.createFile(file1);
+      Path path1 = folder1.resolve("dummy.txt");
+      Files.createFile(path1);
     }
     Files.move(folder1, folder2);
     assertTrue(Files.isDirectory(folder2));
-    Path file2 = folder2.resolve("dummy.txt");
-    assertTrue(Files.isRegularFile(file2));
-    Files.delete(file2);
+    Path path2 = folder2.resolve("dummy.txt");
+    assertTrue(Files.isRegularFile(path2));
+    Files.delete(path2);
     Files.delete(folder2);
   }
 }
