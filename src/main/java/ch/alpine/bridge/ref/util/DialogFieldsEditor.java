@@ -11,6 +11,7 @@ import java.lang.reflect.InvocationTargetException;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Consumer;
+import java.util.stream.Stream;
 
 import javax.swing.JButton;
 import javax.swing.JDialog;
@@ -20,6 +21,7 @@ import javax.swing.JToolBar;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 
+import ch.alpine.bridge.awt.CtrlW;
 import ch.alpine.bridge.awt.ScreenRectangles;
 import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.ref.FieldsEditorParam;
@@ -60,8 +62,9 @@ public class DialogFieldsEditor extends JDialog {
    * @throws InterruptedException
    * @throws InvocationTargetException */
   @SuppressWarnings("unchecked")
-  public static <T> Optional<T> block(Component parentComponent, T object, String title) {
+  public static <T> Optional<T> block(Component parentComponent, T object, String title, Runnable... runnables) {
     DialogFieldsEditor dialogFieldsEditor = new DialogFieldsEditor(parentComponent, title, true, object);
+    Stream.of(runnables).forEach(dialogFieldsEditor.fieldsEditor()::addUniversalListener);
     dialogFieldsEditor.setLocationRelativeTo(parentComponent);
     ScreenRectangles.create().placement(dialogFieldsEditor);
     try {
@@ -96,6 +99,7 @@ public class DialogFieldsEditor extends JDialog {
         cancel();
       }
     });
+    CtrlW.closes(this);
     // ---
     JPanel jPanel = new JPanel(new BorderLayout());
     jPanel.add(panelFieldsEditor.createJScrollPane(), BorderLayout.CENTER);
@@ -148,7 +152,7 @@ public class DialogFieldsEditor extends JDialog {
     dispose();
   }
 
-  /** @return optional that is non-empty with given object only if user has pressed button "Ok" */
+  /** @return optional that is non-empty with given object only if user has pressed button "Done" */
   public Optional<Object> getSelection() {
     return status //
         ? Optional.of(object)

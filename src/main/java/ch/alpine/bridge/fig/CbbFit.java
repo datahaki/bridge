@@ -15,7 +15,7 @@ public enum CbbFit {
    * 
    * @param a
    * @param b for instance {rectangle.width, rectangle.height} available canvas
-   * @return */
+   * @return optimal scaled version of input tensor a */
   public static Optional<Tensor> inside(Tensor a, Tensor b) {
     int n = a.length();
     VectorQ.requireLength(b, n);
@@ -34,7 +34,7 @@ public enum CbbFit {
    * 
    * @param a
    * @param b for instance {rectangle.width, rectangle.height} available canvas
-   * @return */
+   * @return optimal scaled version of input tensor a */
   public static Optional<Tensor> outside(Tensor a, Tensor b) {
     int n = a.length();
     VectorQ.requireLength(b, n);

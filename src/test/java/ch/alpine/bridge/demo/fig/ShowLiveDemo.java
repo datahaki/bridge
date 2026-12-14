@@ -2,14 +2,11 @@
 package ch.alpine.bridge.demo.fig;
 
 import java.awt.BorderLayout;
+import java.awt.Container;
 import java.awt.FlowLayout;
-import java.awt.Window;
-import java.awt.event.WindowAdapter;
-import java.awt.event.WindowEvent;
 import java.util.Timer;
 import java.util.TimerTask;
 
-import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JToolBar;
 
@@ -17,7 +14,7 @@ import ch.alpine.bridge.demo.fig.ShowComponentDemo.OptUser;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.ShowComponent;
 import ch.alpine.bridge.fig.plt.TsPlot;
-import ch.alpine.bridge.pro.WindowProvider;
+import ch.alpine.bridge.pro.ManipulateProvider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.ref.util.FieldsEditor;
 import ch.alpine.bridge.ref.util.ToolbarFieldsEditor;
@@ -30,14 +27,14 @@ import ch.alpine.tensor.tmp.ResamplingMethod;
 import ch.alpine.tensor.tmp.TimeSeries;
 
 @ReflectionMarker
-class ShowLiveDemo implements WindowProvider {
-  private final JFrame jFrame = new JFrame();
+class ShowLiveDemo implements ManipulateProvider {
   private final TimeSeries timeSeries = TimeSeries.empty(ResamplingMethod.LINEAR_INTERPOLATION);
   private final Show show = new Show();
   private final ShowComponent showComponent = new ShowComponent();
   // ---
   public final OptUser optUserX = new OptUser();
   public final OptUser optUserY = new OptUser();
+  private final Timer timer = new Timer();
 
   public ShowLiveDemo() {
     show.add(TsPlot.of(timeSeries)).setLabel("time series");
@@ -51,29 +48,17 @@ class ShowLiveDemo implements WindowProvider {
       jPanel.add(BorderLayout.NORTH, jToolBar);
     }
     jPanel.add(BorderLayout.CENTER, showComponent);
-    jFrame.addWindowListener(new WindowAdapter() {
-      Timer timer;
-
-      @Override
-      public void windowOpened(WindowEvent e) {
-        timer = new Timer();
-        timer.schedule(new TimerTask() {
-          @Override
-          public void run() {
-            timeSeries.insert(DateTime.now(), RandomVariate.of(NormalDistribution.standard()));
-            show.setCbb(CoordinateBoundingBox.of(timeSeries.domain(), Clips.absolute(3)));
-            showComponent.repaint();
-            // System.out.println("repaint");
-          }
-        }, 1000, 100);
-      }
-
-      @Override
-      public void windowClosed(WindowEvent e) {
-        timer.cancel();
-      }
-    });
-    jFrame.setContentPane(jPanel);
+    {
+      timer.schedule(new TimerTask() {
+        @Override
+        public void run() {
+          timeSeries.insert(DateTime.now(), RandomVariate.of(NormalDistribution.standard()));
+          show.setCbb(CoordinateBoundingBox.of(timeSeries.domain(), Clips.absolute(3)));
+          showComponent.repaint();
+          // System.out.println("repaint");
+        }
+      }, 1000, 100);
+    }
   }
 
   private void update() {
@@ -83,8 +68,13 @@ class ShowLiveDemo implements WindowProvider {
   }
 
   @Override
-  public Window getWindow() {
-    return jFrame;
+  public Container getContainer() {
+    return showComponent;
+  }
+
+  @Override
+  public void windowClosed() {
+    timer.cancel();
   }
 
   static void main() {
