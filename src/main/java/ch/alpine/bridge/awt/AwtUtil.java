@@ -50,6 +50,10 @@ public enum AwtUtil {
         Round.intValueExact(factor.multiply(RealScalar.of(height))));
   }
 
+  /** @param dur_tpp
+   * @param width
+   * @param height
+   * @return dimension that does not exceed width x height */
   public static Dimension aspect(Scalar dur_tpp, int width, int height) {
     Scalar factor = Sqrt.FUNCTION.apply( //
         dur_tpp.divide(RealScalar.of(Math.multiplyExact(width, height))));

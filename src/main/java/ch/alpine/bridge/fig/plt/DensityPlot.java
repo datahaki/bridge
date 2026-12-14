@@ -3,13 +3,13 @@ package ch.alpine.bridge.fig.plt;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.awt.geom.Point2D;
 import java.awt.image.BufferedImage;
 import java.util.Objects;
 import java.util.Optional;
 
 import ch.alpine.bridge.awt.AwtUtil;
-import ch.alpine.bridge.awt.ScalableImage;
 import ch.alpine.bridge.fig.BackgroundPlotMarker;
 import ch.alpine.bridge.fig.BarLegend;
 import ch.alpine.bridge.fig.BarLegendPlot;
@@ -71,7 +71,7 @@ public class DensityPlot extends BarLegendPlot implements BackgroundPlotMarker {
   }
 
   // ---
-  private record Inner(ScalableImage scalableImage, Clip clip) {
+  private record Inner(BufferedImage bufferedImage, Clip clip) {
   }
 
   private final Cache<Meshgrid, Inner> cache = Cache.of(this::recompute, 1);
@@ -109,10 +109,16 @@ public class DensityPlot extends BarLegendPlot implements BackgroundPlotMarker {
         Meshgrid meshgrid = Meshgrid.of( //
             comp_cbb, //
             AwtUtil.aspect(RENDER_TIME_TARGET.multiply(pixel_per_s), width, height));
+        ImageResize imageResize = isDiscrete() //
+            ? ImageResize.DEGREE_0
+            : ImageResize.DEGREE_1;
+        graphics.setRenderingHint(RenderingHints.KEY_INTERPOLATION, imageResize.interpolationHint());
         graphics.drawImage( //
-            cache.apply(meshgrid).scalableImage.getScaledInstance(ImageResize.DEGREE_3, width, height), //
+            cache.apply(meshgrid).bufferedImage, //
             (int) ul.getX(), //
             (int) ul.getY(), //
+            width, //
+            height, //
             null);
         // debug info
         graphics.setColor(new Color(128, 128, 128, 128));
@@ -135,14 +141,18 @@ public class DensityPlot extends BarLegendPlot implements BackgroundPlotMarker {
   private Inner compute(Meshgrid meshgrid) {
     // TODO control whether to rescale differently, but how?
     boolean parallel = !flags.contains(PlotOption.SEQUENTIAL);
-    if (colorDataGradient instanceof ColorDataIndexed) {
+    if (isDiscrete()) {
       Tensor tensor = meshgrid.image(parallel, sbo);
       BufferedImage bufferedImage = ImageFormat.of(tensor.maps(colorDataGradient));
-      return new Inner(new ScalableImage(bufferedImage), null);
+      return new Inner(bufferedImage, null);
     }
     Rescale rescale = new Rescale(meshgrid.image(parallel, sbo));
     BufferedImage bufferedImage = ImageFormat.of(rescale.result().maps(colorDataGradient));
-    return new Inner(new ScalableImage(bufferedImage), rescale.clip());
+    return new Inner(bufferedImage, rescale.clip());
+  }
+
+  private boolean isDiscrete() {
+    return colorDataGradient instanceof ColorDataIndexed;
   }
 
   @Override

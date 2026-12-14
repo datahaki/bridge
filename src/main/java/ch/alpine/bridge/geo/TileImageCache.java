@@ -3,6 +3,7 @@ package ch.alpine.bridge.geo;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.net.ConnectException;
 import java.net.URI;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -74,9 +75,12 @@ public class TileImageCache {
           Files.write(path, data);
           IO.println("uri " + uri);
         }
-      } catch (Exception exception) {
+        // ConnectException
+      } catch (ConnectException exception) {
         if (fuse.getAndClear())
-          exception.printStackTrace();
+          System.err.println("ConnectException tile download failed.");
+      } catch (Exception exception) {
+        exception.printStackTrace();
       }
   }
 

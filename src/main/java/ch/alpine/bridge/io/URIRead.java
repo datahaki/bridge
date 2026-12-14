@@ -13,8 +13,11 @@ import java.time.Duration;
  * <a href="https://reference.wolfram.com/language/ref/URLRead.html">URLRead</a> */
 public enum URIRead {
   ;
+  private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(10);
+  private static final Duration REQUEST_TIMEOUT = Duration.ofSeconds(30);
+  // ---
   private static final HttpClient HTTP_CLIENT = HttpClient.newBuilder() //
-      .connectTimeout(Duration.ofSeconds(10)) //
+      .connectTimeout(CONNECT_TIMEOUT) //
       .followRedirects(HttpClient.Redirect.NORMAL) //
       .build();
 
@@ -25,7 +28,7 @@ public enum URIRead {
   public static byte[] of(URI uri) throws IOException, InterruptedException {
     HttpRequest httpRequest = HttpRequest.newBuilder() //
         .uri(uri) //
-        .timeout(Duration.ofSeconds(30)) //
+        .timeout(REQUEST_TIMEOUT) //
         .GET() //
         .build();
     return HTTP_CLIENT.send( //
