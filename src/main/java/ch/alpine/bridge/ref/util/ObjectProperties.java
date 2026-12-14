@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.Reader;
 import java.io.StringReader;
+import java.io.UncheckedIOException;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -37,8 +38,8 @@ import ch.alpine.tensor.io.Import;
  * value is retained. */
 public enum ObjectProperties {
   ;
-  public static final ThreadLocal<Boolean> LOAD_FAIL = ThreadLocal.withInitial(() -> false);
-  public static final ThreadLocal<Boolean> SAVE_FAIL = ThreadLocal.withInitial(() -> false);
+  public static final ThreadLocal<Boolean> PRINT_FAIL_LOAD = ThreadLocal.withInitial(() -> false);
+  public static final ThreadLocal<Boolean> PRINT_FAIL_SAVE = ThreadLocal.withInitial(() -> false);
   /** charset UTF-8 guarantees the storage and loading of special
    * characters such as Chinese characters.
    * As of Java 18, the default charset is UTF-8. */
@@ -92,7 +93,7 @@ public enum ObjectProperties {
       save(object, path);
       return true;
     } catch (Exception exception) {
-      if (SAVE_FAIL.get())
+      if (PRINT_FAIL_SAVE.get())
         System.err.println("save fail: " + path);
     }
     return false;
@@ -116,7 +117,7 @@ public enum ObjectProperties {
     try {
       load(object, path);
     } catch (Exception exception) {
-      if (LOAD_FAIL.get())
+      if (PRINT_FAIL_LOAD.get())
         System.err.println("load fail: " + path);
     }
     return object;
@@ -190,8 +191,8 @@ public enum ObjectProperties {
       Properties properties = new Properties();
       properties.load(reader);
       set(object, properties);
-    } catch (Exception exception) {
-      throw new RuntimeException(exception);
+    } catch (IOException exception) {
+      throw new UncheckedIOException(exception);
     }
   }
 }

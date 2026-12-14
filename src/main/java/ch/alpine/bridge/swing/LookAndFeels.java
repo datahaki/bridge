@@ -49,7 +49,11 @@ public enum LookAndFeels {
     if (SwingUtilities.isEventDispatchThread())
       apply();
     else
-      SwingUtilities.invokeLater(this::apply);
+      try {
+        SwingUtilities.invokeAndWait(this::apply);
+      } catch (Exception exception) {
+        throw new RuntimeException(exception);
+      }
   }
 
   private void apply() {
@@ -66,12 +70,12 @@ public enum LookAndFeels {
     }
   }
 
+  public static void autoDetect() {
+    OperatingSystem.get().lookAndFeels().updateComponentTreeUI();
+  }
+
   @PackageTestAccess
   static List<LookAndFeels> standard() {
     return List.of(DEFAULT, DARK, LIGHT, CDE_MOTIF, DRACULA, INTELLI_J);
-  }
-
-  public static void autoDetect() {
-    OperatingSystem.get().lookAndFeels().updateComponentTreeUI();
   }
 }

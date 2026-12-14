@@ -5,6 +5,9 @@ import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.lang.reflect.InvocationTargetException;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -14,10 +17,9 @@ import javax.swing.JDialog;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JToolBar;
+import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 
-import ch.alpine.bridge.awt.ContainerDescent;
-import ch.alpine.bridge.awt.CtrlW;
 import ch.alpine.bridge.awt.ScreenRectangles;
 import ch.alpine.bridge.awt.WindowClosed;
 import ch.alpine.bridge.ref.FieldsEditorParam;
@@ -47,31 +49,35 @@ public class DialogFieldsEditor extends JDialog {
     if (Objects.nonNull(consumer))
       WindowClosed.runs(dialogFieldsEditor, () -> dialogFieldsEditor.getSelection().ifPresent(consumer));
     ScreenRectangles.create().placement(dialogFieldsEditor);
-    dialogFieldsEditor.setVisible(true);
+    SwingUtilities.invokeLater(() -> dialogFieldsEditor.setVisible(true));
     return dialogFieldsEditor;
   }
 
   /** @param parentComponent
    * @param object
    * @param title
-   * @return */
+   * @return
+   * @throws InterruptedException
+   * @throws InvocationTargetException */
   @SuppressWarnings("unchecked")
   public static <T> Optional<T> block(Component parentComponent, T object, String title) {
     DialogFieldsEditor dialogFieldsEditor = new DialogFieldsEditor(parentComponent, title, true, object);
     dialogFieldsEditor.setLocationRelativeTo(parentComponent);
     ScreenRectangles.create().placement(dialogFieldsEditor);
-    // WindowClosed.runs(dialogFieldsEditor, () -> System.out.println("CLOSED ACTION"));
-    IO.println("set vis");
-    dialogFieldsEditor.setVisible(true);
-    IO.println("blocked release");
+    try {
+      SwingUtilities.invokeAndWait(() -> dialogFieldsEditor.setVisible(true));
+    } catch (Exception exception) {
+      throw new RuntimeException(exception);
+    }
     return dialogFieldsEditor.getSelection().map(obj -> (T) obj);
   }
 
   // ---
   private final Object object;
-  private final PanelFieldsEditor panelFieldsEditor;
+  /** string expression of initial content of object */
   private final String fallback;
-  private boolean status = false;
+  private final PanelFieldsEditor panelFieldsEditor;
+  private volatile boolean status = false;
 
   /** @param parentComponent may be null
    * @param title of dialog window, may be null
@@ -81,10 +87,15 @@ public class DialogFieldsEditor extends JDialog {
   private DialogFieldsEditor(Component parentComponent, String title, boolean modal, Object object) {
     super(JOptionPane.getFrameForComponent(parentComponent), title, modal);
     this.object = Objects.requireNonNull(object);
-    panelFieldsEditor = PanelFieldsEditor.splits(object);
     fallback = ObjectProperties.join(object);
-    setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-    WindowClosed.runs(this, this::cancel);
+    panelFieldsEditor = PanelFieldsEditor.splits(object);
+    setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
+    addWindowListener(new WindowAdapter() {
+      @Override
+      public void windowClosing(WindowEvent windowEvent) {
+        cancel();
+      }
+    });
     // ---
     JPanel jPanel = new JPanel(new BorderLayout());
     jPanel.add(panelFieldsEditor.createJScrollPane(), BorderLayout.CENTER);
@@ -125,11 +136,16 @@ public class DialogFieldsEditor extends JDialog {
     setContentPane(jPanel);
     Dimension dimension = getPreferredSize();
     setSize(new Dimension(dimension.width + MARGIN_WIDTH, dimension.height + MARGIN_HEIGHT));
-    CtrlW.closes(this);
   }
 
   public FieldsEditor fieldsEditor() {
     return panelFieldsEditor;
+  }
+
+  /** function is invoked when (x), or cancel button is pressed */
+  private void cancel() {
+    ObjectProperties.part(object, fallback);
+    dispose();
   }
 
   /** @return optional that is non-empty with given object only if user has pressed button "Ok" */
@@ -137,11 +153,5 @@ public class DialogFieldsEditor extends JDialog {
     return status //
         ? Optional.of(object)
         : Optional.empty();
-  }
-
-  private void cancel() {
-    ContainerDescent.setEnabled(panelFieldsEditor.getJComponent(), false);
-    ObjectProperties.part(object, fallback);
-    dispose();
   }
 }
