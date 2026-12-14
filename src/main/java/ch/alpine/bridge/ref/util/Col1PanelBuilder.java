@@ -3,6 +3,8 @@ package ch.alpine.bridge.ref.util;
 
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.lang.reflect.Field;
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -20,6 +22,12 @@ import ch.alpine.bridge.ref.ann.FieldLabels;
 final class Col1PanelBuilder implements PanelBuilder {
   private static final int VGAP = 3;
   private final Deque<ColumnPanel> deque = new ArrayDeque<>();
+  // private static final String DEFL = " \u25bc ";
+  // private static final String INFL = " \u25b6 ";
+  // private static final String DEFL = " \u25cf ";
+  // private static final String INFL = " \u25cb ";
+  private static final String DEFL = "\u2a00 ";
+  private static final String INFL = "\u2a01 ";
 
   public Col1PanelBuilder() {
     deque.add(new ColumnPanel());
@@ -32,12 +40,23 @@ final class Col1PanelBuilder implements PanelBuilder {
 
   @Override
   public void push(String key, Field field, Integer index) {
+    JLabel jLabel = FieldsEditorParam.GLOBAL.createLabel(FieldLabels.of(key, field, index));
+    final String string = jLabel.getText();
+    jLabel.setText(DEFL + string);
     {
-      JLabel jLabel = FieldsEditorParam.GLOBAL.createLabel(FieldLabels.of(key, field, index));
       jLabel.setFont(jLabel.getFont().deriveFont(Font.BOLD));
       deque.peek().add(jLabel);
     }
     ColumnPanel columnPanel = new ColumnPanel();
+    jLabel.addMouseListener(new MouseAdapter() {
+      @Override
+      public void mouseClicked(MouseEvent e) {
+        boolean visible = !columnPanel.isVisible();
+        jLabel.setText((visible ? DEFL : INFL) + string);
+        columnPanel.setVisible(visible);
+        jLabel.getParent().validate();
+      }
+    });
     columnPanel.setBorder(new LeftGrayLineBorder(3, FieldsEditorParam.GLOBAL.insetLeft, 0, 0));
     deque.push(columnPanel);
   }
