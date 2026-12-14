@@ -42,8 +42,4 @@ public interface FieldWrap {
    * @param value may be null
    * @return */
   FieldPanel createFieldPanel(Object object, Object value);
-
-  default FieldPanel createFieldPanelToolbar(Object object, Object value, String text) {
-    return createFieldPanel(object, value);
-  }
 }
