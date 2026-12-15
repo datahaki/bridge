@@ -6,6 +6,7 @@ import java.lang.annotation.Annotation;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
+import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
@@ -63,9 +64,9 @@ public class InvalidFieldDetection extends ObjectFieldIo {
     {
       valid &= require(field, FieldClip.class, Scalar.class, Clip.class, Integer.class);
       valid &= require(field, FieldSlider.class, Scalar.class, Clip.class, Integer.class);
-      valid &= require(field, FieldExistingDirectory.class, File.class);
-      valid &= require(field, FieldExistingFile.class, File.class);
-      valid &= require(field, FieldFileExtension.class, File.class);
+      valid &= require(field, FieldExistingDirectory.class, Path.class, File.class);
+      valid &= require(field, FieldExistingFile.class, Path.class, File.class);
+      valid &= require(field, FieldFileExtension.class, Path.class, File.class);
     }
     {
       if (field.getType().equals(Fuse.class))

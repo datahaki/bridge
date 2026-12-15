@@ -6,6 +6,7 @@ import java.awt.Font;
 import java.awt.Rectangle;
 import java.io.File;
 import java.lang.reflect.Field;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -30,6 +31,7 @@ public enum FieldWraps {
     map.put(Fuse.class, FuseFieldWrap::new);
     map.put(Integer.class, IntegerFieldWrap::new);
     map.put(File.class, FileFieldWrap::new);
+    map.put(Path.class, PathFieldWrap::new);
     map.put(Color.class, ColorFieldWrap::new);
     map.put(Font.class, FontFieldWrap::new);
     map.put(LocalDate.class, LocalDateFieldWrap::new);

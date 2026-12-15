@@ -3,12 +3,14 @@ package ch.alpine.bridge.demo.ref;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.nio.file.Path;
 import java.time.LocalDate;
 
 import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.bridge.ref.ann.FieldSlider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.util.Fuse;
+import ch.alpine.tensor.ext.HomeDirectory;
 import ch.alpine.tensor.mat.re.Pivots;
 
 @ReflectionMarker
@@ -30,6 +32,7 @@ class GuiDevel {
   @FieldSlider(showValue = true, showRange = true)
   public Integer integer = 123;
   public LocalDate localDate = LocalDate.now();
+  public Path path = HomeDirectory.Database.resolve("some");
   public final NestA nestA = new NestA();
   public Boolean binary = false;
   public transient Fuse fuse = Fuse.init();
