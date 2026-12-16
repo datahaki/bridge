@@ -5,6 +5,8 @@ import java.awt.BorderLayout;
 import java.awt.Container;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.util.IdentityHashMap;
+import java.util.Map;
 import java.util.Objects;
 import java.util.function.Supplier;
 
@@ -17,6 +19,7 @@ import ch.alpine.bridge.awt.WindowBounds;
 import ch.alpine.bridge.io.ResourceLocator;
 import ch.alpine.bridge.ref.FieldsEditorParam;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.bridge.ref.util.FieldsEditor;
 import ch.alpine.bridge.ref.util.PanelFieldsEditor;
 
 /** inspired by
@@ -29,6 +32,14 @@ public class Manipulate {
     return new Manipulate(object, function).jFrame;
   }
 
+  private static final Map<Object, FieldsEditor> MAP = new IdentityHashMap<>();
+
+  public static void update(Object object) {
+    FieldsEditor fieldsEditor = MAP.get(object);
+    if (Objects.nonNull(fieldsEditor))
+      fieldsEditor.updateJComponents();
+  }
+
   @ReflectionMarker
   public class ManipulateConfig {
     public final WindowBounds windowBounds = new WindowBounds();
@@ -37,6 +48,7 @@ public class Manipulate {
 
   // ---
   private final JFrame jFrame = new JFrame();
+  private final PanelFieldsEditor panelFieldsEditor;
   private final JPanel jPanel = new JPanel(new BorderLayout());
   private Container container_prev = null;
 
@@ -45,16 +57,13 @@ public class Manipulate {
     jSplitPane.setContinuousLayout(true);
     jPanel.add(BorderLayout.CENTER, container_prev = Objects.requireNonNull(function.get()));
     jSplitPane.setRightComponent(jPanel);
-    {
-      JPanel editor = new JPanel(new BorderLayout());
-      editor.add(BorderLayout.NORTH, CopyExportToolbar.of(jSplitPane));
-      PanelFieldsEditor panelFieldsEditor = PanelFieldsEditor.single(object);
-      editor.add(BorderLayout.CENTER, panelFieldsEditor.createJScrollPane());
-      jSplitPane.setLeftComponent(editor);
-      panelFieldsEditor.addUniversalListener(() -> receive(function.get()));
-      // panelFieldsEditor.updateJComponents();
-      jSplitPane.setDividerSize(FieldsEditorParam.GLOBAL.jSplitPane_dividerSize);
-    }
+    JPanel editor = new JPanel(new BorderLayout());
+    editor.add(BorderLayout.NORTH, CopyExportToolbar.of(jSplitPane));
+    panelFieldsEditor = PanelFieldsEditor.single(object);
+    editor.add(BorderLayout.CENTER, panelFieldsEditor.createJScrollPane());
+    jSplitPane.setLeftComponent(editor);
+    panelFieldsEditor.addUniversalListener(() -> receive(function.get()));
+    jSplitPane.setDividerSize(FieldsEditorParam.GLOBAL.jSplitPane_dividerSize);
     jFrame.setContentPane(jSplitPane);
     jFrame.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
     {
@@ -64,6 +73,9 @@ public class Manipulate {
       jFrame.addWindowListener(new WindowAdapter() {
         @Override
         public void windowOpened(WindowEvent windowEvent) {
+          if (MAP.containsKey(object))
+            System.err.println("simultaneous edits not supported yet");
+          MAP.put(object, panelFieldsEditor);
           Integer integer = manipulateConfig.dividerLocation;
           if (Objects.nonNull(integer))
             jSplitPane.setDividerLocation(integer);
@@ -73,9 +85,14 @@ public class Manipulate {
         public void windowClosed(WindowEvent windowEvent) {
           manipulateConfig.dividerLocation = jSplitPane.getDividerLocation();
           resourceLocator.trySave(manipulateConfig);
+          MAP.remove(object);
         }
       });
     }
+  }
+
+  public void updateJComponents() {
+    panelFieldsEditor.updateJComponents();
   }
 
   private void receive(Container container_next) {

@@ -20,7 +20,12 @@ import javax.sound.midi.MidiSystem;
  * resulting in
  * Java: VirMIDI [hw:3,0,0], [hw:3,0,1] etc.
  * Pianoteq: Virtual Raw MIDI 3-0
- * amidi -l: Virtual Raw MIDI (16 subdevices) */
+ * amidi -l: Virtual Raw MIDI (16 subdevices)
+ *
+ * Other names are
+ * "eX [hw:0,0,0]"
+ * "eX [hw:0,0,1]"
+ * "Gervill" */
 public enum MidiDevices {
   ;
   public static final int REGISTRY_PORT = Registry.REGISTRY_PORT;

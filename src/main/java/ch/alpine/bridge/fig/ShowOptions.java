@@ -23,6 +23,7 @@ public class ShowOptions implements Serializable {
   public final AxisOptions axisOptionsX = new AxisOptions();
   public final AxisOptions axisOptionsY = new AxisOptions();
   Font font = new Font(Font.DIALOG, Font.PLAIN, 12);
+  // TODO when showLabel is drawn at the moment, the text can exceed the drawing area :-(
   String showLabel = "";
 
   public ShowableConfig config(Rectangle rectangle, CoordinateBoundingBox cbb) {
