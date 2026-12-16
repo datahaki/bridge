@@ -53,6 +53,7 @@ public enum ReflectionMarkers {
       if (Objects.isNull(reflectionMarker) && //
           missing.add(cls) && //
           DEBUG_PRINT)
+        // TODO possibly ignore if cls has no trackable fields
         System.err.println("hint: use @ReflectionMarker on " + cls);
     }
   }

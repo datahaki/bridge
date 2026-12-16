@@ -60,7 +60,6 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
    * @param lat
    * @return */
   public static Optional<TilePixel> from(int z, int wid, Scalar lon, Scalar lat) {
-    // TODO this should be able to do zoomOut
     Integers.requirePositiveOrZero(z);
     lat = UnitSystem.SI().apply(lat);
     if (LAT_DOMAIN.isInside(lat)) {
@@ -166,9 +165,11 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
     if (0 < tile.z()) {
       int x = Math.floorDiv(tile.x(), 2);
       int y = Math.floorDiv(tile.y(), 2);
-      int rx = Math.floorMod(tile.x(), 2) == 0 ? pix : pix + wid;
-      int ry = Math.floorMod(tile.y(), 2) == 0 ? piy : piy + wid;
-      return Optional.of(new TilePixel(new Tile(tile.z() - 1, x, y), wid + wid, rx, ry));
+      return Optional.of(new TilePixel( //
+          new Tile(tile.z() - 1, x, y), //
+          wid + wid, //
+          Math.floorMod(tile.x(), 2) == 0 ? pix : pix + wid, //
+          Math.floorMod(tile.y(), 2) == 0 ? piy : piy + wid));
     }
     return Optional.empty();
   }
@@ -203,7 +204,9 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
         ArcTan.FUNCTION.apply(Sinh.FUNCTION.apply(ang)));
   }
 
-  /** @return */
+  /** function is not yet used
+   * 
+   * @return lon_lat cbb of single pixel */
   public CoordinateBoundingBox cbb() {
     Tensor min = new TilePixel(tile, wid, pix, piy + 1).lon_lat();
     Tensor max = new TilePixel(tile, wid, pix + 1, piy).lon_lat();
@@ -212,16 +215,22 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
         Clips.interval(min.Get(1), max.Get(1)));
   }
 
+  /** @param tilePixel
+   * @return */
   public Point offsetTo(TilePixel tilePixel) {
     return new Point( //
         (int) (tilePixel.absX() - absX()), //
         (int) (tilePixel.absY() - absY()));
   }
 
+  /** @return z level that accounts for wid */
   public Scalar fractionalResolution() {
-    return RealScalar.of(tile.z()).add(Rational.of(wid - 256, 256));
+    return Rational.of((tile.z() << 8) + wid - 256, 256);
   }
 
+  /** @param pix
+   * @param piy
+   * @return this tile pixel except with pix, piy as provided */
   public TilePixel hijack(int pix, int piy) {
     return new TilePixel(tile, wid, pix, piy);
   }

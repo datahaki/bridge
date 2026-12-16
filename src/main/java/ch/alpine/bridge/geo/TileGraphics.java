@@ -19,6 +19,13 @@ import ch.alpine.tensor.ext.Integers;
 public record TileGraphics(Dimension dimension) {
   private static final Color FALLBACK = new Color(255, 0, 0, 128 + 64);
 
+  /** renders area of given dimension with map tiles from given tileServer
+   * algorithm falls back to coarser resolution until all pixels are covered
+   * 
+   * @param graphics
+   * @param tileServer
+   * @param origin tile pixel at point (0,0), i.e. top left corner and
+   * intended resolution */
   public void draw(Graphics graphics, TileServer tileServer, TilePixel origin) {
     TileImageCache tileImageCache = tileServer.tileImageCache();
     Deque<TilePixel> deque = new ArrayDeque<>();

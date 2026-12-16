@@ -148,6 +148,8 @@ public class TileImageCache {
     return Files.isRegularFile(path(tile));
   }
 
+  /** @param tile
+   * @return path to a file that may not exist */
   public Path path(Tile tile) {
     return TileFiles.path(root, tile);
   }

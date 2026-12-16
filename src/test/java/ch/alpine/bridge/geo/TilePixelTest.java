@@ -92,6 +92,15 @@ class TilePixelTest {
   }
 
   @Test
+  void testFracRes() {
+    assertEquals(new TilePixel(new Tile(0, 0, 0), 256, 1, 3).fractionalResolution(), RealScalar.of(0));
+    assertEquals(new TilePixel(new Tile(0, 0, 0), 512, 1, 3).fractionalResolution(), RealScalar.of(1));
+    assertEquals(new TilePixel(new Tile(0, 0, 0), 128, 1, 3).fractionalResolution(), RealScalar.of(-0.5));
+    assertEquals(new TilePixel(new Tile(13, 11, 22), 256, 1, 3).fractionalResolution(), RealScalar.of(13));
+    assertEquals(new TilePixel(new Tile(13, 11, 22), 256 + 128, 1, 3).fractionalResolution(), RealScalar.of(13.5));
+  }
+
+  @Test
   void testHiLo() {
     Tensor coordsHi = new TilePixel(new Tile(19, 0, 0), 256, 0, 0).lon_lat();
     Tensor coordsLo = new TilePixel(new Tile(0, 0, 0), 256, 0, 256).lon_lat();
