@@ -36,6 +36,23 @@ public class Dict {
     list.forEach(dict::register);
     return dict;
   }
+  // TODO use this to decompress dz file -> possibly in memory
+  // public static void main(String[] args) throws IOException {
+  // String inputFile = "file.dz";
+  // String outputFile = "file.out";
+  // try (
+  // GZIPInputStream gzip = new GZIPInputStream(
+  // new FileInputStream(inputFile)
+  // );
+  // FileOutputStream output = new FileOutputStream(outputFile)
+  // ) {
+  // byte[] buffer = new byte[8192];
+  // int len;
+  // while ((len = gzip.read(buffer)) != -1) {
+  // output.write(buffer, 0, len);
+  // }
+  // }
+  // System.out.println("Decompression complete!");
 
   public static Dict of(Path path) throws IOException {
     return of(path, StandardCharsets.UTF_8);

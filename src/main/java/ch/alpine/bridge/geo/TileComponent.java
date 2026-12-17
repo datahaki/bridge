@@ -14,9 +14,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.MouseEvent;
 import java.awt.geom.Point2D;
-import java.util.IdentityHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.OptionalInt;
@@ -53,13 +51,10 @@ public class TileComponent extends JComponent {
   protected static final int Z_INDENT_X = 2;
   private static final int ZOOM_RES = 5;
   private static final int BASE_TILE_SIZE = 256;
-  // ---
-  private final Map<TileServer, TileImageCache> cache = new IdentityHashMap<>();
   /** center */
   private TilePixel tilePixel;
   public TileServer tileServer = TileServers.OpenStreetMap;
   public boolean crosshair = true;
-  // public Boolean ticks = true;
   public boolean gridlines = true;
   public Boolean pngSize = true;
   public Color gridLineColor = new Color(128, 128, 128, 64);
@@ -92,60 +87,8 @@ public class TileComponent extends JComponent {
   };
   private final Timer timer = new Timer(SI.MILLISECONDS.intValue(REPEAT), actionListener);
 
-  private int minZoom() {
-    Dimension size = getSize();
-    int maxSide = Math.max(1, Math.max(size.width, size.height));
-    int z = 0;
-    while (z < tileServer.z_max() && ((long) BASE_TILE_SIZE << z) < maxSide)
-      ++z;
-    return z;
-  }
-
-  private void enforceBounds() {
-    int zMin = minZoom();
-    if (z_dest < zMin)
-      z_dest = zMin;
-    int z = tilePixel.tile().z();
-    if (z < zMin) {
-      int deltaPx = (BASE_TILE_SIZE << zMin) - (BASE_TILE_SIZE << z);
-      tilePixel = tilePixel.widIncr(deltaPx, tileServer.z_max()).orElse(tilePixel);
-      z = tilePixel.tile().z();
-    }
-    Dimension size = getSize();
-    long tilesPerAxis = 1L << z;
-    long worldPx = Math.round((double) tilesPerAxis * tilePixel.wid());
-    long centerX = tilePixel.absX();
-    long centerY = tilePixel.absY();
-    long minX = Math.min(worldPx / 2L, size.width / 2L);
-    long maxX = Math.max(minX, worldPx - (size.width - size.width / 2L));
-    long minY = Math.min(worldPx / 2L, size.height / 2L);
-    long maxY = Math.max(minY, worldPx - (size.height - size.height / 2L));
-    int dx = (int) (Math.clamp(centerX, minX, maxX) - centerX);
-    int dy = (int) (Math.clamp(centerY, minY, maxY) - centerY);
-    if (dx != 0 || dy != 0)
-      tilePixel = tilePixel.shiftClip(dx, dy);
-  }
-
-  public TilePixel fromPoint(Point point) {
-    Dimension dimension = getSize();
-    Point center = AwtUtil.center(dimension);
-    int dx = point.x - center.x;
-    int dy = point.y - center.y;
-    return tilePixel.shiftClip(dx, dy);
-  }
-
-  public TilePixel origin() {
-    return fromPoint(new Point(0, 0));
-  }
-
   public TileComponent() {
-    addMouseWheelListener(event -> {
-      int zMin = minZoom();
-      z_dest -= event.getWheelRotation();
-      z_dest = Math.min(Math.max(zMin, z_dest), tileServer.z_max());
-      timer_interp_c = ZOOM_RES;
-      timer.restart();
-    });
+    addMouseWheelListener(event -> setZoomAtMouse(z_dest - event.getWheelRotation()));
     MouseInputListener mouseInputListener = new MouseInputAdapter() {
       private Point down;
 
@@ -175,10 +118,6 @@ public class TileComponent extends JComponent {
     };
     addMouseListener(mouseInputListener);
     addMouseMotionListener(mouseInputListener);
-  }
-
-  public TileImageCache getCache() {
-    return cache.computeIfAbsent(tileServer, TileServer::tileImageCache);
   }
 
   @Override
@@ -265,6 +204,29 @@ public class TileComponent extends JComponent {
     renderMore(graphics, showableConfig);
   }
 
+  /** @param point
+   * @return */
+  public TilePixel fromPoint(Point point) {
+    Dimension dimension = getSize();
+    Point center = AwtUtil.center(dimension);
+    int dx = point.x - center.x;
+    int dy = point.y - center.y;
+    return tilePixel.shiftClip(dx, dy);
+  }
+
+  /** @param z_goal */
+  public void setZoomAtMouse(int z_goal) {
+    int zMin = minZoom();
+    z_dest = Math.min(Math.max(zMin, z_goal), tileServer.z_max());
+    if (!RealScalar.of(z_dest).equals(tilePixel.fractionalResolution())) {
+      timer_interp_c = ZOOM_RES;
+      timer.restart();
+    }
+  }
+
+  /** override if necessary
+   * 
+   * @return */
   protected TextAlignPoint z_indicator() {
     return new TextAlignPoint(TextAlign.SE, 0, 0);
   }
@@ -272,7 +234,7 @@ public class TileComponent extends JComponent {
   /** override if necessary
    * -
    * - @param graphics */
-  public void renderMore(Graphics2D graphics, ShowableConfig showableConfig) {
+  protected void renderMore(Graphics2D graphics, ShowableConfig showableConfig) {
     // ---
   }
 
@@ -280,9 +242,45 @@ public class TileComponent extends JComponent {
     return tilePixel;
   }
 
-  /** @param tilePixel at center of component */
+  /** Careful: does not invoke repaint
+   * 
+   * @param tilePixel at center of component */
   public void setTilePixel(TilePixel tilePixel) {
     z_dest = tilePixel.tile().z();
     this.tilePixel = tilePixel;
+  }
+
+  private int minZoom() {
+    Dimension size = getSize();
+    int maxSide = Math.max(1, Math.max(size.width, size.height));
+    int z = 0;
+    while (z < tileServer.z_max() && ((long) BASE_TILE_SIZE << z) < maxSide)
+      ++z;
+    return z;
+  }
+
+  private void enforceBounds() {
+    int zMin = minZoom();
+    if (z_dest < zMin)
+      z_dest = zMin;
+    int z = tilePixel.tile().z();
+    if (z < zMin) {
+      int deltaPx = (BASE_TILE_SIZE << zMin) - (BASE_TILE_SIZE << z);
+      tilePixel = tilePixel.widIncr(deltaPx, tileServer.z_max()).orElse(tilePixel);
+      z = tilePixel.tile().z();
+    }
+    Dimension size = getSize();
+    long tilesPerAxis = 1L << z;
+    long worldPx = Math.round((double) tilesPerAxis * tilePixel.wid());
+    long centerX = tilePixel.absX();
+    long centerY = tilePixel.absY();
+    long minX = Math.min(worldPx / 2L, size.width / 2L);
+    long maxX = Math.max(minX, worldPx - (size.width - size.width / 2L));
+    long minY = Math.min(worldPx / 2L, size.height / 2L);
+    long maxY = Math.max(minY, worldPx - (size.height - size.height / 2L));
+    int dx = (int) (Math.clamp(centerX, minX, maxX) - centerX);
+    int dy = (int) (Math.clamp(centerY, minY, maxY) - centerY);
+    if (dx != 0 || dy != 0)
+      tilePixel = tilePixel.shiftClip(dx, dy);
   }
 }

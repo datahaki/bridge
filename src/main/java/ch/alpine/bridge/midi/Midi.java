@@ -26,7 +26,9 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.ext.Integers;
 
-/** for more constants see {@link ShortMessage} */
+/** for more constants see {@link ShortMessage}
+ * 
+ * middle C is 60 */
 public enum Midi {
   ;
   public static final int TEXT = 0x01; // in Sibelius Track 0: composer/comment
