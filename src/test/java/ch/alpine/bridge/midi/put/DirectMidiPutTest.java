@@ -28,20 +28,20 @@ class DirectMidiPutTest {
       MidiDevice midiDevice = optional.orElseThrow();
       try (MidiPut midiPut = DirectMidiPut.of(midiDevice)) {
         midiPut.sendMessage(new ShortMessage(ShortMessage.NOTE_ON, 0, 64, 80), -1);
-        Thread.sleep(500);
+        Thread.sleep(300);
         midiPut.sendMessage(new ShortMessage(ShortMessage.NOTE_OFF, 0, 64, 0), -1);
-        Thread.sleep(500);
+        Thread.sleep(200);
         try (InputStream inputStream = ResourceData.inputStream("ch/alpine/bridge/midi/bwv1086.mid")) {
           midiPut.startSequence(MidiSystem.getSequence(inputStream));
         }
         assertTrue(midiPut.isRunning());
-        Thread.sleep(3_000);
+        Thread.sleep(2_000);
         long tickPosition = midiPut.getTickPosition();
         assertTrue(100 < tickPosition);
         midiPut.stopSequencers();
-        Thread.sleep(1_000);
+        Thread.sleep(300);
         midiPut.sendMessage(new ShortMessage(ShortMessage.NOTE_ON, 0, 64, 80), -1);
-        Thread.sleep(1_000);
+        Thread.sleep(300);
         midiPut.sendMessage(new ShortMessage(ShortMessage.NOTE_OFF, 0, 64, 0), -1);
       }
     }

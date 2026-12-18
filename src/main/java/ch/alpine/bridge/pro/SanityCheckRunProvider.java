@@ -8,7 +8,7 @@ import java.util.function.Consumer;
 import ch.alpine.bridge.awt.OffscreenRender;
 import ch.alpine.bridge.cgr.InstanceRecord;
 import ch.alpine.bridge.io.AnsiStyle;
-import ch.alpine.bridge.io.GitHubCI;
+import ch.alpine.bridge.io.ConsoleLogger;
 import ch.alpine.tensor.io.DecimalForm;
 import ch.alpine.tensor.qty.Timing;
 
@@ -18,7 +18,7 @@ public class SanityCheckRunProvider implements Consumer<InstanceRecord<RunProvid
 
   @Override
   public final void accept(InstanceRecord<RunProvider> instanceRecord) {
-    GitHubCI.INFO.println("Running " + AnsiStyle.BOLD.wrap(instanceRecord));
+    ConsoleLogger.INFO.github("Running " + AnsiStyle.BOLD.wrap(instanceRecord));
     Timing timing = Timing.started();
     RunProvider runProvider = instanceRecord.supplier().get();
     switch (runProvider) {
@@ -26,7 +26,7 @@ public class SanityCheckRunProvider implements Consumer<InstanceRecord<RunProvid
     case ManipulateProvider manipulateProvider -> check(manipulateProvider);
     case VoidProvider voidProvider -> check(voidProvider);
     }
-    GitHubCI.INFO.println("Time elapsed: " + timing.seconds().maps(DecimalForm._3));
+    ConsoleLogger.INFO.github("Time elapsed: " + timing.seconds().maps(DecimalForm._3));
   }
 
   /** function renders content of window offscreen

@@ -16,4 +16,7 @@ public enum PlotOption {
   /** used for offscreen rendering to not disturb more
    * important processes */
   SEQUENTIAL,
+  /** whether to expand CBB if area of data is 0
+   * (for instance horizontal line) */
+  // CBB_EXPAND,
 }

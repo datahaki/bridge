@@ -3,13 +3,13 @@ package ch.alpine.bridge.os;
 
 import org.junit.jupiter.api.Test;
 
-import ch.alpine.bridge.io.GitHubCI;
+import ch.alpine.bridge.io.ConsoleLogger;
 
 class OperatingSystemTest {
   @Test
   void test() {
     OperatingSystem operatingSystem = OperatingSystem.get();
-    GitHubCI.INFO.println(operatingSystem);
+    ConsoleLogger.INFO.println(operatingSystem);
     operatingSystem.lookAndFeels();
   }
 }
