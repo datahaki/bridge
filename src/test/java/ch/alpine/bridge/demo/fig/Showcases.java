@@ -509,7 +509,7 @@ enum Showcases {
     @Override
     public Show getShow() {
       Show show = new Show("Empty Cbb only");
-      show.setCbb(CoordinateBoundingBox.of( //
+      show.setCbbNonDegenerate(CoordinateBoundingBox.of( //
           Clips.absolute(Quantity.of(4, "m*kg")), //
           Clips.absolute(Quantity.of(2, "s*A^-1"))));
       return show;

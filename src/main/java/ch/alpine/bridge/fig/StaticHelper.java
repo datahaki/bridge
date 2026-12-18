@@ -20,10 +20,11 @@ enum StaticHelper {
   public static Clip nonZero(Clip clip) {
     return clip.isNonDegenerate() //
         ? clip
+        // FIXME this might cause problems for Log Axis
         : Clips.centered(clip.min(), delta(clip.min()));
   }
 
-  public static CoordinateBoundingBox nonZero(CoordinateBoundingBox cbb) {
+  public static CoordinateBoundingBox nonDegenerate(CoordinateBoundingBox cbb) {
     return CoordinateBoundingBox.of(cbb.stream().map(StaticHelper::nonZero));
   }
 }

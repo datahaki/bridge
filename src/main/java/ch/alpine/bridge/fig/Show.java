@@ -86,11 +86,13 @@ public final class Show implements Serializable {
   }
 
   /** @param cbb null is permitted in which case the function
-   * {@link #render(Graphics, Rectangle)} determines the coordinate bounds */
-  public void setCbb(CoordinateBoundingBox cbb) {
+   * {@link #render(Graphics, Rectangle)} determines the coordinate bounds
+   * if the cbb is non-null but has degenerate intervals,
+   * these intervals are expanded by +-1 */
+  public void setCbbNonDegenerate(CoordinateBoundingBox cbb) {
     this.cbb = Objects.isNull(cbb) //
         ? cbb
-        : StaticHelper.nonZero(cbb);
+        : StaticHelper.nonDegenerate(cbb);
   }
 
   /** @return may be null */
@@ -99,12 +101,12 @@ public final class Show implements Serializable {
     return cbb;
   }
 
-  public CoordinateBoundingBox deriveCbb() {
+  public CoordinateBoundingBox deriveCbbNonDegenerate() {
     if (Objects.isNull(getCbb()))
       showables.stream() //
           .flatMap(showable -> showable.fullPlotRange().stream()) //
           .reduce(CoordinateBounds::cover) //
-          .ifPresent(this::setCbb);
+          .ifPresent(this::setCbbNonDegenerate);
     return getCbb();
   }
 
@@ -149,7 +151,7 @@ public final class Show implements Serializable {
     Rectangle rectangle = new Rectangle(_r);
     if (rectangle.width <= 1 || rectangle.height <= 1)
       return null;
-    CoordinateBoundingBox cbb = deriveCbb();
+    CoordinateBoundingBox cbb = deriveCbbNonDegenerate();
     if (Objects.nonNull(cbb)) {
       Scalar ratio = ratio();
       if (Objects.nonNull(ratio)) {
@@ -166,20 +168,25 @@ public final class Show implements Serializable {
           return null;
       }
     }
-    if (Objects.isNull(cbb))
-      return ShowableConfig.empty(rectangle);
-    // TODO what if cbb.vol == 0 !?
-    if (showables.stream().anyMatch(TileBackgroundPlot.class::isInstance)) {
-      Optional<TileFit> optional = TileFit.fitBoundingBox(rectangle, cbb);
-      if (optional.isPresent()) {
-        TileFit geoFit = optional.orElseThrow();
-        cbb = geoFit.cbb();
-        showOptions.axisOptionsY.axisMap = new AxisMercator(geoFit.tilePixel());
+    if (Objects.nonNull(cbb)) {
+      if (showables.stream().anyMatch(TileBackgroundPlot.class::isInstance)) {
+        Optional<TileFit> optional = TileFit.fitBoundingBox(rectangle, cbb);
+        if (optional.isPresent()) {
+          TileFit geoFit = optional.orElseThrow();
+          cbb = geoFit.cbb();
+          showOptions.axisOptionsY.axisMap = new AxisMercator(geoFit.tilePixel());
+        }
       }
+      // at the moment a cbb is expanded to non-degenerate in both dimensions
+      // if (cbb.clip(0).isNonDegenerate() && cbb.clip(1).isNonDegenerate())
+      {
+        ShowableConfig showableConfig = showOptions.config(rectangle, cbb);
+        showRender(_g, showableConfig);
+      }
+      // else
+      // IO.println("degenerate "+cbb);
     }
-    ShowableConfig showableConfig = showOptions.config(rectangle, cbb);
-    showRender(_g, showableConfig);
-    return showableConfig;
+    return ShowableConfig.empty(rectangle);
   }
 
   public void showRender(Graphics _g, ShowableConfig showableConfig) {

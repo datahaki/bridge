@@ -60,7 +60,7 @@ public class ShowComponent extends JComponent {
                 cbb.clip(0), //
                 Clips.interval(yofs.add(lo), yofs.add(hi)));
           }
-          show.setCbb(cbb);
+          show.setCbbNonDegenerate(cbb);
           repaint();
         }
       }
@@ -96,7 +96,7 @@ public class ShowComponent extends JComponent {
             }
             pressed = point;
             // ---
-            show.setCbb(cbb);
+            show.setCbbNonDegenerate(cbb);
             repaint();
           }
         }
