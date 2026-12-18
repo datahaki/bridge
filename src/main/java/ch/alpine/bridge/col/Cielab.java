@@ -4,12 +4,12 @@ package ch.alpine.bridge.col;
 import java.awt.Color;
 import java.awt.color.ColorSpace;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.col.ColorFormat;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.io.Primitives;
 import ch.alpine.tensor.itp.BinaryAverage;
 import ch.alpine.tensor.itp.LinearBinaryAverage;

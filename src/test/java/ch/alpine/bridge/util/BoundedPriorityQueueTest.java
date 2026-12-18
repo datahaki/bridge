@@ -19,10 +19,10 @@ import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.extern.Serialization;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.OrderedQ;
 import ch.alpine.tensor.alg.Reverse;
-import ch.alpine.tensor.ext.Serialization;
 import ch.alpine.tensor.num.RandomPermutation;
 
 class BoundedPriorityQueueTest {

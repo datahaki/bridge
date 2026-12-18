@@ -4,7 +4,7 @@ package ch.alpine.bridge.col;
 
 import java.awt.Color;
 
-import ch.alpine.tensor.ext.Hue;
+import ch.alpine.extern.Hue;
 
 /** @see Hue */
 public record HueFromColor(double hue, double sat, double val, double alpha) {

@@ -9,7 +9,7 @@ import javax.swing.JComponent;
 import javax.swing.JDialog;
 import javax.swing.WindowConstants;
 
-import ch.alpine.tensor.ext.ResourceData;
+import ch.alpine.extern.ResourceData;
 
 /** SplashScreen is an alternative to {@link java.awt.SplashScreen} */
 public enum SplashScreen {

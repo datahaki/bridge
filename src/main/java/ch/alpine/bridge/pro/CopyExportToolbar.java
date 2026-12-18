@@ -20,7 +20,7 @@ import javax.swing.JToolBar;
 import ch.alpine.bridge.awt.OffscreenRender;
 import ch.alpine.bridge.io.ImageClipboard;
 import ch.alpine.bridge.lang.FriendlyFormat;
-import ch.alpine.tensor.ext.HomeDirectory;
+import ch.alpine.extern.HomeDirectory;
 import ch.alpine.tensor.qty.DateTime;
 
 public enum CopyExportToolbar {

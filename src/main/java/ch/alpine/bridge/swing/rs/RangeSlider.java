@@ -6,7 +6,7 @@ import java.awt.event.MouseEvent;
 
 import javax.swing.JSlider;
 
-import ch.alpine.tensor.ext.Integers;
+import ch.alpine.extern.Integers;
 
 public class RangeSlider extends JSlider {
   private boolean isPressed = false;

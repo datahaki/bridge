@@ -5,7 +5,7 @@ import javax.swing.Icon;
 import javax.swing.ImageIcon;
 
 import ch.alpine.bridge.ref.util.PanelFieldsEditor;
-import ch.alpine.tensor.ext.ResourceData;
+import ch.alpine.extern.ResourceData;
 import ch.alpine.tensor.img.ImageResize;
 
 /** Careful:

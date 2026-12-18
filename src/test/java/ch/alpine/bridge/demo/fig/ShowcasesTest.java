@@ -14,7 +14,7 @@ import org.junit.jupiter.params.provider.EnumSource;
 
 import ch.alpine.bridge.fig.Rasterize;
 import ch.alpine.bridge.fig.Show;
-import ch.alpine.tensor.ext.Jpeg;
+import ch.alpine.extern.Jpeg;
 
 class ShowcasesTest {
   @TempDir

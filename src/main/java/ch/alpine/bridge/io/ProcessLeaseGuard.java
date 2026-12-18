@@ -20,6 +20,8 @@ import java.util.function.Consumer;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
+import ch.alpine.extern.PathName;
+
 public class ProcessLeaseGuard {
   @FunctionalInterface
   public interface AlreadyRunningHandler extends Consumer<Path> {
@@ -96,8 +98,9 @@ public class ProcessLeaseGuard {
     if (GraphicsEnvironment.isHeadless())
       System.err.println("Another instance is already active (lock: " + path + "). Exiting.");
     else {
+      PathName pathName = PathName.of(path);
       Runnable runnable = () -> JOptionPane.showMessageDialog(null, //
-          path, //
+          pathName.parent() + "\n" + pathName.name(), //
           "Process Already Active", JOptionPane.INFORMATION_MESSAGE);
       SwingUtilities.invokeLater(runnable);
     }

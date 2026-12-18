@@ -4,6 +4,8 @@ package ch.alpine.bridge.col;
 import java.awt.Color;
 import java.util.stream.IntStream;
 
+import ch.alpine.extern.ArgMin;
+import ch.alpine.extern.Hue;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -13,8 +15,6 @@ import ch.alpine.tensor.chq.FiniteTensorQ;
 import ch.alpine.tensor.col.ColorDataIndexed;
 import ch.alpine.tensor.col.ColorFormat;
 import ch.alpine.tensor.col.StrictColorDataIndexed;
-import ch.alpine.tensor.ext.ArgMin;
-import ch.alpine.tensor.ext.Hue;
 import ch.alpine.tensor.nrm.Vector2Norm;
 import ch.alpine.tensor.sca.Mod;
 import ch.alpine.tensor.sca.pow.Sqrt;

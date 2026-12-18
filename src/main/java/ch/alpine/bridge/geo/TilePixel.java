@@ -7,12 +7,12 @@ import java.util.Optional;
 
 import ch.alpine.bridge.math.IntQuotientRemainder;
 import ch.alpine.bridge.util.Fuse;
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.num.Pi;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.qty.UnitSystem;

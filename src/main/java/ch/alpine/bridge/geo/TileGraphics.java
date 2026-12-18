@@ -14,7 +14,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
-import ch.alpine.tensor.ext.Integers;
+import ch.alpine.extern.Integers;
 
 public record TileGraphics(Dimension dimension) {
   private static final Color FALLBACK = new Color(255, 0, 0, 128 + 64);

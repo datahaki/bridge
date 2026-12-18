@@ -1,7 +1,6 @@
 // code by jph
 package ch.alpine.bridge.midi;
 
-import java.rmi.registry.Registry;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
@@ -28,8 +27,6 @@ import javax.sound.midi.MidiSystem;
  * "Gervill" */
 public enum MidiDevices {
   ;
-  public static final int REGISTRY_PORT = Registry.REGISTRY_PORT;
-
   // TODO API too complicated
   public static List<Info> getList(Predicate<Info> predicate, int limit) {
     List<Info> list = new ArrayList<>();

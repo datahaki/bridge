@@ -9,7 +9,7 @@ import java.awt.Window;
 import java.util.Arrays;
 import java.util.List;
 
-import ch.alpine.tensor.ext.Integers;
+import ch.alpine.extern.Integers;
 
 /** <p>inspired by
  * <a href="https://reference.wolfram.com/language/ref/ScreenRectangle.html">ScreenRectangle</a> */

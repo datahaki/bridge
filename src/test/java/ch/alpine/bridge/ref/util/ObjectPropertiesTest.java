@@ -33,9 +33,9 @@ import ch.alpine.bridge.ref.data.SimpleParam;
 import ch.alpine.bridge.ref.data.TimeParam;
 import ch.alpine.bridge.ref.data.V011Param;
 import ch.alpine.bridge.util.Fuse;
+import ch.alpine.extern.ResourceData;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.ext.ResourceData;
 import ch.alpine.tensor.qty.Quantity;
 import ch.alpine.tensor.sca.Clips;
 

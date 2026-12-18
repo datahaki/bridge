@@ -9,9 +9,9 @@ import java.util.Properties;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import ch.alpine.extern.Cache;
+import ch.alpine.extern.ResourceData;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.ext.Cache;
-import ch.alpine.tensor.ext.ResourceData;
 import ch.alpine.tensor.qty.Unit;
 import ch.alpine.tensor.qty.UnitSystem;
 import ch.alpine.tensor.sca.Sign;

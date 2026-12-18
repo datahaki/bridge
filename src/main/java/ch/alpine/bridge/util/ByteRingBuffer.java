@@ -3,7 +3,7 @@ package ch.alpine.bridge.util;
 
 import java.io.InputStream;
 
-import ch.alpine.tensor.ext.Integers;
+import ch.alpine.extern.Integers;
 
 /** implementation is deliberately not thread-safe
  * 

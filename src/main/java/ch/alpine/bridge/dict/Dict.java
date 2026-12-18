@@ -13,7 +13,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Stream;
 
-import ch.alpine.tensor.ext.PathName;
+import ch.alpine.extern.PathName;
 import ch.alpine.tensor.io.MathematicaFormat;
 
 public class Dict {

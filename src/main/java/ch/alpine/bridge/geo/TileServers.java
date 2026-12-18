@@ -4,8 +4,8 @@ package ch.alpine.bridge.geo;
 import java.net.URI;
 import java.nio.file.Path;
 
-import ch.alpine.tensor.ext.HomeDirectory;
-import ch.alpine.tensor.ext.Integers;
+import ch.alpine.extern.HomeDirectory;
+import ch.alpine.extern.Integers;
 
 public enum TileServers implements TileServer {
   OpenStreetMap("https://tile.openstreetmap.org", 19),

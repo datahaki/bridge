@@ -14,8 +14,8 @@ import java.nio.file.Path;
 
 import javax.imageio.ImageIO;
 
-import ch.alpine.tensor.ext.Jpeg;
-import ch.alpine.tensor.ext.PathName;
+import ch.alpine.extern.Jpeg;
+import ch.alpine.extern.PathName;
 
 /** inspired by
  * <a href="https://reference.wolfram.com/language/ref/Rasterize.html">Rasterize</a> */

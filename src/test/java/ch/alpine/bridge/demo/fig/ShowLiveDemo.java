@@ -5,7 +5,6 @@ import java.awt.Container;
 import java.util.Timer;
 import java.util.TimerTask;
 
-import ch.alpine.bridge.demo.fig.ShowComponentDemo.OptUser;
 import ch.alpine.bridge.fig.Show;
 import ch.alpine.bridge.fig.ShowComponent;
 import ch.alpine.bridge.fig.plt.TsPlot;
@@ -25,8 +24,6 @@ class ShowLiveDemo implements ManipulateProvider {
   private final Show show = new Show();
   private final ShowComponent showComponent = new ShowComponent();
   // ---
-  public final OptUser optUserX = new OptUser();
-  public final OptUser optUserY = new OptUser();
   private final Timer timer = new Timer();
 
   public ShowLiveDemo() {
@@ -41,12 +38,6 @@ class ShowLiveDemo implements ManipulateProvider {
         // System.out.println("repaint");
       }
     }, 1000, 100);
-  }
-
-  private void update() {
-    optUserX.decorate(showComponent.flags_x);
-    optUserY.decorate(showComponent.flags_y);
-    showComponent.repaint();
   }
 
   @Override

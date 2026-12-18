@@ -3,7 +3,7 @@ package ch.alpine.bridge.io;
 
 import java.util.logging.Level;
 
-import ch.alpine.tensor.ext.UserName;
+import ch.alpine.extern.UserName;
 
 public enum GitHubCI {
   INFO(Level.INFO, AnsiColor.BLUE),

@@ -7,7 +7,7 @@ import java.util.Arrays;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-import ch.alpine.tensor.ext.PackageTestAccess;
+import ch.alpine.extern.PackageTestAccess;
 
 public enum ClassPaths {
   ;

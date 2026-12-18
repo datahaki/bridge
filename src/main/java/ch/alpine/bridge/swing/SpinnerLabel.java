@@ -23,7 +23,7 @@ import javax.swing.JTextField;
 import ch.alpine.bridge.awt.LazyMouse;
 import ch.alpine.bridge.awt.LazyMouseListener;
 import ch.alpine.bridge.util.CopyOnWriteLinkedSet;
-import ch.alpine.tensor.ext.Integers;
+import ch.alpine.extern.Integers;
 
 /** selector in gui for easy scrolling through a list with mouse-wheel
  * and menu to the side upon mouse-click

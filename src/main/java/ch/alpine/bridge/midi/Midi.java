@@ -22,9 +22,9 @@ import javax.sound.midi.ShortMessage;
 import javax.sound.midi.SysexMessage;
 
 import ch.alpine.bridge.math.SI;
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.ext.Integers;
 
 /** for more constants see {@link ShortMessage}
  * 

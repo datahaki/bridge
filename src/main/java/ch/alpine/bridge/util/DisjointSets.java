@@ -11,7 +11,7 @@ import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-import ch.alpine.tensor.ext.PackageTestAccess;
+import ch.alpine.extern.PackageTestAccess;
 
 /** "In computer science, a disjoint-set data structure, also called a union-find
  * data structure or merge-find set, is a data structure that stores a collection

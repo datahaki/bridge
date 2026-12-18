@@ -17,7 +17,7 @@ import com.formdev.flatlaf.FlatIntelliJLaf;
 import com.formdev.flatlaf.FlatLightLaf;
 
 import ch.alpine.bridge.os.OperatingSystem;
-import ch.alpine.tensor.ext.PackageTestAccess;
+import ch.alpine.extern.PackageTestAccess;
 
 /** Do not invoke LookAndFeel#getDefaults()
  * but modify keys only via UIManager.getDefaults().

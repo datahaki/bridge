@@ -4,8 +4,8 @@ package ch.alpine.bridge.io;
 import java.util.List;
 import java.util.stream.Stream;
 
+import ch.alpine.extern.Int;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Int;
 
 public enum TensorToJavaArray {
   ;

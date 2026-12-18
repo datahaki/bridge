@@ -12,7 +12,7 @@ import javax.swing.SwingUtilities;
 
 import org.junit.jupiter.api.Test;
 
-import ch.alpine.tensor.ext.Int;
+import ch.alpine.extern.Int;
 
 class WindowClosedTest {
   @Test

@@ -7,10 +7,10 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
 
-import ch.alpine.tensor.ext.ArgMin;
-import ch.alpine.tensor.ext.Cache;
-import ch.alpine.tensor.ext.EditDistance;
-import ch.alpine.tensor.ext.Integers;
+import ch.alpine.extern.ArgMin;
+import ch.alpine.extern.Cache;
+import ch.alpine.extern.EditDistance;
+import ch.alpine.extern.Integers;
 
 /** Class provides an alternative to {@link Enum#valueOf(Class, String)}
  * and finds a plausible enum constant based on a given string.

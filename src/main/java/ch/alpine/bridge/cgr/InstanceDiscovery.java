@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-import ch.alpine.tensor.ext.PackageTestAccess;
+import ch.alpine.extern.PackageTestAccess;
 
 /** implementation of class visitor to extract implementation of cls */
 public record InstanceDiscovery<T>(String basePackage, Class<T> cls, Consumer<InstanceRecord<T>> consumer) implements ClassVisitor {

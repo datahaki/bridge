@@ -18,11 +18,11 @@ import javax.swing.JMenuItem;
 import javax.swing.JPopupMenu;
 
 import ch.alpine.bridge.ref.FieldsEditorParam;
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.col.ColorFormat;
-import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.red.Mean;
 
 public class SpinnerMenu<T> {

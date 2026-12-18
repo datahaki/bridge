@@ -3,8 +3,8 @@ package ch.alpine.bridge.io.ani;
 
 import java.awt.image.BufferedImage;
 
+import ch.alpine.extern.Jpeg;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Jpeg;
 
 /** for use MP4
  * internally converts images to 3-byte BGR since this is accepted by */

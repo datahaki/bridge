@@ -16,7 +16,7 @@ import javax.imageio.ImageIO;
 
 import ch.alpine.bridge.io.URIRead;
 import ch.alpine.bridge.util.Fuse;
-import ch.alpine.tensor.ext.LruCache;
+import ch.alpine.extern.LruCache;
 
 public class TileImageCache {
   private static final Comparator<Tile> BY_Z_THEN_COORDS = Comparator //
