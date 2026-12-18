@@ -1,7 +1,7 @@
 // code by jph
 package ch.alpine.bridge.dict;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.nio.file.Path;
 import java.util.List;
@@ -14,7 +14,7 @@ import ch.alpine.extern.UserName;
 class DictDiscoveryTest {
   @Test
   void test() {
-    assertTrue(UserName.is("datahaki"));
+    assumeTrue(UserName.is("datahaki"));
     Path root = HomeDirectory.Database.resolve("freedict");
     List<Dict> list = DictCollection.of(root).filter("").toList();
     for (Dict dict : list) {

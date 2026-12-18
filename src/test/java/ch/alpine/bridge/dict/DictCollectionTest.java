@@ -2,6 +2,7 @@
 package ch.alpine.bridge.dict;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.nio.file.Path;
 import java.util.Optional;
@@ -14,7 +15,7 @@ import ch.alpine.extern.UserName;
 class DictCollectionTest {
   @Test
   void test() {
-    assertTrue(UserName.is("datahaki"));
+    assumeTrue(UserName.is("datahaki"));
     Path root = HomeDirectory.Database.resolve("freedict");
     DictCollection dictCollection = DictCollection.of(root);
     assertTrue(dictCollection.filters().contains(""));

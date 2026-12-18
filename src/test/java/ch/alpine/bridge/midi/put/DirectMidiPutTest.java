@@ -2,6 +2,7 @@
 package ch.alpine.bridge.midi.put;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.io.InputStream;
 import java.util.Optional;
@@ -15,11 +16,13 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import ch.alpine.bridge.midi.MidiDevices;
 import ch.alpine.extern.ResourceData;
+import ch.alpine.extern.UserName;
 
 class DirectMidiPutTest {
   @ParameterizedTest
   @ValueSource(strings = { "VirMIDI [default]", "eX [hw:0,0,0]", "Gervill" })
   void testEx(String midiname) throws Exception {
+    assumeTrue(UserName.is("datahaki"));
     Optional<MidiDevice> optional = MidiDevices.fromName(MidiPutPredicate.INSTANCE, midiname);
     if (optional.isPresent()) {
       MidiDevice midiDevice = optional.orElseThrow();
