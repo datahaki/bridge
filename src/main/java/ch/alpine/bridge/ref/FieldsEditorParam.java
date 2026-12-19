@@ -117,7 +117,7 @@ public class FieldsEditorParam {
   /** @return new instance of scroll panel with panel embedded aligned
    * at the top of the viewport */
   public JScrollPane createJScrollPane(Component component) {
-    JPanel jPanel = new JPanel(new BorderLayout());
+    TopAlignedScrollablePanel jPanel = new TopAlignedScrollablePanel();
     jPanel.add(component, BorderLayout.NORTH);
     JScrollPane jScrollPane = new JScrollPane(jPanel);
     minSize(jScrollPane.getHorizontalScrollBar());
