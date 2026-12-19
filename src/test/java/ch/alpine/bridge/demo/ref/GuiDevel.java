@@ -10,6 +10,7 @@ import ch.alpine.bridge.ref.ann.FieldClip;
 import ch.alpine.bridge.ref.ann.FieldSlider;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
 import ch.alpine.bridge.util.Fuse;
+import ch.alpine.bridge.util.Text;
 import ch.alpine.extern.HomeDirectory;
 import ch.alpine.tensor.mat.re.Pivots;
 
@@ -36,4 +37,5 @@ class GuiDevel {
   public final NestA nestA = new NestA();
   public Boolean binary = false;
   public transient Fuse fuse = Fuse.init();
+  public Text test = new Text("multiline\ntext");
 }

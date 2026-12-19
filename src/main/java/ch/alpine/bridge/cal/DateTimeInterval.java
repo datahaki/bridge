@@ -306,10 +306,10 @@ public enum DateTimeInterval {
 
   /** @param duration with unit compatible to "s"
    * @return */
-  public static DateTimeInterval findAboveEquals(Scalar duration) {
-    duration = UnitSystem.SI().apply(duration);
+  public static DateTimeInterval findAboveEquals(final Scalar duration) {
+    Scalar normal = UnitSystem.SI().apply(duration);
     for (DateTimeInterval dateTimeInterval : DateTimeInterval.values())
-      if (Scalars.lessEquals(duration, dateTimeInterval.durationHint()))
+      if (Scalars.lessEquals(normal, dateTimeInterval.durationHint()))
         return dateTimeInterval;
     throw new Throw(duration);
   }
