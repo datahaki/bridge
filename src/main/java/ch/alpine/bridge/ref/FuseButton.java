@@ -11,6 +11,8 @@ import javax.swing.JPanel;
 final class FuseButton extends FieldPanel {
   private final JPanel jPanel = new JPanel(new BorderLayout());
 
+  /** @param fieldWrap
+   * @param text */
   public FuseButton(FieldWrap fieldWrap, String text) {
     super(fieldWrap);
     JButton jButton = new JButton(text);

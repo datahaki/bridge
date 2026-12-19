@@ -12,6 +12,7 @@ import java.util.function.Supplier;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
 import javax.swing.JSplitPane;
 import javax.swing.WindowConstants;
 
@@ -60,7 +61,9 @@ public class Manipulate {
     JPanel editor = new JPanel(new BorderLayout());
     editor.add(BorderLayout.NORTH, CopyExportToolbar.of(jSplitPane));
     panelFieldsEditor = PanelFieldsEditor.single(object);
-    editor.add(BorderLayout.CENTER, panelFieldsEditor.createJScrollPane());
+    JScrollPane jScrollPane = panelFieldsEditor.createJScrollPane();
+    // jScrollPane.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+    editor.add(BorderLayout.CENTER, jScrollPane);
     jSplitPane.setLeftComponent(editor);
     panelFieldsEditor.addUniversalListener(() -> receive(function.get()));
     jSplitPane.setDividerSize(FieldsEditorParam.GLOBAL.jSplitPane_dividerSize);

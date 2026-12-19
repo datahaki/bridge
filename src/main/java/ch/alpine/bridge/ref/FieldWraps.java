@@ -16,6 +16,7 @@ import java.util.Objects;
 import java.util.function.Function;
 
 import ch.alpine.bridge.util.Fuse;
+import ch.alpine.bridge.util.Text;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.sca.Clip;
@@ -27,6 +28,7 @@ public enum FieldWraps {
 
   FieldWraps() {
     map.put(String.class, StringFieldWrap::new);
+    map.put(Text.class, TextFieldWrap::new);
     map.put(Boolean.class, BooleanFieldWrap::new);
     map.put(Fuse.class, FuseFieldWrap::new);
     map.put(Integer.class, IntegerFieldWrap::new);
