@@ -8,19 +8,18 @@ import java.awt.event.KeyEvent;
 import java.util.Objects;
 
 import javax.swing.AbstractAction;
-import javax.swing.Action;
 import javax.swing.ActionMap;
 import javax.swing.InputMap;
 import javax.swing.JComponent;
 import javax.swing.JTextArea;
 import javax.swing.KeyStroke;
 
-/** ENTER triggers update */
+/** ENTER triggers update but does not change text
+ * SHIFT+ENTER gives a line break */
 class TextPanel extends FieldPanel {
-  protected static final String BUTTON_SEEK = "?";
   /** magic constant defined by java */
   private static final String KEY_INSERT_BREAK = "insert-break";
-  // ---
+  private static final String KEY_SUBMIT = "submit-text";
   private final JTextArea jTextArea;
 
   protected TextPanel(FieldWrap fieldWrap, Object value) {
@@ -30,45 +29,39 @@ class TextPanel extends FieldPanel {
         : new JTextArea(fieldWrap.toString(value));
     jTextArea.setLineWrap(true);
     jTextArea.setWrapStyleWord(true);
-    // UndoManager undoManager = new UndoManager();
-    // jTextArea.getDocument().addUndoableEditListener(undoManager);
     jTextArea.addKeyListener(new KeyAdapter() {
       @Override
       public void keyPressed(KeyEvent keyEvent) {
         if (keyEvent.getKeyCode() == KeyEvent.VK_ENTER && //
-            keyEvent.getModifiersEx() == 0)
-          nofifyIfValid(jTextArea.getText());
+            keyEvent.getModifiersEx() == 0) {
+          keyEvent.consume();
+          notifyIfValid(jTextArea.getText());
+        }
       }
     });
-    {
-      InputMap inputMap = jTextArea.getInputMap();
-      inputMap.put(KeyStroke.getKeyStroke("ENTER"), "none");
-    }
-    {
-      InputMap inputMap = jTextArea.getInputMap(JComponent.WHEN_FOCUSED);
-      ActionMap actionMap = jTextArea.getActionMap();
-      inputMap.put(KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, InputEvent.SHIFT_DOWN_MASK), KEY_INSERT_BREAK);
-      Action action = new AbstractAction() {
-        @Override
-        public void actionPerformed(ActionEvent e) {
-          jTextArea.replaceSelection("\n");
-        }
-      };
-      actionMap.put(KEY_INSERT_BREAK, action);
-    }
-    // {
-    // for (Object key : actionMap.allKeys()) {
-    // System.out.println("Key: " + key.toString());
-    // Action action = actionMap.get(key);
-    // if (action != null) {
-    // System.out.println(" Action Class: " + action.getClass().getName());
-    // // If you want to see the action name
-    // System.out.println(" Action Name: " + action.getValue(Action.NAME));
-    // } else {
-    // System.out.println(" Action is null");
-    // }
-    // }
-    // }
+    configureEnterKeys();
+  }
+
+  private void configureEnterKeys() {
+    InputMap inputMap = jTextArea.getInputMap(JComponent.WHEN_FOCUSED);
+    ActionMap actionMap = jTextArea.getActionMap();
+    KeyStroke enter = KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, 0);
+    KeyStroke shiftEnter = KeyStroke.getKeyStroke(KeyEvent.VK_ENTER, InputEvent.SHIFT_DOWN_MASK);
+    Object existingEnterKey = inputMap.get(enter);
+    String submitKey = Objects.nonNull(existingEnterKey) ? existingEnterKey.toString() : KEY_SUBMIT;
+    if (KEY_INSERT_BREAK.equals(submitKey))
+      submitKey = KEY_SUBMIT;
+    actionMap.put(submitKey, new AbstractAction() {
+      @Override
+      public void actionPerformed(ActionEvent e) {
+        notifyIfValid(jTextArea.getText());
+      }
+    });
+    for (InputMap map = inputMap; Objects.nonNull(map); map = map.getParent())
+      if (Objects.nonNull(map.get(enter)))
+        map.put(enter, submitKey);
+    inputMap.put(enter, submitKey);
+    inputMap.put(shiftEnter, KEY_INSERT_BREAK);
   }
 
   /** @return */
@@ -83,7 +76,7 @@ class TextPanel extends FieldPanel {
 
   // ---
   // general function
-  protected final void nofifyIfValid(String string) {
+  protected final void notifyIfValid(String string) {
     if (isValid(string))
       notifyListeners(string);
   }
