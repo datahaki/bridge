@@ -19,7 +19,9 @@ import ch.alpine.tensor.opt.nd.CoordinateBounds;
 import ch.alpine.tensor.sca.N;
 
 public class ArrowPlot extends BaseShowable {
-  private static final GeometricLayer GEOMETRIC_LAYER = new GeometricLayer(IdentityMatrix.of(3).maps(N.DOUBLE));
+  // TODO the use of GeometricLayer with Id[3] is unfortunate
+  private static final GeometricLayer GEOMETRIC_LAYER = //
+      new GeometricLayer(IdentityMatrix.of(3).maps(N.DOUBLE));
   // ---
   private final Path2D.Double path = new Path2D.Double();
   private final Tensor src;

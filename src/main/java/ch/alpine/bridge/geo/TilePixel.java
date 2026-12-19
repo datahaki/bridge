@@ -36,6 +36,7 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
   // this value is min max at level z = 19 pixel center
   public static final Clip LAT_DOMAIN = Clips.absolute(1.4844222277261137);
   // ArcTan.FUNCTION.apply(Sinh.FUNCTION.apply(Pi.VALUE))
+  public static final CoordinateBoundingBox CBB = CoordinateBoundingBox.of(Clips.absolute(Pi.VALUE), LAT_DOMAIN);
 
   /** function decomposes pixel in world map
    * to tile and pixel on that tile address
@@ -58,7 +59,7 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
    * @param wid
    * @param lon
    * @param lat
-   * @return */
+   * @return empty if lat is outside range */
   public static Optional<TilePixel> from(int z, int wid, Scalar lon, Scalar lat) {
     Integers.requirePositiveOrZero(z);
     lat = UnitSystem.SI().apply(lat);
@@ -66,6 +67,7 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
       int base = 1 << z;
       Scalar factor = RealScalar.of(base * wid);
       lon = UnitSystem.SI().apply(lon);
+      // TODO handle lon outside [-pi, pi] range, either mod, or return empty
       Scalar nx = lon.add(Pi.VALUE).divide(Pi.TWO).multiply(factor);
       Scalar ny = Rational.HALF.subtract(ArcTanh.FUNCTION.apply(Sin.FUNCTION.apply(lat)).divide(Pi.TWO)) //
           .multiply(factor);
@@ -77,7 +79,7 @@ public record TilePixel(Tile tile, int wid, int pix, int piy) implements Seriali
   /** @param z
    * @param wid
    * @param lon_lat for instance {-0.762800[deg], 38.343373[deg]}
-   * @return */
+   * @return empty if lat is outside range */
   public static Optional<TilePixel> from(int z, int wid, Tensor lon_lat) {
     return from(z, wid, lon_lat.Get(0), lon_lat.Get(1));
   }

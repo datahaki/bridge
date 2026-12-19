@@ -1,6 +1,7 @@
 // code by jph
 package ch.alpine.bridge.dict;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
@@ -31,6 +32,7 @@ public class Dict {
     Path base = pathName.withExtension("dict");
     if (!Files.exists(base)) {
       System.err.println("need to extract DZ file first!");
+      throw new FileNotFoundException(root.toString());
     }
     Dict dict = new Dict(name, Files.readAllBytes(base), charset);
     list.forEach(dict::register);

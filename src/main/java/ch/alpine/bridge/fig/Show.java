@@ -179,10 +179,9 @@ public final class Show implements Serializable {
       }
       // at the moment a cbb is expanded to non-degenerate in both dimensions
       // if (cbb.clip(0).isNonDegenerate() && cbb.clip(1).isNonDegenerate())
-      {
-        ShowableConfig showableConfig = showOptions.config(rectangle, cbb);
-        showRender(_g, showableConfig);
-      }
+      ShowableConfig showableConfig = showOptions.config(rectangle, cbb);
+      showRender(_g, showableConfig);
+      return showableConfig;
       // else
       // IO.println("degenerate "+cbb);
     }
