@@ -43,7 +43,7 @@ import ch.alpine.tensor.sca.Clip;
  * <a href="https://reference.wolfram.com/language/ref/DensityPlot.html">DensityPlot</a> */
 public class DensityPlot extends BarLegendPlot implements BackgroundPlotMarker {
   /** 25[Hz] refresh rate */
-  private static final Scalar RENDER_TIME_TARGET = SI.SECONDS.equipWithUnit(0.04);
+  private static final Scalar RENDER_TIME_TARGET_DEFAULT = SI.SECONDS.equipWithUnit(0.04);
 
   /** @param sbo
    * @param cbb
@@ -79,6 +79,7 @@ public class DensityPlot extends BarLegendPlot implements BackgroundPlotMarker {
   private final ScalarTensorFunction colorDataGradient;
   // ---
   private Clip inner_clip = null;
+  private Scalar renderTimeTarget = RENDER_TIME_TARGET_DEFAULT;
   /** pixel per second */
   private Scalar pixel_per_s;
 
@@ -108,7 +109,7 @@ public class DensityPlot extends BarLegendPlot implements BackgroundPlotMarker {
       if (0 < width && 0 < height) {
         Meshgrid meshgrid = Meshgrid.of( //
             comp_cbb, //
-            AwtUtil.aspect(RENDER_TIME_TARGET.multiply(pixel_per_s), width, height));
+            AwtUtil.aspect(renderTimeTarget.multiply(pixel_per_s), width, height));
         ImageResize imageResize = isDiscrete() //
             ? ImageResize.DEGREE_0
             : ImageResize.DEGREE_1;
@@ -162,9 +163,20 @@ public class DensityPlot extends BarLegendPlot implements BackgroundPlotMarker {
         : null;
   }
 
+  /** Hint:
+   * use this function to set the initial resolution
+   * for a computation heavy evaluation operator.
+   * when the user zooms in, the resolution automatically
+   * adapts to meet the real time target
+   * 
+   * @param resolution positive */
   public void setPlotPoints(int resolution) {
-    Scalar r = RealScalar.of(resolution);
-    pixel_per_s = r.multiply(r).divide(RENDER_TIME_TARGET);
+    Scalar r = RealScalar.of(Math.max(1, resolution));
+    pixel_per_s = r.multiply(r).divide(renderTimeTarget);
     cache.clear();
+  }
+
+  public void setRenderTimeTarget(Scalar renderTimeTarget) {
+    this.renderTimeTarget = SI.SECONDS.unitConvert(renderTimeTarget);
   }
 }

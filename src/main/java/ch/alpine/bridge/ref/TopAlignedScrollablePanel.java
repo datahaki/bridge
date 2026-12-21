@@ -1,3 +1,4 @@
+// code by gemini
 package ch.alpine.bridge.ref;
 
 import java.awt.BorderLayout;
@@ -26,15 +27,15 @@ public class TopAlignedScrollablePanel extends JPanel implements Scrollable {
 
   @Override
   public int getScrollableUnitIncrement(Rectangle visibleRect, int orientation, int direction) {
-    Scrollable s = delegate();
-    return s != null ? s.getScrollableUnitIncrement(visibleRect, orientation, direction) : 16;
+    Scrollable scrollable = delegate();
+    return scrollable != null ? scrollable.getScrollableUnitIncrement(visibleRect, orientation, direction) : 16;
   }
 
   @Override
   public int getScrollableBlockIncrement(Rectangle visibleRect, int orientation, int direction) {
-    Scrollable s = delegate();
-    if (s != null)
-      return s.getScrollableBlockIncrement(visibleRect, orientation, direction);
+    Scrollable scrollable = delegate();
+    if (scrollable != null)
+      return scrollable.getScrollableBlockIncrement(visibleRect, orientation, direction);
     int extent = orientation == SwingConstants.VERTICAL ? visibleRect.height : visibleRect.width;
     return Math.max(16, extent);
   }

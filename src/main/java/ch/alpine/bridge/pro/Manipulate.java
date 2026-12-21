@@ -80,8 +80,10 @@ public class Manipulate {
             System.err.println("simultaneous edits not supported yet");
           MAP.put(object, panelFieldsEditor);
           Integer integer = manipulateConfig.dividerLocation;
-          if (Objects.nonNull(integer))
+          if (Objects.nonNull(integer)) {
             jSplitPane.setDividerLocation(integer);
+            // IO.println("setDividerLocation=" + integer);
+          }
         }
 
         @Override

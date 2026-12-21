@@ -14,7 +14,12 @@ import ch.alpine.bridge.ref.util.InvalidFieldDetection;
  * the options are computed at runtime and may depend on the current
  * state of the object, or software.
  * 
- * The method should be annotated with {@link ReflectionMarker}.
+ * The method has to be
+ * public,
+ * static,
+ * and should be
+ * annotated with {@link ReflectionMarker}.
+ * 
  * 
  * @see InvalidFieldDetection */
 @Documented

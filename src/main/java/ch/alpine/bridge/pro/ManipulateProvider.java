@@ -15,10 +15,12 @@ import ch.alpine.bridge.io.ProcessLeaseGuard.Lease;
 import ch.alpine.bridge.io.ResourceLocator;
 import ch.alpine.bridge.lang.FriendlyFormat;
 import ch.alpine.bridge.ref.ann.ReflectionMarker;
+import ch.alpine.bridge.ref.util.PanelFieldsEditor;
 import ch.alpine.bridge.swing.LookAndFeels;
 
 /** implementing classes are subject to introspection
  * 
+ * @see PanelFieldsEditor
  * @see ReflectionMarker */
 public non-sealed interface ManipulateProvider extends RunProvider {
   /** @return container that is shown right to the parameter configuration

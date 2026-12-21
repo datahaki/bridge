@@ -1,6 +1,7 @@
 // code by jph
 package ch.alpine.bridge.ref;
 
+import java.awt.KeyboardFocusManager;
 import java.awt.event.ActionEvent;
 import java.awt.event.InputEvent;
 import java.awt.event.KeyAdapter;
@@ -16,6 +17,7 @@ import javax.swing.KeyStroke;
 
 /** ENTER triggers update but does not change text
  * SHIFT+ENTER gives a line break */
+// TODO TAB should go to next field
 class TextPanel extends FieldPanel {
   /** magic constant defined by java */
   private static final String KEY_INSERT_BREAK = "insert-break";
@@ -29,6 +31,8 @@ class TextPanel extends FieldPanel {
         : new JTextArea(fieldWrap.toString(value));
     jTextArea.setLineWrap(true);
     jTextArea.setWrapStyleWord(true);
+    jTextArea.setFocusTraversalKeys(KeyboardFocusManager.FORWARD_TRAVERSAL_KEYS, null);
+    jTextArea.setFocusTraversalKeys(KeyboardFocusManager.BACKWARD_TRAVERSAL_KEYS, null);
     jTextArea.addKeyListener(new KeyAdapter() {
       @Override
       public void keyPressed(KeyEvent keyEvent) {
