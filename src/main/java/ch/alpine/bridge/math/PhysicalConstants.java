@@ -1,6 +1,7 @@
 // code by jph
 package ch.alpine.bridge.math;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
@@ -29,6 +30,10 @@ public enum PhysicalConstants {
    * @return */
   public static Scalar of(String key) {
     return MAP.get(key);
+  }
+
+  public static Collection<String> keys() {
+    return MAP.keySet();
   }
 
   public static Scalar convert(String key, Unit unit) {

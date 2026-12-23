@@ -66,7 +66,7 @@ public record Meshgrid(CoordinateBoundingBox cbb, int width, int height) impleme
 
   /** @return vector of {@link Tensor#length()} width */
   public Tensor px_incr() {
-    // TODO N.DOUBLE should be configurable!
+    // TODO N.DOUBLE should be configurable! possibly take precision from cbb?
     return Subdivide.intermediate_increasing(cbb.clip(0), width).maps(N.DOUBLE);
   }
 
