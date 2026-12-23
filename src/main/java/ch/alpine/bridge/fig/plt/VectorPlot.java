@@ -77,7 +77,7 @@ public class VectorPlot extends BarLegendPlot {
     } else {
       Scalar dx = Abs.between(px.Get(0), px.Get(1));
       Scalar dy = Abs.between(py.Get(0), py.Get(1));
-      Scalar max = (Scalar) norms.stream().reduce(Max::of).orElseThrow();
+      Scalar max = (Scalar) Max.of(norms);
       uv = _uv.multiply(Min.of(dx, dy).divide(max.add(max)));
       rescale = new Rescale(norms);
     }

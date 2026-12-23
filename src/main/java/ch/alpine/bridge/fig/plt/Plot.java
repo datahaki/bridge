@@ -67,6 +67,7 @@ public class Plot extends UnaryShowable {
     // TODO the x component of fullPlotRange should be managed by UnaryShowable, y is abstract
     if (domain.isNonDegenerate()) {
       Clip clip = StaticHelper.minMax(Subdivide.intermediate_increasing(domain, PROBE_RESOLUTION).maps(suo));
+      // IO.println(domain + "->" + clip);
       if (Objects.nonNull(clip))
         return Optional.of(CoordinateBoundingBox.of(domain, clip));
     }

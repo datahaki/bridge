@@ -102,11 +102,13 @@ public final class Show implements Serializable {
   }
 
   public CoordinateBoundingBox deriveCbbNonDegenerate() {
-    if (Objects.isNull(getCbb()))
+    if (Objects.isNull(getCbb())) {
+      // IO.println("HERE "+showables.stream().count());
       showables.stream() //
           .flatMap(showable -> showable.fullPlotRange().stream()) //
           .reduce(CoordinateBounds::cover) //
           .ifPresent(this::setCbbNonDegenerate);
+    }
     return getCbb();
   }
 

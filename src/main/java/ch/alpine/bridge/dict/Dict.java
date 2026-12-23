@@ -1,6 +1,7 @@
 // code by jph
 package ch.alpine.bridge.dict;
 
+import java.io.ByteArrayOutputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.charset.Charset;
@@ -13,6 +14,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Stream;
+import java.util.zip.GZIPInputStream;
 
 import ch.alpine.extern.PathName;
 import ch.alpine.tensor.io.MathematicaFormat;
@@ -25,36 +27,32 @@ public class Dict {
    * @return
    * @throws IOException */
   public static Dict of(Path root, Charset charset) throws IOException {
-    String name = root.getFileName().toString();
-    Path path = root.resolve(name + ".index");
-    PathName pathName = PathName.of(path);
+    final String name = root.getFileName().toString();
+    final Path path = root.resolve(name + ".index");
+    final PathName pathName = PathName.of(path);
+    byte[] bytes = null;
+    Path dict_dz = pathName.withExtension("dict.dz");
+    Path deflate = pathName.withExtension("dict");
+    if (Files.exists(dict_dz)) {
+      long size = Files.size(dict_dz);
+      try (GZIPInputStream gzip = new GZIPInputStream(Files.newInputStream(dict_dz))) {
+        ByteArrayOutputStream out = new ByteArrayOutputStream(Math.toIntExact(size * 2));
+        byte[] buffer = new byte[8192];
+        int len;
+        while ((len = gzip.read(buffer)) != -1)
+          out.write(buffer, 0, len);
+        bytes = out.toByteArray();
+      }
+    } else //
+    if (Files.exists(deflate)) {
+      bytes = Files.readAllBytes(deflate);
+    } else
+      throw new FileNotFoundException(dict_dz.toString());
+    Dict dict = new Dict(name, bytes, charset);
     List<String> list = Files.readAllLines(path);
-    Path base = pathName.withExtension("dict");
-    if (!Files.exists(base)) {
-      System.err.println("need to extract DZ file first!");
-      throw new FileNotFoundException(root.toString());
-    }
-    Dict dict = new Dict(name, Files.readAllBytes(base), charset);
     list.forEach(dict::register);
     return dict;
   }
-  // TODO use this to decompress dz file -> possibly in memory
-  // public static void main(String[] args) throws IOException {
-  // String inputFile = "file.dz";
-  // String outputFile = "file.out";
-  // try (
-  // GZIPInputStream gzip = new GZIPInputStream(
-  // new FileInputStream(inputFile)
-  // );
-  // FileOutputStream output = new FileOutputStream(outputFile)
-  // ) {
-  // byte[] buffer = new byte[8192];
-  // int len;
-  // while ((len = gzip.read(buffer)) != -1) {
-  // output.write(buffer, 0, len);
-  // }
-  // }
-  // System.out.println("Decompression complete!");
 
   public static Dict of(Path path) throws IOException {
     return of(path, StandardCharsets.UTF_8);
