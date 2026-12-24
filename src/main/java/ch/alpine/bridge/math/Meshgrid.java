@@ -4,6 +4,7 @@ package ch.alpine.bridge.math;
 import java.awt.Dimension;
 import java.io.Serializable;
 import java.util.List;
+import java.util.function.BiFunction;
 import java.util.stream.Stream;
 
 import ch.alpine.tensor.Scalar;
@@ -53,7 +54,7 @@ public record Meshgrid(CoordinateBoundingBox cbb, int width, int height) impleme
         .map(y -> TensorMap.of(x -> tuo.apply(Tensor.wrap(List.of(x, y))), px)), py.length());
   }
 
-  public Tensor image(boolean parallel, ScalarBinaryOperator sbo) {
+  public Tensor image(boolean parallel, BiFunction<Scalar, Scalar, ? extends Tensor> sbo) {
     Tensor px = px_incr();
     Tensor py = py_decr();
     Stream<Tensor> stream = py.stream();

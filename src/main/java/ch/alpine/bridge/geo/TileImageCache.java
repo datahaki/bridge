@@ -86,7 +86,7 @@ public class TileImageCache {
 
   /** @param tile
    * @return buffered image that for open street/topo map is of type
-   * {@link BufferedImage#TYPE_BYTE_INDEXED} */
+   * {@link BufferedImage#TYPE_BYTE_INDEXED}, or null */
   public TileImage getTile(Tile tile) {
     synchronized (set) {
       if (set.contains(tile))
