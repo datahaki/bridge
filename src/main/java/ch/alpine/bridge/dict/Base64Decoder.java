@@ -37,7 +37,7 @@ enum Base64Decoder {
     StringBuilder stringBuilder = new StringBuilder();
     while (value != 0) {
       stringBuilder.insert(0, INDEX.charAt((int) (value & 0x3fL)));
-      value >>= 6L;
+      value >>>= 6L;
     }
     return stringBuilder.toString();
   }

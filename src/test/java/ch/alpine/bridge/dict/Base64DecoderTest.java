@@ -44,4 +44,11 @@ class Base64DecoderTest {
     String backcn = Base64Decoder.INSTANCE.toString(value);
     assertEquals("", backcn);
   }
+  
+  @Test
+  void testSuperMax() {
+    String backcn = Base64Decoder.INSTANCE.toString(0xffffffffffffffffL);
+    assertEquals(backcn, "P//////////");
+  }
+
 }

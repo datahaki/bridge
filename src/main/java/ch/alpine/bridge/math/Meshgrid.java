@@ -2,6 +2,8 @@
 package ch.alpine.bridge.math;
 
 import java.awt.Dimension;
+import java.awt.image.BufferedImage;
+import java.awt.image.DataBufferInt;
 import java.io.Serializable;
 import java.util.List;
 import java.util.function.BiFunction;
@@ -63,6 +65,18 @@ public record Meshgrid(CoordinateBoundingBox cbb, int width, int height) impleme
     return Tensor.of(stream //
         .map(Scalar.class::cast) //
         .map(y -> TensorMap.vector(x -> sbo.apply(x, y), px)), py.length());
+  }
+
+  public BufferedImage image(BiFunction<Scalar, Scalar, Integer> sbo) {
+    BufferedImage bufferedImage = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
+    int[] pixels = ((DataBufferInt) bufferedImage.getRaster().getDataBuffer()).getData();
+    Tensor px = px_incr();
+    Tensor py = py_decr();
+    int c = -1;
+    for (int y = 0; y < height; ++y)
+      for (int x = 0; x < width; ++x)
+        pixels[++c] = sbo.apply(px.Get(x), py.Get(y));
+    return bufferedImage;
   }
 
   /** @return vector of {@link Tensor#length()} width */
