@@ -8,14 +8,16 @@ import java.util.Map;
 enum Base64Decoder {
   INSTANCE;
 
-  private final Map<Character, Integer> map = new HashMap<>();
+  private final Map<Character, Integer> map = new HashMap<>(128);
+  private final String INDEX = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
   private Base64Decoder() {
-    String INDEX = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     for (int i = 0; i < INDEX.length(); ++i)
       map.put(INDEX.charAt(i), i);
   }
 
+  /** @param string for instance "aAZz09+/"
+   * @return */
   public long toValue(String string) {
     long result = 0;
     for (char c : string.toCharArray())
@@ -23,7 +25,20 @@ enum Base64Decoder {
     return result;
   }
 
+  /** @param string
+   * @return */
   public int toIntValue(String string) {
     return Math.toIntExact(toValue(string));
+  }
+
+  /** @param value
+   * @return */
+  public String toString(long value) {
+    StringBuilder stringBuilder = new StringBuilder();
+    while (value != 0) {
+      stringBuilder.insert(0, INDEX.charAt((int) (value & 0x3fL)));
+      value >>= 6L;
+    }
+    return stringBuilder.toString();
   }
 }
