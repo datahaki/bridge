@@ -9,11 +9,14 @@ public class RingBuffer<T> {
   private final int capacity;
   private int index_poke = 0;
 
+  /** @param capacity with zero allowed */
   public RingBuffer(int capacity) {
     list = new ArrayList<>(capacity);
     this.capacity = capacity;
   }
 
+  /** @param element
+   * @throws Exception if capacity is zero */
   public void append(T element) {
     if (list.size() < capacity) {
       list.add(element);
@@ -21,6 +24,10 @@ public class RingBuffer<T> {
       list.set(index_poke++, element);
       index_poke %= capacity;
     }
+  }
+
+  public int capacity() {
+    return capacity;
   }
 
   public int size() {
