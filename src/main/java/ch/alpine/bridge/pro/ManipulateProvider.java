@@ -48,6 +48,20 @@ public non-sealed interface ManipulateProvider extends RunProvider {
       SwingUtilities.invokeLater(() -> {
         LookAndFeels.autoDetect();
         CtrlW.closes(jFrame); // has to come after laf auto detect
+        // boolean fullscreen = false;
+        // if (isFullScreen()) {
+        // GraphicsDevice graphicsDevice = //
+        // GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
+        // if (graphicsDevice.isFullScreenSupported()) {
+        // graphicsDevice.setFullScreenWindow(jFrame);
+        // fullscreen = true;
+        // }
+        // // WindowClosed.runs(jFrame, () -> {
+        // // if (graphicsDevice.getFullScreenWindow() == jFrame)
+        // // graphicsDevice.setFullScreenWindow(null);
+        // // });
+        // }
+        // if (!fullscreen)
         jFrame.setVisible(true);
       });
       return jFrame;
@@ -69,6 +83,9 @@ public non-sealed interface ManipulateProvider extends RunProvider {
     });
     return jFrame;
   }
+  // default boolean isFullScreen() {
+  // return false;
+  // }
 
   /** invoked when window closes, allows app to perform clean up
    * e.g. thread stop */
