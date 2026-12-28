@@ -66,7 +66,7 @@ class PanelFieldsEditorTest {
   void testGuiExtension() {
     GuiExtension guiExtension = new GuiExtension();
     PanelFieldsEditor fieldsPanel = PanelFieldsEditor.splits(guiExtension);
-    fieldsPanel.addUniversalListener(() -> System.out.println("changed"));
+    fieldsPanel.addUniversalListener(() -> IO.println("changed"));
     fieldsPanel.createJScrollPane();
     List<FieldPanel> list = fieldsPanel.list();
     for (FieldPanel fieldPanel : list) {

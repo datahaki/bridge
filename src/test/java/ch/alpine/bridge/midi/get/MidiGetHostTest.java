@@ -24,7 +24,7 @@ class MidiGetHostTest {
       Thread.sleep(5_000);
       // ---
       MidiGetHost.INSTANCE.set(null);
-      System.out.println("reopen");
+      IO.println("reopen");
       MidiGetHost.INSTANCE.set(midiDevice);
       Thread.sleep(5_000);
       MidiGetHost.INSTANCE.set(null);

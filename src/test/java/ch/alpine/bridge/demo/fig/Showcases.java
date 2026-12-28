@@ -475,7 +475,7 @@ enum Showcases {
       Show show = new Show("Clenshaw Chebyshev");
       for (ChebyshevNodes chebyshevNodes : ChebyshevNodes.values()) {
         Tensor coeffs = LinearSolve.of(chebyshevNodes.matrix(n), chebyshevNodes.of(n).maps(suo));
-        // System.out.println(Pretty.of(coeffs.map(Round._3)));
+        // IO.println(Pretty.of(coeffs.map(Round._3)));
         Tensor error = domain.maps(ClenshawChebyshev.of(coeffs)).subtract(domain.maps(suo));
         Showable showable = show.add(ListLinePlot.of(domain, error));
         showable.setLabel(chebyshevNodes.name());

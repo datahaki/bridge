@@ -26,20 +26,20 @@ public enum MidiPutPredicate implements Predicate<Info> {
 
   public static Receiver getReceiver(MidiDevice midiDevice) throws Exception {
     if (hasReceiver(midiDevice)) {
-      // System.out.println(DateTime.now() + " check open");
+      // IO.println(DateTime.now() + " check open");
       if (!midiDevice.isOpen()) {
-        // System.out.println(DateTime.now() + " open");
+        // IO.println(DateTime.now() + " open");
         // even for simple devices, open() takes around 1.3[s]
         midiDevice.open();
       }
-      // System.out.println(DateTime.now() + " get recv");
+      // IO.println(DateTime.now() + " get recv");
       return midiDevice.getReceiver();
     }
     throw new RuntimeException("device has no receiver");
   }
 
   private static boolean hasReceiver(MidiDevice midiDevice) {
-    // System.out.println(DateTime.now() + " max recv");
+    // IO.println(DateTime.now() + " max recv");
     int count = midiDevice.getMaxReceivers(); // -1 if an unlimited number is available
     return count != 0;
   }

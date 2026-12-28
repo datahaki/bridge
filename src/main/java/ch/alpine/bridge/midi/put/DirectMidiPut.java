@@ -24,17 +24,17 @@ public class DirectMidiPut implements MidiPut {
    * @return
    * @throws Exception */
   public static MidiPut of(MidiDevice midiDevice) throws Exception {
-    // System.out.println(DateTime.now() + " static get recv");
+    // IO.println(DateTime.now() + " static get recv");
     Receiver receiver = MidiPutPredicate.getReceiver(midiDevice); //
-    // System.out.println(DateTime.now() + " get seq");
+    // IO.println(DateTime.now() + " get seq");
     Sequencer sequencer = MidiSystem.getSequencer(false);
-    // System.out.println(DateTime.now());
+    // IO.println(DateTime.now());
     sequencer.getTransmitter().setReceiver(receiver);
-    // System.out.println(DateTime.now());
+    // IO.println(DateTime.now());
     sequencer.open();
     if (!sequencer.isOpen())
       throw new RuntimeException("sequencer not open");
-    // System.out.println(DateTime.now());
+    // IO.println(DateTime.now());
     return new DirectMidiPut(midiDevice, receiver, sequencer);
   }
 
@@ -65,7 +65,7 @@ public class DirectMidiPut implements MidiPut {
         throw new RuntimeException(exception);
       }
     } else
-      System.out.println("prevented midi sequencer over-clocking");
+      IO.println("prevented midi sequencer over-clocking");
     // new Exception("prevented midi sequencer over-clocking").printStackTrace();
   }
 
@@ -101,7 +101,7 @@ public class DirectMidiPut implements MidiPut {
     sequencer.close();
     receiver.close();
     midiDevice.close();
-    // System.out.println("midi dev closed");
+    // IO.println("midi dev closed");
   }
 
   public Info getDeviceInfo() {

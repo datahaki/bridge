@@ -35,7 +35,7 @@ public enum MidiGetPredicate implements Predicate<Info> {
     if (singletonTransmitter != null) {
       Receiver receiver = singletonTransmitter.getReceiver();
       if (Objects.nonNull(receiver)) {
-        System.out.println("receiver.close()");
+        IO.println("receiver.close()");
         receiver.close();
       }
       singletonTransmitter.close();

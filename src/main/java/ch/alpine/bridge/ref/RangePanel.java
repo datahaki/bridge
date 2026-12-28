@@ -51,7 +51,7 @@ class RangePanel extends FieldPanel {
       index_max = fieldClips.indexOf(clip.max(), resolution);
     }
     rangeSlider = new RangeSlider(0, resolution, () -> {
-      // System.out.println("here");
+      // IO.println("here");
     });
     rangeSlider.setValue(index_min);
     rangeSlider.setUpperValue(index_max);

@@ -16,7 +16,7 @@ enum EmptyDemo implements WindowProvider {
   public Window getWindow() {
     EmptyParam emptyParam = new EmptyParam();
     PanelFieldsEditor panelFieldsEditor = PanelFieldsEditor.splits(emptyParam);
-    panelFieldsEditor.addUniversalListener(() -> System.out.println("changed"));
+    panelFieldsEditor.addUniversalListener(() -> IO.println("changed"));
     // ---
     JFrame jFrame = new JFrame();
     jFrame.setContentPane(panelFieldsEditor.createJScrollPane());

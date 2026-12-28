@@ -19,8 +19,8 @@ class GuiExtensionSynced implements WindowProvider {
     GuiExtension guiExtension = new GuiExtension();
     PanelFieldsEditor left_FieldsEditor = PanelFieldsEditor.splits(guiExtension);
     PanelFieldsEditor rightFieldsEditor = PanelFieldsEditor.splits(guiExtension);
-    left_FieldsEditor.addUniversalListener(() -> System.out.println("left_ changed"));
-    rightFieldsEditor.addUniversalListener(() -> System.out.println("right changed"));
+    left_FieldsEditor.addUniversalListener(() -> IO.println("left_ changed"));
+    rightFieldsEditor.addUniversalListener(() -> IO.println("right changed"));
     // ---
     JFrame jFrame = new JFrame();
     JPanel content = new JPanel(new GridLayout(1, 2, 20, 0));

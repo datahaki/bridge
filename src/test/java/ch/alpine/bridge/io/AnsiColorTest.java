@@ -8,6 +8,6 @@ class AnsiColorTest {
   @ParameterizedTest
   @EnumSource
   void test(AnsiColor ansiColor) {
-    System.out.println(ansiColor.wrap("This text is " + ansiColor));
+    IO.println(ansiColor.wrap("This text is " + ansiColor));
   }
 }

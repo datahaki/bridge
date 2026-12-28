@@ -13,7 +13,7 @@ class LookAndFeelsTest {
   void testSimple() {
     for (LookAndFeelInfo lookAndFeelInfo : UIManager.getInstalledLookAndFeels())
       try {
-        // System.out.println(lookAndFeelInfo);
+        // IO.println(lookAndFeelInfo);
         UIManager.setLookAndFeel(lookAndFeelInfo.getClassName());
       } catch (Exception exception) {
         throw new RuntimeException(exception);

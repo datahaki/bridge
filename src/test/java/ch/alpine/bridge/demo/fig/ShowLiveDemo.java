@@ -35,7 +35,7 @@ class ShowLiveDemo implements ManipulateProvider {
         timeSeries.insert(DateTime.now(), RandomVariate.of(NormalDistribution.standard()));
         show.setCbbNonDegenerate(CoordinateBoundingBox.of(timeSeries.domain(), Clips.absolute(3)));
         showComponent.repaint();
-        // System.out.println("repaint");
+        // IO.println("repaint");
       }
     }, 1000, 100);
   }

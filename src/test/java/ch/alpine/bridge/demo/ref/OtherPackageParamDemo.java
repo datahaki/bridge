@@ -17,7 +17,7 @@ class OtherPackageParamDemo implements WindowProvider {
   public Window getWindow() {
     OtherPackageParam otherPackageParam = new OtherPackageParam();
     PanelFieldsEditor panelFieldsEditor = PanelFieldsEditor.splits(otherPackageParam);
-    panelFieldsEditor.addUniversalListener(() -> System.out.println("changed"));
+    panelFieldsEditor.addUniversalListener(() -> IO.println("changed"));
     JPanel jGrid = new JPanel(new GridLayout(2, 1));
     jGrid.add(panelFieldsEditor.createJScrollPane());
     ObjectPropertiesArea objectPropertiesArea = new ObjectPropertiesArea(panelFieldsEditor, otherPackageParam);

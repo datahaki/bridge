@@ -44,7 +44,7 @@ class DateTimeIntervalTest {
     assertTrue(Scalars.lessThan(before1, now));
     // difference must be 1 second
     Scalar timePassed = now.subtract(before1);
-    // System.out.println(timePassed);
+    // IO.println(timePassed);
     assertEquals(ONE_SEC, timePassed);
   }
 

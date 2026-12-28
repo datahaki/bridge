@@ -26,7 +26,7 @@ class PartialDemo implements WindowProvider {
   public Window getWindow() {
     GuiExtension guiExtension = new GuiExtension();
     PanelFieldsEditor panelFieldsEditor = PanelFieldsEditor.splits(guiExtension);
-    panelFieldsEditor.addUniversalListener(() -> System.out.println("changed"));
+    panelFieldsEditor.addUniversalListener(() -> IO.println("changed"));
     ObjectPropertiesArea objectPropertiesArea = new ObjectPropertiesArea(panelFieldsEditor, guiExtension);
     // ---
     JFrame jFrame = new JFrame();

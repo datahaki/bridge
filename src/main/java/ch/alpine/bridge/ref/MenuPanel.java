@@ -28,9 +28,9 @@ class MenuPanel extends StringPanel {
       // TODO IMPL not clean due to object vs. string
       List<String> list = supplier.get().stream().map(Object::toString).toList();
       String string = getText();
-      // System.out.println(string + " in " + list);
+      // IO.println(string + " in " + list);
       int index = list.indexOf(string);
-      // System.out.println("index=" + index);
+      // IO.println("index=" + index);
       if (0 <= index) {
         index += mouseWheelEvent.getWheelRotation();
         if (0 <= index && index < list.size()) {

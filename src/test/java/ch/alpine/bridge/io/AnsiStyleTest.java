@@ -8,6 +8,6 @@ class AnsiStyleTest {
   @ParameterizedTest
   @EnumSource
   void test(AnsiStyle ansiStyle) {
-    System.out.println(ansiStyle.wrap("This text is " + ansiStyle));
+    IO.println(ansiStyle.wrap("This text is " + ansiStyle));
   }
 }

@@ -26,6 +26,6 @@ public class V011Param {
   }
 
   static void main() {
-    System.out.println(ObjectProperties.join(new V011Param(4)));
+    IO.println(ObjectProperties.join(new V011Param(4)));
   }
 }

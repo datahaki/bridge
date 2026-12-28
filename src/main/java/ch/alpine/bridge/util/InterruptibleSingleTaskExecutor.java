@@ -30,7 +30,7 @@ public class InterruptibleSingleTaskExecutor {
           runnable.run();
         } catch (Throwable throwable) {
           if (Thread.currentThread().isInterrupted() || throwable instanceof InterruptedException) {
-            System.out.println("Previous task was successfully interrupted.");
+            IO.println("Previous task was successfully interrupted.");
           } else {
             throwable.printStackTrace();
           }

@@ -116,7 +116,7 @@ public class ShowComponent extends JComponent {
           Optional<Tensor> optional = showableConfig.point2model(mouseEvent.getPoint());
           optional.ifPresent(IO::println);
           // if (optional.isPresent()) {
-          // System.out.println(optional);
+          // IO.println(optional);
           // }
         }
       }

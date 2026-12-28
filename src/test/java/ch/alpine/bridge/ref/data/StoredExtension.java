@@ -40,7 +40,7 @@ public class StoredExtension {
   Scalar packsc = Quantity.of(3, "m*s^-1");
 
   public static String[] stringValues() {
-    System.out.println("generating values");
+    IO.println("generating values");
     return new String[] { "a", "b", "c" };
   }
 }

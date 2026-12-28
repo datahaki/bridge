@@ -17,7 +17,7 @@ public enum ConsoleReceiver implements Receiver {
   public void send(MidiMessage midiMessage, long timeStamp) {
     Scalar scalar = SI.SECONDS.unitConvert(Quantity.of(timeStamp, "us"));
     byte[] message = midiMessage.getMessage();
-    System.out.println(FriendlyFormat.of(message) + " " + scalar.maps(DecimalForm._6));
+    IO.println(FriendlyFormat.of(message) + " " + scalar.maps(DecimalForm._6));
   }
 
   @Override

@@ -32,12 +32,12 @@ public class GuiExtensionDemo implements WindowProvider {
     guiExtension.time = null;
     PanelFieldsEditor panelFieldsEditor = PanelFieldsEditor.splits(guiExtension);
     guiExtension.pivots = Pivots.FIRST_NON_ZERO;
-    panelFieldsEditor.addUniversalListener(() -> System.out.println("changed"));
+    panelFieldsEditor.addUniversalListener(() -> IO.println("changed"));
     // the code below demonstrates that individual listeners can be attached
     for (FieldPanel fieldPanel : panelFieldsEditor.list()) {
       FieldWrap fieldWrap = fieldPanel.fieldWrap();
       if (fieldWrap.getField().getName().startsWith("s")) {
-        fieldPanel.addListener(s -> System.out.println(fieldWrap.getField().getName() + " = " + s));
+        fieldPanel.addListener(s -> IO.println(fieldWrap.getField().getName() + " = " + s));
       }
     }
     jSplitPane.add(panelFieldsEditor.createJScrollPane());
