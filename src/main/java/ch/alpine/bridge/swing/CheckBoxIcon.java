@@ -7,6 +7,7 @@ import javax.swing.ImageIcon;
 import ch.alpine.bridge.ref.util.PanelFieldsEditor;
 import ch.alpine.extern.ResourceData;
 import ch.alpine.tensor.img.ImageResize;
+import ch.alpine.tensor.num.Boole;
 
 /** Careful:
  * the enum names are used as part of resource locations
@@ -24,7 +25,7 @@ public enum CheckBoxIcon {
 
   /** @param n pixel width and height */
   public Icon create(int n, boolean selected) {
-    String string = String.format("ch/alpine/bridge/ref/checkbox/%s/%d.png", name().toLowerCase(), selected ? 1 : 0);
+    String string = String.format("ch/alpine/bridge/ref/checkbox/%s/%d.png", name().toLowerCase(), Boole.intValue(selected));
     return new ImageIcon(ImageResize.DEGREE_3.of(ResourceData.bufferedImage(string), n, n));
   }
 }
