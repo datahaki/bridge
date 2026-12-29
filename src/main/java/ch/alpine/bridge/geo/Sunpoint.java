@@ -13,7 +13,6 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.chq.DeterminateScalarQ;
-import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.num.Pi;
 import ch.alpine.tensor.qty.DateTime;
 import ch.alpine.tensor.qty.Quantity;
@@ -54,10 +53,7 @@ public record Sunpoint(Scalar lon, Scalar lat) implements Serializable {
   public Scalar fromLongitude(Scalar _lon) {
     Scalar x = Tan.FUNCTION.apply(lat);
     Scalar y = Cos.FUNCTION.apply(_lon.subtract(lon)).negate();
-    Scalar result = MOD_LAT.apply(ArcTan.of(x, y));
-    Scalar expect = ArcTan.FUNCTION.apply(y.divide(x));
-    Tolerance.CHOP.requireClose(result, expect);
-    return result;
+    return MOD_LAT.apply(ArcTan.of(x, y));
   }
 
   Tensor fromLatitude(Scalar phi) {
