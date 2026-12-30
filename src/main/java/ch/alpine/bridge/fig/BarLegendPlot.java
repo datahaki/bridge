@@ -12,7 +12,7 @@ import ch.alpine.bridge.fig.grd.AxisMaps;
 import ch.alpine.bridge.fig.grd.AxisOption;
 import ch.alpine.bridge.fig.grd.AxisOptions;
 import ch.alpine.bridge.fig.grd.AxisYR;
-import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.io.ImageFormat;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
@@ -55,7 +55,7 @@ public abstract class BarLegendPlot extends BaseShowable {
       Rectangle rectangle = showableConfig.rectangle();
       int width = ShowOptions.GAP * 2;
       int pix = rectangle.x + rectangle.width + 1 + ShowOptions.GAP * 2;
-      graphics.drawImage(ImageFormat.of(Subdivide.decreasing(Clips.unit(), rectangle.height - 1).maps(Tensors::of).maps(barLegend.colorDataGradient())), //
+      graphics.drawImage(ImageFormat.of(Subdivide.decreasing(Clips.unit(), rectangle.height - 1).maps(Tensor::wrap).maps(barLegend.colorDataGradient())), //
           pix, rectangle.y, width, rectangle.height, null);
       Clip clip = barLegend.clip();
       if (clip.isNonDegenerate()) {

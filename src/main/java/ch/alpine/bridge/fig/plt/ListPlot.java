@@ -10,7 +10,6 @@ import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.ShowableConfig;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
-import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 
 /** <p>inspired by
@@ -32,7 +31,7 @@ public class ListPlot extends BasePointsPlot {
   }
 
   public static Showable of(ScalarUnaryOperator suo, Tensor vector) {
-    return of(TensorMap.vector(scalar -> Tensors.of(scalar, suo.apply(scalar)), vector));
+    return of(TensorMap.vector(scalar -> Tensor.wrap(scalar, suo.apply(scalar)), vector));
   }
 
   // ---

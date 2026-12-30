@@ -43,10 +43,10 @@ public class BarChart extends BaseShowable {
 
   private record Bar(Scalar xMin, Scalar xMax, Scalar yBottom, Scalar yTop) {
     void appendTo(ShowableConfig config, Path2D path) {
-      Point2D bl = config.model2point(Tensors.of(xMin, yBottom));
-      Point2D br = config.model2point(Tensors.of(xMax, yBottom));
-      Point2D tr = config.model2point(Tensors.of(xMax, yTop));
-      Point2D tl = config.model2point(Tensors.of(xMin, yTop));
+      Point2D bl = config.model2point(Tensor.wrap(xMin, yBottom));
+      Point2D br = config.model2point(Tensor.wrap(xMax, yBottom));
+      Point2D tr = config.model2point(Tensor.wrap(xMax, yTop));
+      Point2D tl = config.model2point(Tensor.wrap(xMin, yTop));
       path.moveTo(bl.getX(), bl.getY());
       path.lineTo(br.getX(), br.getY());
       path.lineTo(tr.getX(), tr.getY());

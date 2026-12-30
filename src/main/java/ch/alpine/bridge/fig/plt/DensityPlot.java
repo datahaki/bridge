@@ -22,7 +22,6 @@ import ch.alpine.extern.Cache;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Rescale;
 import ch.alpine.tensor.api.ScalarBinaryOperator;
 import ch.alpine.tensor.api.ScalarTensorFunction;
@@ -98,10 +97,10 @@ public class DensityPlot extends BarLegendPlot implements BackgroundPlotMarker {
         : Optional.of(view_cbb);
     if (optional.isPresent()) {
       CoordinateBoundingBox comp_cbb = optional.orElseThrow();
-      Point2D ul = showableConfig.model2point(Tensors.of( //
+      Point2D ul = showableConfig.model2point(Tensor.wrap( //
           comp_cbb.clip(0).min(), //
           comp_cbb.clip(1).max()));
-      Point2D dr = showableConfig.model2point(Tensors.of( //
+      Point2D dr = showableConfig.model2point(Tensor.wrap( //
           comp_cbb.clip(0).max(), //
           comp_cbb.clip(1).min()));
       int width = (int) Math.floor(dr.getX() - ul.getX()) + 1;

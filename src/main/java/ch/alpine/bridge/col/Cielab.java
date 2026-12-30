@@ -62,7 +62,7 @@ public enum Cielab {
     Scalar x = Cielabf.inverse(p.add(a.divide(_500)));
     Scalar y = Cielabf.inverse(p);
     Scalar z = Cielabf.inverse(p.subtract(b.divide(_200)));
-    return Times.of(Tensors.of(x, y, z), xyzn);
+    return Times.of(Tensor.wrap(x, y, z), xyzn);
   }
 
   /** @param color1

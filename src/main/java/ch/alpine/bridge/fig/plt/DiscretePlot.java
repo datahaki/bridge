@@ -16,7 +16,6 @@ import ch.alpine.bridge.fig.ShowableConfig;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
@@ -52,7 +51,7 @@ public class DiscretePlot extends UnaryShowable {
     for (Tensor _x : samples) {
       Scalar x = (Scalar) _x;
       Scalar y = suo.apply(x);
-      Point2D point2d = showableConfig.model2point(Tensors.of(x, y));
+      Point2D point2d = showableConfig.model2point(Tensor.wrap(x, y));
       double y0 = showableConfig.axisConfigY().model2pixel(y.zero());
       graphics.setColor(color);
       graphics.draw(new Line2D.Double(point2d.getX(), y0, point2d.getX(), point2d.getY()));

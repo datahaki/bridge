@@ -17,7 +17,7 @@ import ch.alpine.bridge.fig.ShowableConfig;
 import ch.alpine.bridge.fig.tic.TicksDec;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.api.TensorScalarFunction;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
@@ -76,10 +76,10 @@ public class CandlestickChart extends BaseShowable {
                 .map(TsEntry::value) //
                 .map(tsf).collect(MinMax.toClip());
             if (Objects.nonNull(clip)) {
-              Point2D point0 = showableConfig.model2point(Tensors.of(interval.min(), clip.max()));
+              Point2D point0 = showableConfig.model2point(Tensor.wrap(interval.min(), clip.max()));
               double x0 = point0.getX();
               double y0 = point0.getY();
-              Point2D point1 = showableConfig.model2point(Tensors.of(interval.max(), clip.min()));
+              Point2D point1 = showableConfig.model2point(Tensor.wrap(interval.max(), clip.min()));
               double x1 = point1.getX();
               double y1 = point1.getY();
               Throw.unless(y0 <= y1);

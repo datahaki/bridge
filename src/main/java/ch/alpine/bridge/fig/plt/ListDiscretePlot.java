@@ -12,7 +12,6 @@ import ch.alpine.bridge.fig.Showable;
 import ch.alpine.bridge.fig.ShowableConfig;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Tensors;
 
 /** inspired by
  * <a href="https://reference.wolfram.com/language/ref/DiscretePlot.html">DiscretePlot</a> */
@@ -45,7 +44,7 @@ public class ListDiscretePlot extends BasePointsPlot {
     for (Tensor xy : points) {
       Scalar x = xy.Get(0);
       Scalar y = xy.Get(1);
-      Point2D point2d = showableConfig.model2point(Tensors.of(x, y));
+      Point2D point2d = showableConfig.model2point(Tensor.wrap(x, y));
       double y0 = showableConfig.axisConfigY().model2pixel(y.zero());
       graphics.setColor(color);
       graphics.draw(new Line2D.Double(point2d.getX(), y0, point2d.getX(), point2d.getY()));
