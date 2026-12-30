@@ -17,7 +17,6 @@ import javax.swing.KeyStroke;
 
 /** ENTER triggers update but does not change text
  * SHIFT+ENTER gives a line break */
-// TODO TAB should go to next field
 class TextPanel extends FieldPanel {
   /** magic constant defined by java */
   private static final String KEY_INSERT_BREAK = "insert-break";

@@ -119,6 +119,6 @@ public class Dict {
 
   @Override
   public String toString() {
-    return MathematicaFormat.concise(name, map.size());
+    return MathematicaFormat.concise("Dict", name, map.size());
   }
 }

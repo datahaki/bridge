@@ -3,6 +3,8 @@ package ch.alpine.bridge.util;
 
 import java.io.Serializable;
 
+/** this serves as a field in a class subject to PanelFieldsEditor
+ * to allow the user to insert multi-line text */
 public class Text implements Serializable {
   private String string;
 

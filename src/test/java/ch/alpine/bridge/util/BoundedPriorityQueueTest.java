@@ -23,7 +23,7 @@ import ch.alpine.extern.Serialization;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.OrderedQ;
 import ch.alpine.tensor.alg.Reverse;
-import ch.alpine.tensor.num.RandomPermutation;
+import ch.alpine.tensor.grp.RandomPermutation;
 
 class BoundedPriorityQueueTest {
   @Test

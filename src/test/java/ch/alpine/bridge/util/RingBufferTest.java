@@ -17,6 +17,11 @@ class RingBufferTest {
       ringBuffer.append("" + i);
     assertEquals(ringBuffer.size(), 5);
     assertEquals(ringBuffer.toString(), "[15, 16, 12, 13, 14]");
+    assertEquals(ringBuffer.get(0), "" + 15);
+    assertEquals(ringBuffer.get(1), "" + 16);
+    assertEquals(ringBuffer.get(2), "" + 12);
+    assertEquals(ringBuffer.get(3), "" + 13);
+    assertEquals(ringBuffer.get(4), "" + 14);
   }
 
   @Test

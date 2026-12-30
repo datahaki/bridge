@@ -2,6 +2,7 @@
 package ch.alpine.bridge.geo;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Optional;
@@ -71,6 +72,13 @@ class TilePixelTest {
     Scalar lat = SI.DEGREES.equipWithUnit(87.343373);
     Optional<TilePixel> optional = TilePixel.from(17, 256, lon, lat);
     assertTrue(optional.isEmpty());
+  }
+
+  @Test
+  void testZoomOutNo() {
+    TilePixel tilePixel = new TilePixel(new Tile(0, 0, 0), 256, 128, 128);
+    Optional<TilePixel> optional = tilePixel.zoomOut();
+    assertFalse(optional.isPresent());
   }
 
   @Test

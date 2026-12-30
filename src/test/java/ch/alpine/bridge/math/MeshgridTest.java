@@ -4,11 +4,14 @@ package ch.alpine.bridge.math;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.awt.Dimension;
+import java.awt.image.BufferedImage;
 import java.util.List;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import ch.alpine.extern.Int;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Dimensions;
@@ -48,5 +51,15 @@ class MeshgridTest {
     Tensor imx = meshgrid.image(parallel, (x, _) -> x).maps(Round.FUNCTION);
     List<Integer> list = Dimensions.of(imx);
     assertEquals(list, List.of(4, 2));
+  }
+
+  @Test
+  void testTmage() {
+    CoordinateBoundingBox cbb = CoordinateBoundingBox.of(Clips.absolute(20), Clips.absolute(30));
+    Meshgrid meshgrid = Meshgrid.of(cbb, new Dimension(10, 14));
+    Int myI = new Int();
+    BufferedImage bufferedImage = meshgrid.image((_, _) -> myI.getAndIncrement());
+    assertEquals(bufferedImage.getWidth(), 10);
+    assertEquals(bufferedImage.getHeight(), 14);
   }
 }
