@@ -5,7 +5,6 @@ import java.awt.Dimension;
 import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferInt;
 import java.io.Serializable;
-import java.util.List;
 import java.util.function.BiFunction;
 import java.util.stream.Stream;
 
@@ -53,7 +52,7 @@ public record Meshgrid(CoordinateBoundingBox cbb, int width, int height) impleme
     if (parallel)
       stream = stream.parallel();
     return Tensor.of(stream //
-        .map(y -> TensorMap.of(x -> tuo.apply(Tensor.wrap(List.of(x, y))), px)), py.length());
+        .map(y -> TensorMap.of(x -> tuo.apply(Tensor.wrap(x, y)), px)), py.length());
   }
 
   public Tensor image(boolean parallel, BiFunction<Scalar, Scalar, ? extends Tensor> sbo) {

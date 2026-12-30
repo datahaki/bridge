@@ -3,7 +3,6 @@ package ch.alpine.bridge.fig.plt;
 
 import java.awt.Dimension;
 import java.awt.Graphics2D;
-import java.util.List;
 import java.util.Objects;
 
 import ch.alpine.bridge.fig.BarLegend;
@@ -55,7 +54,7 @@ public class VectorPlot extends BarLegendPlot {
     Tensor norms = Tensors.reserve(initialCapacity);
     Tensor xy = Tensor.of(py.stream() //
         .flatMap(y -> px.stream() //
-            .map(x -> Tensor.wrap(List.of(x, y)))) //
+            .map(x -> Tensor.wrap(x, y))) //
         .filter(p -> {
           Tensor v = tuo.apply(p);
           boolean isFinite = FiniteTensorQ.of(v);
