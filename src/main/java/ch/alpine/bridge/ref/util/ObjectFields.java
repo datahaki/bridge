@@ -67,13 +67,16 @@ public class ObjectFields {
     return Type.SKIP;
   }
 
-  // TODO possibilities 1) dynamic allocate list content using default constr,, or 2) truncate preallocated list based on file content
+  // TODO possibilities
+  // 1) dynamic allocate list content using default constr,, or
+  // 2) truncate preallocated list based on file content
   private void visit(String _prefix, Object object) {
     if (Objects.nonNull(object))
       for (Field field : list(object.getClass())) {
         String prefix = _prefix + field.getName();
         switch (classify(field)) {
-        case LEAF -> objectFieldVisitor.accept(prefix, FieldWraps.INSTANCE.wrap(field), object, new FieldValue(field).get(object));
+        case LEAF -> //
+            objectFieldVisitor.accept(prefix, FieldWraps.INSTANCE.wrap(field), object, new FieldValue(field).get(object));
         case NODE -> {
           objectFieldVisitor.push(prefix, field, null);
           visit(prefix + ".", new FieldValue(field).get(object));
