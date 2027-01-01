@@ -17,7 +17,9 @@ public enum IdentityFrame2D implements Frame2D {
   @Override
   public Point2D toPoint2D(Tensor xy) {
     VectorQ.requireLength(xy, 2);
-    return new Point2D.Double(xy.Get(0).number().doubleValue(), xy.Get(1).number().doubleValue());
+    return new Point2D.Double( //
+        xy.Get(0).number().doubleValue(), //
+        xy.Get(1).number().doubleValue());
   }
 
   @Override

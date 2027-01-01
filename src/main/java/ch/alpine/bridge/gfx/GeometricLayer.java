@@ -24,7 +24,7 @@ public final class GeometricLayer {
   public static GeometricLayer of(Tensor model2pixel) {
     return new GeometricLayer(new AffineFrame2D(model2pixel.copy()));
   }
-  
+
   public static GeometricLayer identity() {
     return new GeometricLayer(IdentityFrame2D.INSTANCE);
   }
