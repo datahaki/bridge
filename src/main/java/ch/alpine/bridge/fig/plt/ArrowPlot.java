@@ -13,15 +13,11 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.lie.rot.Cross;
-import ch.alpine.tensor.mat.IdentityMatrix;
 import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
 import ch.alpine.tensor.opt.nd.CoordinateBounds;
-import ch.alpine.tensor.sca.N;
 
 public class ArrowPlot extends BaseShowable {
-  // TODO the use of GeometricLayer with Id[3] is unfortunate
-  private static final GeometricLayer GEOMETRIC_LAYER = //
-      new GeometricLayer(IdentityMatrix.of(3).maps(N.DOUBLE));
+  private static final GeometricLayer GEOMETRIC_LAYER = GeometricLayer.identity();
   // ---
   private final Path2D.Double path = new Path2D.Double();
   private final Tensor src;

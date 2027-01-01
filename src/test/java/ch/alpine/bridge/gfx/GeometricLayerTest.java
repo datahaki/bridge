@@ -72,7 +72,7 @@ class GeometricLayerTest {
   @Test
   void testPush() {
     Tensor a = gfxMatrix_translation(Tensors.vector(10, 10));
-    GeometricLayer geometricLayer = new GeometricLayer(a);
+    GeometricLayer geometricLayer = GeometricLayer.of(a);
     Tensor b = gfxMatrix_of(Tensors.vector(2, 3, 4));
     geometricLayer.pushMatrix(b);
     Chop._10.requireClose(Dot.of(a, b), geometricLayer.getMatrix());
@@ -92,7 +92,7 @@ class GeometricLayerTest {
 
   @Test
   void testPopFail() {
-    GeometricLayer geometricLayer = new GeometricLayer(gfxMatrix_translation(Tensors.vector(0, 0)));
+    GeometricLayer geometricLayer = GeometricLayer.of(gfxMatrix_translation(Tensors.vector(0, 0)));
     assertThrows(Exception.class, geometricLayer::popMatrix);
   }
 
@@ -115,7 +115,7 @@ class GeometricLayerTest {
   void testConstruction() {
     Tensor model2pixel = Tensors.fromString("{{1, 2, 3}, {2, -1, 7}, {0, 0, 1}}");
     // Tensor mouseSe2State = Tensors.vector(9, 7, 2);
-    GeometricLayer geometricLayer = new GeometricLayer(model2pixel);
+    GeometricLayer geometricLayer = GeometricLayer.of(model2pixel);
     geometricLayer.toPoint2D(Tensors.vector(1, 2));
     assertEquals(geometricLayer.getMatrix(), model2pixel);
     geometricLayer.pushMatrix(IdentityMatrix.of(3));
@@ -129,7 +129,7 @@ class GeometricLayerTest {
   void testVector() {
     Tensor model2pixel = Tensors.fromString("{{1, 2, 3}, {2, -1, 7}, {0, 0, 1}}");
     // Tensor mouseSe2State = Tensors.vector(9, 7, 2);
-    GeometricLayer geometricLayer = new GeometricLayer(model2pixel);
+    GeometricLayer geometricLayer = GeometricLayer.of(model2pixel);
     Tensor vector = Tensors.vector(9, 20, 1);
     Tensor v1 = geometricLayer.toVector(vector);
     Tensor v2 = geometricLayer.toVector(Tensors.vector(9, 20));
@@ -140,13 +140,13 @@ class GeometricLayerTest {
 
   @Test
   void testStackFail() {
-    GeometricLayer geometricLayer = new GeometricLayer(IdentityMatrix.of(3));
+    GeometricLayer geometricLayer = GeometricLayer.identity();
     assertThrows(Exception.class, geometricLayer::popMatrix);
   }
 
   @Test
   void testSerializableFail() {
-    GeometricLayer geometricLayer = new GeometricLayer(IdentityMatrix.of(3));
+    GeometricLayer geometricLayer = GeometricLayer.identity();
     assertThrows(Exception.class, () -> Serialization.copy(geometricLayer));
   }
 }

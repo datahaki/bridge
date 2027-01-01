@@ -20,11 +20,20 @@ import ch.alpine.tensor.opt.nd.CoordinateBounds;
  * 
  * see RenderInterface */
 public final class GeometricLayer {
-  private final Deque<AffineFrame2D> deque = new ArrayDeque<>();
-
   /** @param model2pixel matrix of dimension 3x3 that becomes first element on matrix stack */
-  public GeometricLayer(Tensor model2pixel) {
-    deque.push(new AffineFrame2D(model2pixel.copy()));
+  public static GeometricLayer of(Tensor model2pixel) {
+    return new GeometricLayer(new AffineFrame2D(model2pixel.copy()));
+  }
+  
+  public static GeometricLayer identity() {
+    return new GeometricLayer(IdentityFrame2D.INSTANCE);
+  }
+
+  // ---
+  private final Deque<Frame2D> deque = new ArrayDeque<>();
+
+  public GeometricLayer(Frame2D frame2d) {
+    deque.push(frame2d);
   }
 
   public int deque_size() {
@@ -136,7 +145,7 @@ public final class GeometricLayer {
    * @return tensor of length 2 */
   public Optional<CoordinateBoundingBox> fromRectangle(Rectangle rectangle) {
     if (isAxisAligned()) {
-      AffineFrame2D affineFrame2D = deque.peek();
+      Frame2D affineFrame2D = deque.peek();
       return Optional.of(CoordinateBounds.of(Tensors.of( //
           affineFrame2D.toModel(rectangle.x, rectangle.y), //
           affineFrame2D.toModel(rectangle.x + rectangle.width, rectangle.y + rectangle.height))));

@@ -163,7 +163,7 @@ public final class GeometricComponent extends JComponent {
     {
       Graphics2D graphics = (Graphics2D) _g;
       RenderQuality.setQuality(graphics);
-      GeometricLayer geometricLayer = new GeometricLayer(model2pixel);
+      GeometricLayer geometricLayer = GeometricLayer.of(model2pixel);
       renderBackground.forEach(renderInterface -> renderInterface.render(geometricLayer, graphics));
       Integers.requireEquals(1, geometricLayer.deque_size());
       renderInterfaces.forEach(renderInterface -> renderInterface.render(geometricLayer, graphics));
