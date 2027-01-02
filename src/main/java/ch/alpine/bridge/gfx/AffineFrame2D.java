@@ -82,6 +82,6 @@ public final class AffineFrame2D implements Frame2D, Serializable {
 
   @Override
   public String toString() {
-    return MathematicaFormat.concise("AffineFrame2D", matrix);
+    return MathematicaFormat.concise("Frame2D", matrix);
   }
 }

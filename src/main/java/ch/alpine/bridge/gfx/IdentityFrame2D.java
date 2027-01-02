@@ -8,6 +8,7 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.VectorQ;
+import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.mat.IdentityMatrix;
 import ch.alpine.tensor.mat.MatrixQ;
 
@@ -62,5 +63,10 @@ public enum IdentityFrame2D implements Frame2D {
   @Override
   public boolean isAxisAligned() {
     return true;
+  }
+
+  @Override
+  public String toString() {
+    return MathematicaFormat.concise("Frame2D", "Id");
   }
 }

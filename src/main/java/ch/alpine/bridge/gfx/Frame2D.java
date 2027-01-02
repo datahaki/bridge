@@ -7,6 +7,10 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 
 public interface Frame2D {
+  /** only the first 2 entries of x are taken into account
+   * 
+   * @param vector of the form {px, py, ...}
+   * @return */
   Point2D toPoint2D(Tensor xy);
 
   /** @param px
